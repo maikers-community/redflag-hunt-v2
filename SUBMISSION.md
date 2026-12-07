@@ -4,6 +4,18 @@ This branch is a copy of commit `0ead645` of the private repository
 `jo20ow/redflag-hunt`, where the full history (240 commits) is. The organisers have
 been invited there.
 
+## What a run gives
+
+The analyst report of a run on the practice story (`out/<story_id>/report.html`):
+the verdict, the pitch statement by statement, and the evidence of one statement
+with its quote marked on the fetched page.
+
+![The verdict](docs/screenshots/report-1-verdict.jpg)
+
+![The pitch, statement by statement](docs/screenshots/report-2-statements.jpg)
+
+![The evidence of one statement](docs/screenshots/report-3-evidence.jpg)
+
 ## Run it
 
 1. Put the organiser's kit, unchanged, into `vendor/kit/`.
@@ -17,7 +29,8 @@ been invited there.
 
 ## What this copy leaves out
 
-This repository is public, so the copy holds no story material:
+This repository is public, so the copy holds no story files, keys or run outputs;
+the three pictures above are all it shows of a run:
 
 - the organiser's kit (`vendor/kit/`) and the challenge documents (`docs/challenge/`)
 - this team's benchmark stories with their keys (`bench/`) and the runs on them
