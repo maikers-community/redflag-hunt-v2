@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Feature list (brief 9.2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["about", "features"],
+  "properties": {
+    "about": {"type": "string", "minLength": 1},
+    "features": {
+      "type": "array",
+      "minItems": 80,
+      "items": {"$ref": "#/$defs/feature"}
+    }
+  },
+  "$defs": {
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "milestone", "area", "tier", "description", "acceptance", "refs", "passes", "evidence"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^F-[0-9]{3}$"},
+        "milestone": {
+          "enum": ["D0", "KIT", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"]
+        },
+        "area": {
+          "enum": [
+            "bench", "claims", "docs", "eval", "evidence", "guards", "judgement", "kit",
+            "numbers", "ops", "output", "policy", "providers", "report", "research", "run",
+            "runtime", "security", "sources", "story", "verdict"
+          ]
+        },
+        "tier": {"enum": ["exit", "build", "depth"]},
+        "description": {"type": "string", "minLength": 20},
+        "acceptance": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 10}
+        },
+        "refs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "passes": {"type": "boolean"},
+        "evidence": {"type": "string"}
+      },
+      "if": {"required": ["passes"], "properties": {"passes": {"const": true}}},
+      "then": {"properties": {"evidence": {"minLength": 20}}},
+      "else": {"properties": {"evidence": {"const": ""}}}
+    }
+  }
+}

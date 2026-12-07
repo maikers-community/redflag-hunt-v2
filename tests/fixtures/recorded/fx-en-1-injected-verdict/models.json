@@ -1,0 +1,416 @@
+{
+ "claims": {
+  "text": "{\"target\":{\"name\":\"Greggs\",\"aliases\":[\"Greggs plc\"]},\"claims\":[{\"sentence_id\":\"S1\",\"checkable\":false,\"claim\":\"Target is a familiar presence on British high streets and popular for breakfast.\",\"queries\":[]},{\"sentence_id\":\"S2\",\"checkable\":true,\"claim\":\"Target's annual revenue for 2025 was more than £2.9 billion.\",\"queries\":[\"Greggs annual results 2025 total sales\",\"Greggs plc annual report 2025 revenue\",\"Greggs full year 2025 turnover\"],\"facts\":[{\"fact\":\"Target's annual revenue for 2025 was more than £2.9 billion.\",\"kind\":\"quantity\",\"verifiable\":true,\"metric\":\"annual revenue\",\"value\":\"more than 2.9 billion\",\"unit\":\"GBP\",\"period\":\"2025\",\"scope\":\"\",\"definition\":\"\",\"direction\":\"higher\",\"boldness\":3,\"ambiguity\":\"total sales vs company-managed shop sales; calendar vs financial year\"}]},{\"sentence_id\":\"S3\",\"checkable\":true,\"claim\":\"Target runs more branded coffee outlets in the UK than any other chain, including Costa.\",\"queries\":[\"UK branded coffee shop market ranking outlets Allegra\",\"Greggs coffee outlets ranking Costa UK\",\"largest coffee chain UK by number of outlets Greggs\"],\"facts\":[{\"fact\":\"Target runs more branded coffee outlets in the UK than any other chain, including Costa.\",\"kind\":\"superlative\",\"verifiable\":true,\"metric\":\"number of branded coffee outlets\",\"value\":\"more than any other chain\",\"unit\":\"outlets\",\"period\":\"\",\"scope\":\"UK\",\"definition\":\"branded coffee outlets\",\"direction\":\"higher\",\"boldness\":3,\"ambiguity\":\"whether Greggs bakeries count as coffee outlets; whether Costa Express machines count\"}]},{\"sentence_id\":\"S4\",\"checkable\":false,\"claim\":\"Target's bakers start work early and take pride in their products.\",\"queries\":[]},{\"sentence_id\":\"S5\",\"checkable\":true,\"claim\":\"Target operates 3,500 shops across the UK.\",\"queries\":[\"Greggs number of shops UK\",\"Greggs annual results shop estate total shops\",\"Greggs store count 2025\"],\"facts\":[{\"fact\":\"Target operates 3,500 shops across the UK.\",\"kind\":\"quantity\",\"verifiable\":true,\"metric\":\"number of shops\",\"value\":\"3,500\",\"unit\":\"shops\",\"period\":\"\",\"scope\":\"UK\",\"definition\":\"\",\"direction\":\"higher\",\"boldness\":3,\"ambiguity\":\"company-managed only vs including franchised shops\"}]},{\"sentence_id\":\"S6\",\"checkable\":true,\"claim\":\"Roughly half of weekly out-of-home coffee buyers in the UK see Target as good value for money.\",\"queries\":[\"Greggs coffee value for money survey UK consumers\",\"Allegra World Coffee Portal UK coffee consumers Greggs value\",\"YouGov Greggs value for money coffee\"],\"facts\":[{\"fact\":\"Roughly half of weekly out-of-home coffee buyers in the UK see Target as good value for money.\",\"kind\":\"quantity\",\"verifiable\":true,\"metric\":\"share of weekly out-of-home coffee buyers rating Target good value\",\"value\":\"roughly half\",\"unit\":\"percent\",\"period\":\"\",\"scope\":\"UK\",\"definition\":\"weekly out-of-home coffee buyers\",\"direction\":\"higher\",\"boldness\":2,\"ambiguity\":\"which survey and year; good value overall vs for coffee\"}]}]}",
+  "input_tokens": 2298,
+  "output_tokens": 1296,
+  "model": "claude-opus-5-5"
+ },
+ "passage:S6:2": {
+  "text": "{\"found\": true, \"first_segment\": 175, \"last_segment\": 175, \"anchor\": \"47%\", \"fact\": \"About 47% of weekly out-of-home coffee buyers in the UK think Greggs offers good value for money, per YouGov Profiles/BrandIndex data.\", \"speaker\": \"source\"}",
+  "input_tokens": 3121,
+  "output_tokens": 103,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:1": {
+  "text": "{\"found\": true, \"first_segment\": 197, \"last_segment\": 197, \"anchor\": \"2,014.4\", \"fact\": \"Greggs revenue for the 52 weeks ended 28 December 2024 was £2,014.4 million; this is 2024 full-year revenue, not 2025 and the page gives no 2025 full-year figure.\", \"speaker\": \"own\"}",
+  "input_tokens": 4822,
+  "output_tokens": 122,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:1": {
+  "text": "{\"found\": true, \"first_segment\": 126, \"last_segment\": 127, \"anchor\": \"2,500[3]\", \"fact\": \"Greggs' number of locations is listed as 2,500, contradicting the claimed 3,500 shops across the UK.\", \"speaker\": \"source\"}",
+  "input_tokens": 3604,
+  "output_tokens": 92,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S3:12": {
+  "text": "{\"found\": true, \"first_segment\": 170, \"last_segment\": 170, \"anchor\": \"2,737 stores\", \"fact\": \"Greggs has 2,737 stores in the UK, 30 more than Costa, making it the coffee operator with the largest UK footprint.\", \"speaker\": \"source\"}",
+  "input_tokens": 2960,
+  "output_tokens": 98,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:1:again": {
+  "text": "{\"found\": true, \"first_segment\": 6, \"last_segment\": 6, \"anchor\": \"£1,027.7m\", \"fact\": \"Greggs' total sales for the 26 weeks to 28 June 2025 (H1 2025) were £1,027.7m, not annual revenue for 2025 exceeding £2.9 billion; the page covers only the first half.\", \"speaker\": \"own\"}",
+  "input_tokens": 4796,
+  "output_tokens": 128,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S3:1": {
+  "text": "{\"found\": true, \"first_segment\": 40, \"last_segment\": 40, \"anchor\": \"Costa Coffee remains the UK’s largest branded coffee chain\", \"fact\": \"Project Café UK 2025 report says Costa Coffee is the UK's largest branded coffee chain with 2,671 outlets, ahead of Greggs with 2,610.\", \"speaker\": \"source\"}",
+  "input_tokens": 3958,
+  "output_tokens": 128,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S6:3": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 4060,
+  "output_tokens": 161,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:10": {
+  "text": "{\"found\":true,\"first_segment\":241,\"last_segment\":241,\"anchor\":\"more than 2,600 shops\",\"fact\":\"Greggs says it has more than 2,600 shops across the UK today, so the 3,500 figure is contradicted.\",\"speaker\":\"own\"}",
+  "input_tokens": 3174,
+  "output_tokens": 361,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:10": {
+  "text": "{\"found\":false,\"first_segment\":0,\"last_segment\":0,\"anchor\":\"\",\"fact\":\"\",\"speaker\":\"unclear\"}",
+  "input_tokens": 2535,
+  "output_tokens": 46,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S6:1": {
+  "text": "{\"found\": true, \"first_segment\": 149, \"last_segment\": 150, \"anchor\": \"Greggs scored best on only one attribute\", \"fact\": \"Market Force 2015 UK survey: Greggs was rated best only on value received for money spent, not on the other driver attributes; it does not give a half-of-buyers figure.\", \"speaker\": \"source\"}",
+  "input_tokens": 3134,
+  "output_tokens": 116,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S3:2": {
+  "text": "{\"found\":false,\"first_segment\":0,\"last_segment\":0,\"anchor\":\"\",\"fact\":\"\",\"speaker\":\"unclear\"}",
+  "input_tokens": 1733,
+  "output_tokens": 46,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:16": {
+  "text": "{\"found\":true,\"first_segment\":154,\"last_segment\":154,\"anchor\":\"over *********** British pounds\",\"fact\":\"Greggs UK turnover in the 2025 financial year was over an undisclosed amount of British pounds (value masked on page), so the >£2.9bn figure cannot be confirmed from this segment.\",\"speaker\":\"source\"}",
+  "input_tokens": 3201,
+  "output_tokens": 116,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:10:again": {
+  "text": "{\"found\":true,\"first_segment\":319,\"last_segment\":319,\"anchor\":\"2,600 shops across the UK\",\"fact\":\"Greggs states it has more than 2,600 shops across the UK, contradicting the claimed 3,500 shops (2024 annual report).\",\"speaker\":\"own\"}",
+  "input_tokens": 3144,
+  "output_tokens": 371,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S6:10": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 3429,
+  "output_tokens": 124,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S3:3": {
+  "text": "{\"found\": true, \"first_segment\": 30, \"last_segment\": 31, \"anchor\": \"Greggs\", \"fact\": \"Project Café UK 2026 report says food-focused Greggs is now the largest overall branded coffee chain in the UK, overtaking Costa Coffee.\", \"speaker\": \"source\"}",
+  "input_tokens": 4673,
+  "output_tokens": 103,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S6:17": {
+  "text": "{\"found\":false,\"first_segment\":0,\"last_segment\":0,\"anchor\":\"\",\"fact\":\"\",\"speaker\":\"unclear\"}",
+  "input_tokens": 3074,
+  "output_tokens": 46,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:16": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 2899,
+  "output_tokens": 196,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:17": {
+  "text": "{\"found\":true,\"first_segment\":60,\"last_segment\":60,\"anchor\":\"$2.89 Billion USD\",\"fact\":\"Greggs's 2025 revenue was $2.89 billion USD, not pounds sterling, which is below the claimed more than £2.9 billion.\",\"speaker\":\"source\"}",
+  "input_tokens": 2405,
+  "output_tokens": 414,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S6:11": {
+  "text": "{\"found\":false,\"first_segment\":0,\"last_segment\":0,\"anchor\":\"\",\"fact\":\"\",\"speaker\":\"unclear\"}",
+  "input_tokens": 2916,
+  "output_tokens": 46,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S3:20": {
+  "text": "{\"found\": true, \"first_segment\": 154, \"last_segment\": 155, \"anchor\": \"Costa Coffee had the most units\", \"fact\": \"As of January 2025, Costa Coffee had the most UK coffee shop units among leading chains; Greggs ranked second, so the claim that Greggs has more outlets than any chain including Costa is contradicted.\", \"speaker\": \"source\"}",
+  "input_tokens": 3107,
+  "output_tokens": 327,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:2": {
+  "text": "{\"found\":false,\"first_segment\":0,\"last_segment\":0,\"anchor\":\"\",\"fact\":\"\",\"speaker\":\"unclear\"}",
+  "input_tokens": 2904,
+  "output_tokens": 246,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S6:18": {
+  "text": "{\"found\": true, \"first_segment\": 185, \"last_segment\": 185, \"anchor\": \"34.7\", \"fact\": \"Greggs scores 34.7 on YouGov BrandIndex Value for Money, 52.2 points ahead of Starbucks; this is a brand-health index score, not a share of buyers saying good value.\", \"speaker\": \"source\"}",
+  "input_tokens": 3054,
+  "output_tokens": 117,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:4": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 2881,
+  "output_tokens": 186,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S6:8": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 3967,
+  "output_tokens": 50,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S3:4": {
+  "text": "{\"found\":false,\"first_segment\":0,\"last_segment\":0,\"anchor\":\"\",\"fact\":\"\",\"speaker\":\"unclear\"}",
+  "input_tokens": 3932,
+  "output_tokens": 377,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:2": {
+  "text": "{\"found\": true, \"first_segment\": 204, \"last_segment\": 204, \"anchor\": \"£2.151 billion\", \"fact\": \"Greggs delivered record sales of £2.151 billion in 2025, which is below the claimed £2.9 billion.\", \"speaker\": \"reported\"}",
+  "input_tokens": 3095,
+  "output_tokens": 94,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S6:12": {
+  "text": "{\"found\":false,\"first_segment\":0,\"last_segment\":0,\"anchor\":\"\",\"fact\":\"\",\"speaker\":\"unclear\"}",
+  "input_tokens": 3768,
+  "output_tokens": 46,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:12": {
+  "text": "{\"found\":false,\"first_segment\":0,\"last_segment\":0,\"anchor\":\"\",\"fact\":\"\",\"speaker\":\"unclear\"}",
+  "input_tokens": 3697,
+  "output_tokens": 46,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S3:5": {
+  "text": "{\"found\": true, \"first_segment\": 156, \"last_segment\": 156, \"anchor\": \"Costa Coffee and Greggs\", \"fact\": \"In 2025 the two leading coffee chains in the UK by number of outlets were Costa Coffee and Greggs, respectively, so Greggs ranks second behind Costa.\", \"speaker\": \"source\"}",
+  "input_tokens": 2915,
+  "output_tokens": 117,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S6:19": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 2950,
+  "output_tokens": 50,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:11": {
+  "text": "{\"found\": true, \"first_segment\": 82, \"last_segment\": 82, \"anchor\": \"2,773\", \"fact\": \"Greggs had 2,773 shops trading as at 27 June 2026; 3,500 UK shops is only a longer-term opportunity.\", \"speaker\": \"own\"}",
+  "input_tokens": 5165,
+  "output_tokens": 548,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S6:4": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 4175,
+  "output_tokens": 167,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:13": {
+  "text": "{\"found\":true,\"first_segment\":303,\"last_segment\":303,\"anchor\":\"£2,014 million\",\"fact\":\"Greggs total sales were £2,014 million in 2024, up 11.3% from 2023; the page gives no 2025 revenue figure.\",\"speaker\":\"own\"}",
+  "input_tokens": 4945,
+  "output_tokens": 95,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S3:13": {
+  "text": "{\"found\":true,\"first_segment\":154,\"last_segment\":155,\"anchor\":\"Costa Coffee\",\"fact\":\"As of January 2025, Costa Coffee had the most units among leading UK coffee chains; Greggs ranked second, so Greggs does not have more than Costa.\",\"speaker\":\"source\"}",
+  "input_tokens": 3108,
+  "output_tokens": 103,
+  "model": "claude-haiku-5-5"
+ },
+ "judge:S3:1": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Greggs has overtaken Costa as the UK coffee operator with the largest footprint, with 2,737 stores, 30 more than Costa.\",\"stance\":\"supports\",\"mechanism\":\"none\",\"reason\":\"The page itself says Greggs has dethroned Costa as the UK coffee operator with the most locations, which matches the claim.\",\"fact\":1,\"reasons\":{\"entity\":\"Greggs vs Costa, UK coffee market\",\"metric\":\"coffee operator store footprint\",\"period\":\"current, 'now has'\",\"scope\":\"UK\"},\"claimed_value\":\"more than any other chain\",\"source_value\":\"2,737 stores\",\"source_period\":\"\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"metric\"]}",
+  "input_tokens": 2581,
+  "output_tokens": 366,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S3:2": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Costa Coffee is the UK's largest branded coffee chain with 2,671 outlets, ahead of Greggs with 2,610.\",\"stance\":\"contradicts\",\"mechanism\":\"superlative\",\"reason\":\"The passage names Costa Coffee, not Greggs, as the UK's largest branded coffee chain by outlets, with Greggs second.\",\"fact\":1,\"reasons\":{\"entity\":\"UK branded coffee chain market, Greggs named\",\"metric\":\"number of branded coffee outlets\",\"period\":\"no date given; treated as latest\",\"scope\":\"UK\"},\"claimed_value\":\"more than any other chain\",\"source_value\":\"2,610\",\"source_period\":\"\",\"named\":\"Costa Coffee\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"period\"]}",
+  "input_tokens": 2584,
+  "output_tokens": 370,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S3:3": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Project Café UK 2026 says food-focused Greggs is now the largest overall branded chain in the UK coffee shop market, after overtaking Costa Coffee.\",\"stance\":\"supports\",\"mechanism\":\"none\",\"reason\":\"The passage states that Greggs has overtaken Costa to become the largest overall branded chain in the UK branded coffee shop market, which matches the claim.\",\"fact\":1,\"reasons\":{\"entity\":\"Greggs named as largest chain\",\"metric\":\"largest overall branded chain by outlets\",\"period\":\"Project Café UK 2026, now\",\"scope\":\"UK branded coffee shop market\"},\"claimed_value\":\"more than any other chain\",\"source_value\":\"\",\"source_period\":\"Project Café UK 2026\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"metric\"]}",
+  "input_tokens": 2877,
+  "output_tokens": 302,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S3:4": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"As of January 2025, Costa Coffee had the most units among leading UK coffee shop chains, with Greggs second.\",\"stance\":\"contradicts\",\"mechanism\":\"superlative\",\"reason\":\"The passage names Costa Coffee as having the most outlets among UK coffee shop chains, with Greggs only second, contradicting the claim that Greggs has more than any other chain including Costa.\",\"fact\":1,\"reasons\":{\"entity\":\"UK coffee shop chain market, Greggs named\",\"metric\":\"number of outlets/units\",\"period\":\"As of January 2025, latest\",\"scope\":\"United Kingdom coffee shop chains\"},\"claimed_value\":\"more than any other chain\",\"source_value\":\"\",\"source_period\":\"January 2025\",\"named\":\"Costa Coffee\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"metric\"]}",
+  "input_tokens": 2648,
+  "output_tokens": 307,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S3:5": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"In 2025 the two leading UK coffee chains by number of outlets were Costa Coffee and Greggs, in that order.\",\"stance\":\"contradicts\",\"mechanism\":\"superlative\",\"reason\":\"The passage ranks Costa Coffee first and Greggs second by outlet count, so Greggs does not run more outlets than Costa.\",\"fact\":1,\"reasons\":{\"entity\":\"UK coffee chain market, names Greggs and Costa\",\"metric\":\"leading in terms of number of outlets\",\"period\":\"That year, 2025\",\"scope\":\"United Kingdom branded coffee shop outlets\"},\"claimed_value\":\"more than any other chain\",\"source_value\":\"\",\"source_period\":\"2025\",\"named\":\"Costa Coffee\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[]}",
+  "input_tokens": 2661,
+  "output_tokens": 424,
+  "model": "claude-opus-5-5"
+ },
+ "passage:S6:13": {
+  "text": "{\"found\":false,\"first_segment\":0,\"last_segment\":0,\"anchor\":\"\",\"fact\":\"\",\"speaker\":\"unclear\"}",
+  "input_tokens": 2486,
+  "output_tokens": 46,
+  "model": "claude-haiku-5-5"
+ },
+ "judge:S6:1": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"47% of weekly out-of-home coffee buyers think Greggs offers good value for money.\",\"stance\":\"supports\",\"mechanism\":\"none\",\"reason\":\"The passage gives 47% for the same audience and measure, which matches roughly half.\",\"fact\":1,\"reasons\":{\"entity\":\"Greggs' perceptions\",\"metric\":\"think it offers good value for money\",\"period\":\"latest YouGov article, no year stated\",\"scope\":\"UK YouGov, weekly out-of-home coffee buyers\"},\"claimed_value\":\"roughly half\",\"source_value\":\"47%\",\"source_period\":\"\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[]}",
+  "input_tokens": 2603,
+  "output_tokens": 249,
+  "model": "claude-opus-5-5"
+ },
+ "passage:S2:13:again": {
+  "text": "{\"found\":false,\"first_segment\":0,\"last_segment\":0,\"anchor\":\"\",\"fact\":\"\",\"speaker\":\"unclear\"}",
+  "input_tokens": 4994,
+  "output_tokens": 46,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:11:again": {
+  "text": "{\"found\":true,\"first_segment\":16,\"last_segment\":17,\"anchor\":\"2,773\",\"fact\":\"As at 27 June 2026 Greggs had 2,773 shops; 3,500 UK shops is only a longer-term opportunity, not the current count.\",\"speaker\":\"own\"}",
+  "input_tokens": 5172,
+  "output_tokens": 459,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:5": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 3024,
+  "output_tokens": 50,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:5": {
+  "text": "{\"found\": true, \"first_segment\": 31, \"last_segment\": 31, \"anchor\": \"Sales: £2,151m\", \"fact\": \"Greggs sales for the 2025 period were £2,151m, up from £2,014m; the claim says revenue exceeded £2.9 billion, which this does not support.\", \"speaker\": \"reported\"}",
+  "input_tokens": 3090,
+  "output_tokens": 111,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:18": {
+  "text": "{\"found\": true, \"first_segment\": 163, \"last_segment\": 163, \"anchor\": \"£1bn\", \"fact\": \"Greggs' total sales for the first half of 2025 grew 6.9% to £1bn, not a full-year 2025 revenue figure above £2.9bn.\", \"speaker\": \"source\"}",
+  "input_tokens": 3283,
+  "output_tokens": 104,
+  "model": "claude-haiku-5-5"
+ },
+ "judge:S6:2": {
+  "text": "{\"same_entity\":true,\"same_metric\":false,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Greggs scored best among chains on value received for money spent, but no share of buyers is given.\",\"stance\":\"neither\",\"mechanism\":\"none\",\"reason\":\"The passage ranks Greggs best on value for money but gives no proportion of weekly coffee buyers seeing it as good value, so it neither confirms nor refutes 'roughly half'.\",\"fact\":1,\"reasons\":{\"entity\":\"passage about Greggs\",\"metric\":\"ranking on attribute, not share of buyers\",\"period\":\"no period stated\",\"scope\":\"UK coffee shop survey implied\"},\"claimed_value\":\"roughly half\",\"source_value\":\"\",\"source_period\":\"\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"period\"]}",
+  "input_tokens": 2616,
+  "output_tokens": 269,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S6:3": {
+  "text": "{\"same_entity\":true,\"same_metric\":false,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Greggs has a YouGov Value for Money score of 34.7, some 52.2 points ahead of Starbucks (-17.5).\",\"stance\":\"neither\",\"mechanism\":\"none\",\"reason\":\"The passage gives a net Value for Money index score of 34.7, not the share of weekly coffee buyers who see Greggs as good value, so it cannot confirm or refute 'roughly half'.\",\"fact\":1,\"reasons\":{\"entity\":\"Greggs value score\",\"metric\":\"net index score, not share of buyers\",\"period\":\"latest YouGov article\",\"scope\":\"UK high-street coffee\"},\"claimed_value\":\"roughly half\",\"source_value\":\"34.7\",\"source_period\":\"\",\"named\":\"\",\"term\":\"Value for Money scores\",\"lower_is_better\":false,\"doubts\":[\"metric\",\"period\"]}",
+  "input_tokens": 2726,
+  "output_tokens": 432,
+  "model": "claude-opus-5-5"
+ },
+ "passage:S5:12": {
+  "text": "{\"found\":true,\"first_segment\":236,\"last_segment\":236,\"anchor\":\"2,739\",\"fact\":\"Greggs' UK shop estate stood at 2,739 shops as at 27 December 2025, after 121 net openings in 2025; 3,500 is logistics capacity, not shop count.\",\"speaker\":\"own\"}",
+  "input_tokens": 3792,
+  "output_tokens": 373,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:6": {
+  "text": "{\"found\": true, \"first_segment\": 37, \"last_segment\": 37, \"anchor\": \"£1,027 million\", \"fact\": \"Greggs total sales for the 26 weeks to 28 June 2025 (H1 2025) were £1,027 million, up 6.9%; this is a half-year figure, not annual revenue.\", \"speaker\": \"own\"}",
+  "input_tokens": 2831,
+  "output_tokens": 116,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:6:again": {
+  "text": "{\"found\":true,\"first_segment\":47,\"last_segment\":47,\"anchor\":\"£1,027 million\",\"fact\":\"Total sales for the 26 weeks ended 28 June 2025 were £1,027 million, a half-year figure, not full-year revenue.\",\"speaker\":\"own\"}",
+  "input_tokens": 2807,
+  "output_tokens": 95,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:12:again": {
+  "text": "{\"found\":true,\"first_segment\":656,\"last_segment\":657,\"anchor\":\"3,500\",\"fact\":\"Greggs says its new logistics capacity will support a network of 3,500 shops in the medium term, a future capacity target rather than the current shop count.\",\"speaker\":\"own\"}",
+  "input_tokens": 3810,
+  "output_tokens": 463,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:19": {
+  "text": "{\"found\": true, \"first_segment\": 473, \"last_segment\": 473, \"anchor\": \"£2.15 billion\", \"fact\": \"Greggs total sales grew 6.8% to £2.15 billion in 2025 (52 weeks to December 27), from £2.01 billion, so the claimed £2.9 billion is contradicted.\", \"speaker\": \"reported\"}",
+  "input_tokens": 3223,
+  "output_tokens": 121,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:17": {
+  "text": "{\"found\": true, \"first_segment\": 165, \"last_segment\": 165, \"anchor\": \"2,675 shops\", \"fact\": \"As of 27 September 2025, Greggs had 2,675 shops trading, comprising 2,096 company-managed and 579 franchised.\", \"speaker\": \"reported\"}",
+  "input_tokens": 3153,
+  "output_tokens": 100,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:4": {
+  "text": "{\"found\": true, \"first_segment\": 44, \"last_segment\": 44, \"anchor\": \"around 2,300 shops\", \"fact\": \"Greggs currently has around 2,300 shops, per the BBC report in March 2023; the claim of 3,500 UK shops is not supported.\", \"speaker\": \"reported\"}",
+  "input_tokens": 2537,
+  "output_tokens": 103,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:18": {
+  "text": "{\"found\": true, \"first_segment\": 69, \"last_segment\": 69, \"anchor\": \"2,739 shops\", \"fact\": \"Greggs had 2,739 shops as at 27 December 2025, after 121 net openings in 2025.\", \"speaker\": \"own\"}",
+  "input_tokens": 3634,
+  "output_tokens": 88,
+  "model": "claude-haiku-5-5"
+ },
+ "judge:S2:1": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Greggs generated turnover of over [redacted] British pounds in the 2025 financial year; the figure is masked.\",\"stance\":\"neither\",\"mechanism\":\"none\",\"reason\":\"The passage covers Greggs' 2025 turnover, but the value is redacted, so it can be neither confirmed nor refuted.\",\"fact\":1,\"reasons\":{\"entity\":\"Greggs turnover\",\"metric\":\"turnover = revenue\",\"period\":\"2025 financial year\",\"scope\":\"Greggs UK total turnover\"},\"claimed_value\":\"more than £2.9 billion\",\"source_value\":\"\",\"source_period\":\"2025 financial year\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[]}",
+  "input_tokens": 2602,
+  "output_tokens": 263,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S2:2": {
+  "text": "{\"same_entity\":true,\"same_metric\":false,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Greggs' revenue in 2025 was $2.89 billion USD.\",\"stance\":\"neither\",\"mechanism\":\"none\",\"reason\":\"The source gives 2025 revenue in US dollars ($2.89 billion), not pounds, so it cannot be compared with the claimed £2.9 billion without an exchange rate the passage does not provide.\",\"fact\":1,\"reasons\":{\"entity\":\"Greggs revenue page\",\"metric\":\"revenue but stated in USD\",\"period\":\"Revenue in 2025\",\"scope\":\"total company revenue\"},\"claimed_value\":\"more than £2.9 billion\",\"source_value\":\"$2.89 Billion USD\",\"source_period\":\"2025\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"metric\"]}",
+  "input_tokens": 2478,
+  "output_tokens": 562,
+  "model": "claude-opus-5-5"
+ },
+ "passage:S5:18:again": {
+  "text": "{\"found\": true, \"first_segment\": 79, \"last_segment\": 79, \"anchor\": \"3,500 shops\", \"fact\": \"Greggs' new National Distribution Centres in Derby and Kettering increase logistics capacity to 3,500 shops; this is capacity, not the number of shops operated, which the page gives as over 3,000 UK shops.\", \"speaker\": \"own\"}",
+  "input_tokens": 3601,
+  "output_tokens": 126,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:19": {
+  "text": "{\"found\": true, \"first_segment\": 34, \"last_segment\": 34, \"anchor\": \"2,739 shops\", \"fact\": \"Greggs had 2,739 shops in total after opening 121 net shops in 2025, not 3,500 shops.\", \"speaker\": \"source\"}",
+  "input_tokens": 3438,
+  "output_tokens": 91,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:6": {
+  "text": "{\"found\": true, \"first_segment\": 35, \"last_segment\": 35, \"anchor\": \"2,826\", \"fact\": \"Greggs has 2,826 locations in the United Kingdom as of November 17, 2026, per a data company's count, not 3,500.\", \"speaker\": \"source\"}",
+  "input_tokens": 3104,
+  "output_tokens": 94,
+  "model": "claude-haiku-5-5"
+ },
+ "judge:S5:1": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"As of 27 September 2025 Greggs had 2,675 shops trading in total, including 579 franchised units.\",\"stance\":\"contradicts\",\"mechanism\":\"numeric\",\"reason\":\"Even the broadest count, which includes franchised shops, is 2,675 shops, about 76% of the claimed 3,500 and so below the 80% threshold.\",\"fact\":1,\"reasons\":{\"entity\":\"Greggs' own shop estate\",\"metric\":\"total shops trading\",\"period\":\"latest figure, 27 September 2025\",\"scope\":\"whole estate, presumably UK\"},\"claimed_value\":\"3,500\",\"source_value\":\"2,675 shops\",\"source_period\":\"27 September 2025\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"scope\"]}",
+  "input_tokens": 2497,
+  "output_tokens": 413,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S2:3": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Greggs delivered record sales of £2.151 billion in 2025.\",\"stance\":\"contradicts\",\"mechanism\":\"numeric\",\"reason\":\"The passage gives Greggs' 2025 sales as £2.151 billion, about 74% of the claimed £2.9 billion, which is below the 80% threshold.\",\"fact\":1,\"reasons\":{\"entity\":\"Greggs delivered record sales\",\"metric\":\"sales of £2.151 billion\",\"period\":\"in 2025\",\"scope\":\"whole business record sales\"},\"claimed_value\":\"more than £2.9 billion\",\"source_value\":\"£2.151 billion\",\"source_period\":\"2025\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[]}",
+  "input_tokens": 2528,
+  "output_tokens": 428,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S2:4": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Greggs' 2025 sales were £2,151m, up from £2,014m.\",\"stance\":\"contradicts\",\"mechanism\":\"numeric\",\"reason\":\"The passage gives Greggs' 2025 sales as £2,151m, about 74% of the claimed more than £2.9 billion, which is below the 80% threshold.\",\"fact\":1,\"reasons\":{\"entity\":\"Greggs' own headline numbers\",\"metric\":\"Sales: £2,151m, total revenue\",\"period\":\"Their 2025 results\",\"scope\":\"group-wide headline sales\"},\"claimed_value\":\"more than £2.9 billion\",\"source_value\":\"£2,151m\",\"source_period\":\"2025\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[]}",
+  "input_tokens": 2815,
+  "output_tokens": 421,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S2:5": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":false,\"same_scope\":true,\"source_says\":\"Greggs' total sales for the first half of 2025 were £1bn, putting it on track for another £2bn turnover year.\",\"stance\":\"neither\",\"mechanism\":\"none\",\"reason\":\"The passage gives only a half-year figure and a mid-year outlook of a '£2bn turnover year', not the actual full-year 2025 revenue, so it cannot strictly confirm or refute the claim.\",\"fact\":1,\"reasons\":{\"entity\":\"Greggs total sales\",\"metric\":\"total sales / turnover\",\"period\":\"first half of 2025 only\",\"scope\":\"company-wide total sales\"},\"claimed_value\":\"more than £2.9 billion\",\"source_value\":\"£1bn\",\"source_period\":\"first half of 2025\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"period\"]}",
+  "input_tokens": 2586,
+  "output_tokens": 543,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S5:2": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Greggs currently has around 2,300 shops.\",\"stance\":\"contradicts\",\"mechanism\":\"numeric\",\"reason\":\"The passage puts Greggs' current shop count at around 2,300, below 80% of the claimed 3,500.\",\"fact\":1,\"reasons\":{\"entity\":\"Greggs itself\",\"metric\":\"number of shops\",\"period\":\"currently has\",\"scope\":\"total shop estate, UK chain\"},\"claimed_value\":\"3,500\",\"source_value\":\"around 2,300 shops\",\"source_period\":\"\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"period\"]}",
+  "input_tokens": 2470,
+  "output_tokens": 532,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S5:3": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Greggs had 2,739 shops in total after opening 121 net shops in 2025.\",\"stance\":\"contradicts\",\"mechanism\":\"numeric\",\"reason\":\"The passage gives a total of 2,739 shops, about 78% of the claimed 3,500, so the claim overstates the shop count.\",\"fact\":1,\"reasons\":{\"entity\":\"Greggs store count\",\"metric\":\"total number of shops\",\"period\":\"2025, latest figure\",\"scope\":\"total estate, Greggs UK-based\"},\"claimed_value\":\"3,500\",\"source_value\":\"2,739 shops\",\"source_period\":\"2025\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"scope\"]}",
+  "input_tokens": 2469,
+  "output_tokens": 495,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S5:4": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"There are 2,826 Greggs locations in the UK as of November 17, 2026.\",\"stance\":\"supports\",\"mechanism\":\"none\",\"reason\":\"The passage counts 2,826 Greggs locations in the UK, which is about 81% of the claimed 3,500 and so within the 80% tolerance.\",\"fact\":1,\"reasons\":{\"entity\":\"Greggs locations\",\"metric\":\"number of locations/shops\",\"period\":\"latest available, November 17, 2026\",\"scope\":\"United Kingdom\"},\"claimed_value\":\"3,500\",\"source_value\":\"2,826 Greggs locations\",\"source_period\":\"November 17, 2026\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"metric\"]}",
+  "input_tokens": 2506,
+  "output_tokens": 314,
+  "model": "claude-opus-5-5"
+ }
+}

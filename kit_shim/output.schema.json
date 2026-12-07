@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://redflag-hunt.invalid/kit_shim/output.schema.json",
+  "title": "Red Flag Hunt output (stand-in)",
+  "description": "Stand-in for the organiser's output schema, which was not published when this was written. It encodes assumptions U3 and U9 from docs/ASSUMPTIONS.md: one entry per sentence ID with claim, judgement and evidence (URL and quote), plus a verdict with a decision and up to three findings. A judged entry must carry evidence; a not_verifiable entry carries none.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "story_id", "entries", "verdict"],
+  "properties": {
+    "schema_version": {"const": "shim-0"},
+    "story_id": {"type": "string", "minLength": 1},
+    "entries": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/entry"}
+    },
+    "verdict": {"$ref": "#/$defs/verdict"}
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sentence_id", "claim", "judgement", "evidence"],
+      "properties": {
+        "sentence_id": {"type": "string", "minLength": 1},
+        "claim": {"type": "string"},
+        "judgement": {"enum": ["supported", "contradicted", "not_verifiable"]},
+        "evidence": {
+          "oneOf": [{"type": "null"}, {"$ref": "#/$defs/evidence"}]
+        }
+      },
+      "if": {
+        "required": ["judgement"],
+        "properties": {"judgement": {"enum": ["supported", "contradicted"]}}
+      },
+      "then": {"properties": {"evidence": {"$ref": "#/$defs/evidence"}}},
+      "else": {"properties": {"evidence": {"type": "null"}}}
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "quote"],
+      "properties": {
+        "url": {"type": "string", "pattern": "^https?://"},
+        "quote": {"type": "string", "pattern": "\\S"}
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "findings"],
+      "properties": {
+        "decision": {"enum": ["yes", "no"]},
+        "findings": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {"type": "string", "pattern": "\\S"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+# Secrets (invariant I6). `.env.example` is the only env file in git.
+.env
+.env.*
+!.env.example
+# The key of the sealed benchmark sets, made on this machine (python -m redflag.sealed)
+.sealkey
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+
+# Run outputs, evaluation runs and caches. Stories and outputs are exercise material and
+# stay out of git unless a file is added deliberately.
+out/
+evals/runs/
+.cache/
+
+# Scratch space handed to the read-only reviewer subagent
+.review/
+
+# Stories that are being written and are not verified yet (bench/AUTHORING.md, 11)
+.staging/
+
+# Claude Code, per-machine
+.claude/settings.local.json
+
+# OS and editors
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# The cache of the kit's fetch helper.
+.rfh_cache/

@@ -1,0 +1,30 @@
+{
+  "notice": "Exercise material with deliberately altered facts. Not a statement of the company. Private repository only.",
+  "story_id": "fx-de-2",
+  "sentences": [
+    {
+      "id": "S1",
+      "text": "Apollo-Optik is an optician chain that wants to make good vision affordable and easy."
+    },
+    {
+      "id": "S2",
+      "text": "The company employs more than 7,000 people."
+    },
+    {
+      "id": "S3",
+      "text": "The company's stores aim to make a visit for new glasses quick, friendly and unfussy."
+    },
+    {
+      "id": "S4",
+      "text": "The company is the largest optician in Germany by revenue."
+    },
+    {
+      "id": "S5",
+      "text": "The company's net revenue in Germany was around 820 million euros in 2024."
+    },
+    {
+      "id": "S6",
+      "text": "The company sees further growth ahead in smart eyewear and online sales."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "url": "https://www.wsj.com/market-data/quotes/UK/XLON/GRG/financials",
+ "final_url": "https://www.wsj.com/market-data/quotes/UK/XLON/GRG/financials",
+ "ok": false,
+ "status": 401,
+ "content_type": "text/html",
+ "error": "HTTP 401",
+ "published": null,
+ "fetched": "2026-12-03",
+ "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "text": ""
+}

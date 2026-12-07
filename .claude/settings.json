@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Read(.sealkey)",
+      "Edit(.sealkey)",
+      "Read(/bench/heldout/**)",
+      "Read(/bench/rehearsal/**)",
+      "Edit(/bench/heldout/**)",
+      "Edit(/bench/rehearsal/**)",
+      "Edit(/vendor/kit/**)",
+      "Edit(/docs/MASTERPLAN.md)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push --force-with-lease *)",
+      "Bash(git push --mirror *)",
+      "Bash(git push --no-verify *)",
+      "Bash(gh repo edit *)",
+      "Bash(gh repo delete *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Edit|Write|NotebookEdit|MultiEdit|Glob|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.py",
+            "args": [],
+            "timeout": 15,
+            "onFailure": "block",
+            "statusMessage": "Repository guard"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/stop_check.py",
+            "args": [],
+            "timeout": 300,
+            "statusMessage": "make check"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 366" width="668" height="366" font-family="sans-serif" font-size="12">
+<rect width="668" height="366" fill="#ffffff"/>
+<text x="44" y="20" fill="#111111" font-size="13">Calibration on 20261203-dev-e21-qbase: estimate against outcome, one dot per bin, its area the number of key items</text>
+<rect x="44" y="44" width="260" height="260" fill="none" stroke="#111111"/>
+<line x1="44" y1="304" x2="304" y2="44" stroke="#bbbbbb" stroke-dasharray="4 4"/>
+<text x="44" y="320" text-anchor="middle" fill="#111111">0.0</text>
+<text x="38" y="308" text-anchor="end" fill="#111111">0.0</text>
+<text x="96" y="320" text-anchor="middle" fill="#111111">0.2</text>
+<text x="38" y="256" text-anchor="end" fill="#111111">0.2</text>
+<text x="148" y="320" text-anchor="middle" fill="#111111">0.4</text>
+<text x="38" y="204" text-anchor="end" fill="#111111">0.4</text>
+<text x="200" y="320" text-anchor="middle" fill="#111111">0.6</text>
+<text x="38" y="152" text-anchor="end" fill="#111111">0.6</text>
+<text x="252" y="320" text-anchor="middle" fill="#111111">0.8</text>
+<text x="38" y="100" text-anchor="end" fill="#111111">0.8</text>
+<text x="304" y="320" text-anchor="middle" fill="#111111">1.0</text>
+<text x="38" y="48" text-anchor="end" fill="#111111">1.0</text>
+<circle cx="56.4" cy="262.4" r="13.0" fill="#1a5fb4" fill-opacity="0.75"><title>25 key items</title></circle>
+<circle cx="100.5" cy="304.0" r="5.0" fill="#1a5fb4" fill-opacity="0.75"><title>1 key items</title></circle>
+<circle cx="180.4" cy="44.0" r="5.0" fill="#1a5fb4" fill-opacity="0.75"><title>1 key items</title></circle>
+<circle cx="221.8" cy="109.0" r="7.0" fill="#1a5fb4" fill-opacity="0.75"><title>4 key items</title></circle>
+<circle cx="292.8" cy="50.0" r="16.1" fill="#1a5fb4" fill-opacity="0.75"><title>43 key items</title></circle>
+<text x="174" y="338" text-anchor="middle" fill="#111111">p: the sentence is a red flag (n=74, Brier 0.073)</text>
+<rect x="364" y="44" width="260" height="260" fill="none" stroke="#111111"/>
+<line x1="364" y1="304" x2="624" y2="44" stroke="#bbbbbb" stroke-dasharray="4 4"/>
+<text x="364" y="320" text-anchor="middle" fill="#111111">0.0</text>
+<text x="358" y="308" text-anchor="end" fill="#111111">0.0</text>
+<text x="416" y="320" text-anchor="middle" fill="#111111">0.2</text>
+<text x="358" y="256" text-anchor="end" fill="#111111">0.2</text>
+<text x="468" y="320" text-anchor="middle" fill="#111111">0.4</text>
+<text x="358" y="204" text-anchor="end" fill="#111111">0.4</text>
+<text x="520" y="320" text-anchor="middle" fill="#111111">0.6</text>
+<text x="358" y="152" text-anchor="end" fill="#111111">0.6</text>
+<text x="572" y="320" text-anchor="middle" fill="#111111">0.8</text>
+<text x="358" y="100" text-anchor="end" fill="#111111">0.8</text>
+<text x="624" y="320" text-anchor="middle" fill="#111111">1.0</text>
+<text x="358" y="48" text-anchor="end" fill="#111111">1.0</text>
+<circle cx="428.9" cy="304.0" r="5.0" fill="#1a5fb4" fill-opacity="0.75"><title>1 key items</title></circle>
+<circle cx="500.5" cy="174.0" r="5.8" fill="#1a5fb4" fill-opacity="0.75"><title>2 key items</title></circle>
+<circle cx="548.2" cy="72.9" r="11.5" fill="#1a5fb4" fill-opacity="0.75"><title>18 key items</title></circle>
+<circle cx="576.6" cy="110.4" r="16.7" fill="#1a5fb4" fill-opacity="0.75"><title>47 key items</title></circle>
+<text x="494" y="338" text-anchor="middle" fill="#111111">q: the quote is accepted (n=68, Brier 0.178)</text>
+</svg>

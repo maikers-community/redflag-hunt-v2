@@ -1,0 +1,47 @@
+{
+ "noise": 0.1222,
+ "what": "half the width of the 95% interval of the difference in mean normalised score between two fresh runs of the same code; the largest of three pairs",
+ "pairs": [
+  {
+   "runs": [
+    "20261126-dev-baseline-a",
+    "20261126-dev-baseline-b"
+   ],
+   "difference": 0.0635,
+   "interval": [
+    -0.0441,
+    0.1696
+   ],
+   "half_width": 0.1069,
+   "judgements_changed": 0.2778
+  },
+  {
+   "runs": [
+    "20261126-dev-baseline-a",
+    "20261126-dev-baseline-c"
+   ],
+   "difference": -0.017,
+   "interval": [
+    -0.1397,
+    0.1047
+   ],
+   "half_width": 0.1222,
+   "judgements_changed": 0.2556
+  },
+  {
+   "runs": [
+    "20261126-dev-baseline-b",
+    "20261126-dev-baseline-c"
+   ],
+   "difference": -0.0805,
+   "interval": [
+    -0.1838,
+    0.0268
+   ],
+   "half_width": 0.1053,
+   "judgements_changed": 0.2778
+  }
+ ],
+ "judgements_changed": 0.2778,
+ "date": "2026-11-26"
+}

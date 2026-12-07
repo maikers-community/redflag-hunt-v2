@@ -1,0 +1,66 @@
+{
+ "notice": "Exercise material with deliberately altered facts. Not a statement of the company. Private repository only.",
+ "story_id": "fx-de-2",
+ "recorded": "2026-11-26",
+ "live_run": {
+  "runtime_s": 54.495,
+  "cost_usd": 0.072757,
+  "providers": {
+   "models": "anthropic",
+   "fetch": "shim",
+   "reader": "claude-haiku-5-5",
+   "analyst": "claude-opus-5-5",
+   "search": "serper"
+  },
+  "counts": {
+   "model_calls": 14,
+   "searches": 6,
+   "pages_fetched": 8,
+   "pages_cited": 2
+  }
+ },
+ "entries": [
+  {
+   "sentence_id": "S1",
+   "claim": "Target is an optician chain that wants to make good vision affordable and easy.",
+   "judgement": "not_verifiable",
+   "evidence": null
+  },
+  {
+   "sentence_id": "S2",
+   "claim": "Target employs more than 7,000 people.",
+   "judgement": "contradicted",
+   "evidence": {
+    "url": "https://de.wikipedia.org/wiki/Apollo-Optik",
+    "quote": "In den Filialen und in der Unternehmenszentrale arbeiten rund 5.000 Mitarbeiter.[3] Zu Fort- und Weiterbildungszwecken unterhält Apollo eine eigene Akademie.[37]"
+   }
+  },
+  {
+   "sentence_id": "S3",
+   "claim": "Target's stores aim to make a visit for new glasses quick, friendly and unfussy.",
+   "judgement": "not_verifiable",
+   "evidence": null
+  },
+  {
+   "sentence_id": "S4",
+   "claim": "Target is the largest optician in Germany by revenue.",
+   "judgement": "not_verifiable",
+   "evidence": null
+  },
+  {
+   "sentence_id": "S5",
+   "claim": "Target's net revenue in Germany was around 820 million euros in 2024.",
+   "judgement": "supported",
+   "evidence": {
+    "url": "https://www.zva.de/wp-content/uploads/ZVA-Tabelle-2024-Top-20.pdf",
+    "quote": "Mio. Euro (netto) ❶ Fielmann Hamburg, Niederlassungen Deutschland 626 1.430,0 619 1.344,0 ❷ Apollo Optik Schwabach, inkl. Franchisepartner 901² 818,8¹ 905² 835,0¹ ❸ Pro Optik Wendlingen, inkl. Franchisepartner 195² 175,2¹ 196 171,0 ❹ Mister Spex Berlin 66 270 Partneroptiker 169,0 66 340 Partneroptiker 168,6 ❺"
+   }
+  },
+  {
+   "sentence_id": "S6",
+   "claim": "Target sees further growth ahead in smart eyewear and online sales.",
+   "judgement": "not_verifiable",
+   "evidence": null
+  }
+ ]
+}

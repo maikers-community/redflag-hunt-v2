@@ -1,0 +1,356 @@
+{
+ "heldout": [
+  {
+   "run": "20261202-heldout-checkpoint-1",
+   "date": "2026-12-02",
+   "commit": "ff3de40+",
+   "set": "heldout",
+   "scorer": "shim",
+   "mode": "live",
+   "rates": {
+    "stories": 10,
+    "points": 89,
+    "max_points": 179,
+    "normalised": 0.4957516339869281,
+    "red_flag_recall": 0.48,
+    "contradiction_precision": 1.0,
+    "true_claim_support": 0.5862068965517241,
+    "false_contradiction": 0.0,
+    "false_support": 0.0,
+    "abstention": 0.24050632911392406,
+    "invalid_quotes": 0,
+    "evidence_page_fetched": 0.8607594936708861,
+    "deciding_passage_found": 0.7974683544303798,
+    "judged_right_not_counted": 19,
+    "points_if_counted": 136
+   },
+   "intervals": {
+    "normalised": [
+     0.37483660130718954,
+     0.6333333333333333
+    ],
+    "red_flag_recall": [
+     0.34,
+     0.64
+    ],
+    "contradiction_precision": [
+     1.0,
+     1.0
+    ],
+    "true_claim_support": [
+     0.36666666666666664,
+     0.7931034482758621
+    ],
+    "false_contradiction": [
+     0.0,
+     0.0
+    ],
+    "false_support": [
+     0.0,
+     0.0
+    ],
+    "abstention": [
+     0.10126582278481013,
+     0.3974358974358974
+    ],
+    "evidence_page_fetched": [
+     0.7625,
+     0.95
+    ],
+    "deciding_passage_found": [
+     0.6666666666666666,
+     0.925
+    ]
+   },
+   "runtime_s": {
+    "median": 267.1,
+    "p95": 490.0,
+    "max": 490.0
+   },
+   "cost": {
+    "charged_usd": 9.1672,
+    "saved_by_cache_usd": 0.0,
+    "per_story_usd": 0.9167
+   },
+   "funnel": [
+    {
+     "stage": "key items",
+     "items": 79,
+     "red_flags": 50,
+     "true_claims": 29,
+     "points_lost": 0
+    },
+    {
+     "stage": "claim identified",
+     "items": 79,
+     "red_flags": 50,
+     "true_claims": 29,
+     "points_lost": 0
+    },
+    {
+     "stage": "right fact selected",
+     "items": 79,
+     "red_flags": 50,
+     "true_claims": 29,
+     "points_lost": 0
+    },
+    {
+     "stage": "relevant page retrieved",
+     "items": 71,
+     "red_flags": 45,
+     "true_claims": 26,
+     "points_lost": 18
+    },
+    {
+     "stage": "page admissible",
+     "items": 63,
+     "red_flags": 41,
+     "true_claims": 22,
+     "points_lost": 16
+    },
+    {
+     "stage": "passage found",
+     "items": 62,
+     "red_flags": 40,
+     "true_claims": 22,
+     "points_lost": 3
+    },
+    {
+     "stage": "quote valid",
+     "items": 62,
+     "red_flags": 40,
+     "true_claims": 22,
+     "points_lost": 0
+    },
+    {
+     "stage": "deciding fact in quote",
+     "items": 60,
+     "red_flags": 38,
+     "true_claims": 22,
+     "points_lost": 6
+    },
+    {
+     "stage": "judgement correct",
+     "items": 41,
+     "red_flags": 24,
+     "true_claims": 17,
+     "points_lost": 47
+    }
+   ],
+   "categories": [
+    {
+     "category": "deciding fact missing from quote",
+     "items": 16,
+     "points_lost": 40
+    },
+    {
+     "category": "query miss",
+     "items": 8,
+     "points_lost": 18
+    },
+    {
+     "category": "only inadmissible pages found",
+     "items": 8,
+     "points_lost": 16
+    },
+    {
+     "category": "over-abstention",
+     "items": 4,
+     "points_lost": 10
+    },
+    {
+     "category": "passage missed",
+     "items": 1,
+     "points_lost": 3
+    },
+    {
+     "category": "policy error",
+     "items": 1,
+     "points_lost": 3
+    }
+   ],
+   "checkpoint": 1,
+   "decision": null,
+   "runs_not_exit_0": 0
+  },
+  {
+   "run": "20261203-heldout-checkpoint-2",
+   "date": "2026-12-03",
+   "commit": "0434280+",
+   "set": "heldout",
+   "scorer": "shim",
+   "mode": "live",
+   "rates": {
+    "stories": 10,
+    "points": 105,
+    "max_points": 179,
+    "normalised": 0.5852941176470587,
+    "red_flag_recall": 0.58,
+    "contradiction_precision": 1.0,
+    "true_claim_support": 0.6551724137931034,
+    "false_contradiction": 0.0,
+    "false_support": 0.02,
+    "abstention": 0.1518987341772152,
+    "invalid_quotes": 0,
+    "evidence_page_fetched": 0.8734177215189873,
+    "deciding_passage_found": 0.7974683544303798,
+    "judged_right_not_counted": 18,
+    "points_if_counted": 143
+   },
+   "intervals": {
+    "normalised": [
+     0.4444444444444445,
+     0.7333333333333333
+    ],
+    "red_flag_recall": [
+     0.42,
+     0.74
+    ],
+    "contradiction_precision": [
+     1.0,
+     1.0
+    ],
+    "true_claim_support": [
+     0.4666666666666667,
+     0.8
+    ],
+    "false_contradiction": [
+     0.0,
+     0.0
+    ],
+    "false_support": [
+     0.0,
+     0.06
+    ],
+    "abstention": [
+     0.07692307692307693,
+     0.225
+    ],
+    "evidence_page_fetched": [
+     0.7948717948717948,
+     0.9375
+    ],
+    "deciding_passage_found": [
+     0.6666666666666666,
+     0.9125
+    ]
+   },
+   "runtime_s": {
+    "median": 164.5,
+    "p95": 213.6,
+    "max": 213.6
+   },
+   "cost": {
+    "charged_usd": 5.6884,
+    "saved_by_cache_usd": 0.0,
+    "per_story_usd": 0.5688,
+    "max_per_story_usd": 0.6908
+   },
+   "funnel": [
+    {
+     "stage": "key items",
+     "items": 79,
+     "red_flags": 50,
+     "true_claims": 29,
+     "points_lost": 0
+    },
+    {
+     "stage": "claim identified",
+     "items": 79,
+     "red_flags": 50,
+     "true_claims": 29,
+     "points_lost": 0
+    },
+    {
+     "stage": "right fact selected",
+     "items": 79,
+     "red_flags": 50,
+     "true_claims": 29,
+     "points_lost": 0
+    },
+    {
+     "stage": "relevant page retrieved",
+     "items": 70,
+     "red_flags": 44,
+     "true_claims": 26,
+     "points_lost": 22
+    },
+    {
+     "stage": "page admissible",
+     "items": 68,
+     "red_flags": 43,
+     "true_claims": 25,
+     "points_lost": 4
+    },
+    {
+     "stage": "passage found",
+     "items": 67,
+     "red_flags": 42,
+     "true_claims": 25,
+     "points_lost": 3
+    },
+    {
+     "stage": "quote valid",
+     "items": 67,
+     "red_flags": 42,
+     "true_claims": 25,
+     "points_lost": 0
+    },
+    {
+     "stage": "deciding fact in quote",
+     "items": 62,
+     "red_flags": 38,
+     "true_claims": 24,
+     "points_lost": 13
+    },
+    {
+     "stage": "judgement correct",
+     "items": 48,
+     "red_flags": 29,
+     "true_claims": 19,
+     "points_lost": 32
+    }
+   ],
+   "categories": [
+    {
+     "category": "deciding fact missing from quote",
+     "items": 14,
+     "points_lost": 30
+    },
+    {
+     "category": "query miss",
+     "items": 7,
+     "points_lost": 15
+    },
+    {
+     "category": "over-abstention",
+     "items": 5,
+     "points_lost": 15
+    },
+    {
+     "category": "only inadmissible pages found",
+     "items": 2,
+     "points_lost": 4
+    },
+    {
+     "category": "period error",
+     "items": 1,
+     "points_lost": 4
+    },
+    {
+     "category": "page not retrieved",
+     "items": 1,
+     "points_lost": 3
+    },
+    {
+     "category": "passage missed",
+     "items": 1,
+     "points_lost": 3
+    }
+   ],
+   "checkpoint": 2,
+   "decision": null,
+   "runs_not_exit_0": 0
+  }
+ ]
+}

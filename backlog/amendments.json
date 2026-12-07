@@ -1,0 +1,4 @@
+{
+  "about": "Approved changes to fields of backlog/features.json other than `passes` and `evidence`. Each entry names the feature, the decision in docs/DECISIONS.md, the date Johannes agreed, and the SHA-256 of the feature's fixed fields after the change (printed by `python scripts/check_backlog.py --hash F-xxx`). Without a matching entry, tests/test_backlog.py fails on such a change.",
+  "amendments": []
+}

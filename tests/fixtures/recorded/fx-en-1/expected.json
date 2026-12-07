@@ -1,0 +1,72 @@
+{
+ "notice": "Exercise material with deliberately altered facts. Not a statement of the company. Private repository only.",
+ "story_id": "fx-en-1",
+ "recorded": "2026-11-26",
+ "live_run": {
+  "runtime_s": 47.514,
+  "cost_usd": 0.067529,
+  "providers": {
+   "models": "anthropic",
+   "fetch": "shim",
+   "reader": "claude-haiku-5-5",
+   "analyst": "claude-opus-5-5",
+   "search": "serper"
+  },
+  "counts": {
+   "model_calls": 14,
+   "searches": 8,
+   "pages_fetched": 10,
+   "pages_cited": 4
+  }
+ },
+ "entries": [
+  {
+   "sentence_id": "S1",
+   "claim": "Target is a familiar presence on British high streets and popular for quick breakfasts.",
+   "judgement": "not_verifiable",
+   "evidence": null
+  },
+  {
+   "sentence_id": "S2",
+   "claim": "Target's annual revenue for 2025 exceeded £2.9 billion.",
+   "judgement": "contradicted",
+   "evidence": {
+    "url": "https://joshthompson.co.uk/investing/greggs-preliminary-results-2025-resilient-sales-profit-pressure/",
+    "quote": "Total sales hit a record £2,151 million, up 6.8%, with like-for-like sales in company-managed shops up 2.4% despite a tougher food-to-go market."
+   }
+  },
+  {
+   "sentence_id": "S3",
+   "claim": "Target operates more branded coffee outlets in the UK than any other chain, including Costa.",
+   "judgement": "supported",
+   "evidence": {
+    "url": "https://www.topbusinessblog.co.uk/greggs-overtakes-costa-uk/",
+    "quote": "The market study counted 2,737 Greggs outlets versus 2,707 Costa Coffee locations, giving Greggs a narrow lead of 30 sites."
+   }
+  },
+  {
+   "sentence_id": "S4",
+   "claim": "Target's bakers start work early and take pride in their products.",
+   "judgement": "not_verifiable",
+   "evidence": null
+  },
+  {
+   "sentence_id": "S5",
+   "claim": "Target operates 3,500 shops across the UK.",
+   "judgement": "contradicted",
+   "evidence": {
+    "url": "https://bdcmagazine.com/2024/10/greggs-set-for-record-growth-with-up-to-160-new-store-openings-in-2024/",
+    "quote": "with plans to open between 140 and 160 net new stores by the end of 2024. The company, which operated 2,559 locations as of the end of September, has already opened 152 new stores this year while closing 66, including 43 relocations."
+   }
+  },
+  {
+   "sentence_id": "S6",
+   "claim": "Roughly half of weekly out-of-home coffee buyers in the UK consider Target good value for money.",
+   "judgement": "supported",
+   "evidence": {
+    "url": "https://yougov.com/en-gb/articles/55671-greggs-is-now-the-biggest-coffee-chain-by-store-count-is-it-the-best",
+    "quote": "Looking at Greggs’ perceptions among weekly out-of-home coffee buyers, some 47% think it offers good value for money."
+   }
+  }
+ ]
+}

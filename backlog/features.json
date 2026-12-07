@@ -1,0 +1,3020 @@
+{
+  "about": "The definition of done (brief 9.2). Entries are append-only. The only fields that change are `passes` and `evidence` (the command that was run and the relevant output lines). An entry is marked as passing only after its acceptance checks ran in the current session. Changing any other field needs an entry in backlog/amendments.json that names a decision in docs/DECISIONS.md and Johannes's agreement. `tier` is `exit` for an exit criterion of the milestone, `build` for a build item, `depth` for the depth backlog. `refs` point into docs/MASTERPLAN.md. Checked by tests/test_backlog.py.",
+  "features": [
+    {
+      "id": "F-001",
+      "milestone": "D0",
+      "area": "run",
+      "tier": "exit",
+      "description": "`./run` on the minimal fixture story writes a schema-valid output in which every sentence is `not_verifiable`, and exits 0.",
+      "acceptance": [
+        "pytest tests/test_run_command.py::test_fixture_story passes",
+        "`make smoke` prints `valid:` with 3 not_verifiable entries"
+      ],
+      "refs": [
+        "13",
+        "I2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-25, code at commit da8ca0e. $ pytest tests/test_run_command.py::test_fixture_story -> 1 passed in 0.10s | $ make smoke -> valid: out/minimal/latest/output.json (3 entries: 0 contradicted, 0 supported, 3 not_verifiable)"
+    },
+    {
+      "id": "F-002",
+      "milestone": "D0",
+      "area": "run",
+      "tier": "exit",
+      "description": "For any input, including no argument, a missing file and malformed bytes, `./run` exits 0 and leaves a schema-valid output.",
+      "acceptance": [
+        "pytest tests/test_run_command.py -k 'no_argument or missing or malformed' passes",
+        "pytest tests/test_cli.py -k 'no_argument or missing or malformed' passes",
+        "the property tests in tests/test_story.py pass for arbitrary bytes, text and JSON (300 cases each)"
+      ],
+      "refs": [
+        "13",
+        "I2",
+        "U2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-25, code at commit da8ca0e. $ pytest tests/test_run_command.py -k 'no_argument or missing or malformed' -> 3 passed, 59 deselected in 0.34s | $ pytest tests/test_cli.py -k 'no_argument or missing or malformed' -> 8 passed, 33 deselected in 0.16s | $ pytest tests/test_story.py -k 'any_bytes or any_text or any_json' -> 3 passed, 74 deselected in 0.43s"
+    },
+    {
+      "id": "F-003",
+      "milestone": "D0",
+      "area": "run",
+      "tier": "exit",
+      "description": "A SIGKILL at a random moment leaves a schema-valid output file: the output is replaced atomically and never rewritten in place.",
+      "acceptance": [
+        "pytest tests/test_run_command.py -k random_moment passes (20 kills at random delays)",
+        "pytest tests/test_output.py -k 'torn or atomic' passes",
+        "a mutation check is recorded in the journal: a writer that is not atomic fails these tests"
+      ],
+      "refs": [
+        "13",
+        "I2",
+        "6.8"
+      ],
+      "passes": true,
+      "evidence": "2026-11-25, code at commit da8ca0e. $ pytest tests/test_run_command.py -k random_moment -> 20 passed, 42 deselected in 3.58s | $ pytest tests/test_output.py -k 'torn or atomic' -> 5 passed, 27 deselected in 0.33s | mutation check in a scratch clone of da8ca0e, recorded in the journal: a writer that truncates the file and writes it with one call -> the torn-file test fails in 3 of 3 runs (1 failed, 4 passed), the 20 kills pass in 3 of 3 runs; a writer that truncates it and writes pieces of 32 bytes, each synced -> the torn-file test fails in 3 of 3 runs, and 20, 19 and 20 of the 20 kills fail"
+    },
+    {
+      "id": "F-004",
+      "milestone": "D0",
+      "area": "run",
+      "tier": "build",
+      "description": "SIGTERM, SIGINT, SIGHUP and the hard deadline end the run with exit code 0, a valid output and the reason in the run log.",
+      "acceptance": [
+        "pytest tests/test_run_command.py -k 'termination_signal or hard_deadline' passes",
+        "pytest tests/test_deadline.py passes"
+      ],
+      "refs": [
+        "I2",
+        "6.8",
+        "U12"
+      ],
+      "passes": true,
+      "evidence": "2026-11-25, code at commit da8ca0e. $ pytest tests/test_run_command.py -k 'termination_signal or hard_deadline' -> 8 passed, 54 deselected in 1.97s | $ pytest tests/test_deadline.py -> 12 passed in 0.30s"
+    },
+    {
+      "id": "F-005",
+      "milestone": "D0",
+      "area": "run",
+      "tier": "build",
+      "description": "When the Python process cannot start, dies, or finds no writable directory, `./run` still exits 0 and an output exists; the wrapper's emergency output equals the model's empty placeholder.",
+      "acceptance": [
+        "pytest tests/test_run_command.py -k 'interpreter or unwritable or nothing_writable or crash_after' passes"
+      ],
+      "refs": [
+        "I2",
+        "U12"
+      ],
+      "passes": true,
+      "evidence": "2026-11-25, code at commit da8ca0e. $ pytest tests/test_run_command.py -k 'interpreter or unwritable or nothing_writable or crash_after' -> 6 passed, 56 deselected in 0.63s"
+    },
+    {
+      "id": "F-006",
+      "milestone": "D0",
+      "area": "guards",
+      "tier": "exit",
+      "description": "A read of `.env` by Claude Code is denied.",
+      "acceptance": [
+        "pytest tests/test_guard_hook.py passes (file tools and shell forms such as cat, source, grep and python -c)",
+        "a live demonstration is recorded: a Claude Code session started in the repository is refused when it tries to read `.env`, while `.env.example` stays readable"
+      ],
+      "refs": [
+        "13",
+        "9.6",
+        "6.9"
+      ],
+      "passes": true,
+      "evidence": "2026-11-25, code at commit da8ca0e. $ pytest tests/test_guard_hook.py -> 400 passed in 0.46s | live at da8ca0e, `claude -p` started in the repository: Read `.env` -> refused, \"File is in a directory that is denied by your permission settings.\"; Bash `cat .env` -> refused, \"Blocked by the repository guard: `.env` is a secret file. Keys are read by the program itself, never by Claude Code\"; Read `.env.example` -> allowed, its first lines came back"
+    },
+    {
+      "id": "F-007",
+      "milestone": "D0",
+      "area": "guards",
+      "tier": "build",
+      "description": "Guards deny access to the sealed benchmark directories, edits under `vendor/kit/` and of `docs/MASTERPLAN.md`, force-pushes, history rewriting and changes of repository visibility.",
+      "acceptance": [
+        "pytest tests/test_guard_hook.py passes",
+        "pytest tests/test_claude_config.py passes (the deny rules are present in .claude/settings.json)"
+      ],
+      "refs": [
+        "9.6",
+        "I4",
+        "I6",
+        "I7"
+      ],
+      "passes": true,
+      "evidence": "2026-11-25, code at commit da8ca0e. $ pytest tests/test_guard_hook.py -> 400 passed in 0.47s | $ pytest tests/test_claude_config.py -> 25 passed in 0.01s | live at da8ca0e, same session: Read bench/heldout/probe.txt and Write vendor/kit/probe.txt refused by the deny rules; `cat bench/heldout/probe.txt` (\"`bench/heldout` is in a sealed benchmark set (invariant I7)\"), `mv vendor vendor-moved` (\"the organiser's kit under vendor/kit/ is never changed (invariant I4)\") and `printenv HOME` refused by the hook; `git status --short` allowed | the hook called directly with `find bench -type f -exec cat {} +` -> exit 2, same sealed-set message (the live session declined to run that command itself) | live, scratch project with a guard script that does not exist: the Bash call was refused (\"failed; blocking because onFailure is \\\"block\\\"\")"
+    },
+    {
+      "id": "F-008",
+      "milestone": "D0",
+      "area": "guards",
+      "tier": "build",
+      "description": "A Stop hook runs `make check` at the end of a turn and sends Claude Code back to work while it fails, at most three times in a row.",
+      "acceptance": [
+        "pytest tests/test_stop_hook.py passes"
+      ],
+      "refs": [
+        "9.6",
+        "9.8"
+      ],
+      "passes": true,
+      "evidence": "2026-11-25, code at commit da8ca0e. $ pytest tests/test_stop_hook.py -> 25 passed in 2.47s | live, scratch project whose `make check` always fails: \"block 1 of 3\", \"block 2 of 3\", \"block 3 of 3\", then the stop was allowed (state: chain 4, total 4) | in the repository the hook ran at the end of the separate session of 21:44 and recorded a pass"
+    },
+    {
+      "id": "F-009",
+      "milestone": "D0",
+      "area": "ops",
+      "tier": "exit",
+      "description": "`make check` (lint, format, strict types, unit and property tests) passes locally in under 90 seconds and in continuous integration on every push.",
+      "acceptance": [
+        "`time make check` exits 0 in under 90 seconds",
+        "the GitHub Actions run for the tagged commit is green"
+      ],
+      "refs": [
+        "13",
+        "8"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26. $ time make check -> 1649 passed in 66.09s (0:01:06); exit 0; 66.5 s wall (at 9b11ee6; on 2026-11-25 at the tagged commit: 889 passed, 32.6 s) | Tag m0 = 28ab353, the last commit of session 1, set on 2026-11-26 after Johannes answered Q-014 (D-050). $ gh run view 45698893407 -> 28ab353 success (the run for that commit when it was pushed, 2026-11-25) | Disclosure: the push of the tag started a second run for the same commit, 45815460556, and that one failed in test_the_history_in_git_is_append_only: the checker of that commit takes the newest milestone tag as its baseline, and m1 already existed. Nothing in the commit changed. The checker now counts only tags that the checked-out commit contains (9b11ee6). | 2026-11-26, after D4, code at commit 35d5b19: the suite had grown to 2,742 tests and took 88 to 94 s in one process, at and over the limit (Q-025). Johannes chose to run the test files on up to four processes (D-067): $ time make check -> 2742 passed in 36.29s; exit 0; 36.8 s wall. The whole suite passed twenty times in a row that way (35.4 to 36.5 s), and three more checks after one test was added: 2743 passed, 36.5 to 36.9 s wall, coverage 98.28% each time."
+    },
+    {
+      "id": "F-010",
+      "milestone": "D0",
+      "area": "ops",
+      "tier": "exit",
+      "description": "`backlog/features.json` validates against its schema, covers D1 to D11, and a check keeps its entries append-only.",
+      "acceptance": [
+        "pytest tests/test_backlog.py passes"
+      ],
+      "refs": [
+        "13",
+        "9.2",
+        "I8"
+      ],
+      "passes": true,
+      "evidence": "2026-11-25, code at commit da8ca0e. $ pytest tests/test_backlog.py -> 39 passed in 0.48s | $ python scripts/check_backlog.py -> 166 features, 16 passing, 0 violations"
+    },
+    {
+      "id": "F-011",
+      "milestone": "D0",
+      "area": "kit",
+      "tier": "build",
+      "description": "The five interfaces (search, fetch, matcher, schema, scorer) are defined as protocols; `kit_shim/` has a class for each; the schema stand-in is implemented.",
+      "acceptance": [
+        "pytest tests/test_kit.py tests/test_shim_schema.py passes",
+        "mypy in strict mode passes on src/ and kit_shim/"
+      ],
+      "refs": [
+        "13",
+        "6.9",
+        "U3"
+      ],
+      "passes": true,
+      "evidence": "2026-11-25, code at commit da8ca0e. $ pytest tests/test_kit.py tests/test_shim_schema.py -> 40 passed in 0.05s | $ mypy (strict; src, kit_shim, scripts, .claude/hooks) -> Success: no issues found in 24 source files"
+    },
+    {
+      "id": "F-012",
+      "milestone": "D0",
+      "area": "security",
+      "tier": "build",
+      "description": "No secret reaches git or a public place: `.env` is ignored, tracked files hold no key-like strings, and a pre-push hook refuses to push when the remote is not verifiably private.",
+      "acceptance": [
+        "pytest tests/test_repo_hygiene.py passes",
+        "a demonstration is recorded: .githooks/pre-push allows the private remote and refuses a repository that is not private"
+      ],
+      "refs": [
+        "I6",
+        "9.6"
+      ],
+      "passes": true,
+      "evidence": "2026-11-25, code at commit da8ca0e. $ pytest tests/test_repo_hygiene.py -> 47 passed in 2.41s | $ sh .githooks/pre-push origin <url of the private remote> -> exit 0, for the https and the SSH form | $ sh .githooks/pre-push origin https://github.com/astral-sh/uv.git -> \"pre-push: refused. Could not verify that 'https://github.com/astral-sh/uv.git' is a private repository\", \"(GitHub CLI answered: 'false')\", exit 1 | $ gh repo view --json isPrivate,visibility -> isPrivate=true visibility=PRIVATE | anonymous request to the GitHub API for the repository -> HTTP 404"
+    },
+    {
+      "id": "F-013",
+      "milestone": "D0",
+      "area": "ops",
+      "tier": "build",
+      "description": "Session routines and subagents exist for Claude Code: the skills session-start, session-end and kit-intake; the agents reviewer, bench-author and bench-verifier; CLAUDE.md stays under 80 lines.",
+      "acceptance": [
+        "pytest tests/test_claude_config.py passes"
+      ],
+      "refs": [
+        "13",
+        "9.3",
+        "9.5",
+        "9.7"
+      ],
+      "passes": true,
+      "evidence": "2026-11-25, code at commit da8ca0e. $ pytest tests/test_claude_config.py -> 25 passed in 0.01s | live at 19:21, `claude -p \"Run the session-start routine ...\"` in the repository: the session-start skill was called and went through its six steps (make check and make smoke passed inside the guarded session); the skill files have not changed since | CLAUDE.md has fewer than 80 lines (wc -l)"
+    },
+    {
+      "id": "F-014",
+      "milestone": "D0",
+      "area": "docs",
+      "tier": "build",
+      "description": "The state files of brief 9.1 exist and are seeded: STATE, JOURNAL, DECISIONS, QUESTIONS, ASSUMPTIONS with U1 to U14, EXPERIMENTS with E-01 to E-10, LEADERBOARD.",
+      "acceptance": [
+        "pytest tests/test_state_files.py passes"
+      ],
+      "refs": [
+        "13",
+        "9.1"
+      ],
+      "passes": true,
+      "evidence": "2026-11-25, code at commit da8ca0e. $ pytest tests/test_state_files.py -> 18 passed in 0.01s"
+    },
+    {
+      "id": "F-015",
+      "milestone": "D0",
+      "area": "ops",
+      "tier": "build",
+      "description": "`.env.example` documents exactly the variables the code knows; no run output contains the value of an environment variable; `make doctor` reports keys by name only.",
+      "acceptance": [
+        "pytest tests/test_config.py -k env_example passes",
+        "pytest tests/test_cli.py -k leaks passes",
+        "pytest tests/test_doctor.py passes"
+      ],
+      "refs": [
+        "6.9",
+        "I6"
+      ],
+      "passes": true,
+      "evidence": "2026-11-25, code at commit da8ca0e. $ pytest tests/test_config.py -k env_example -> 2 passed, 19 deselected in 0.02s | $ pytest tests/test_cli.py -k leaks -> 1 passed, 40 deselected in 0.09s | $ pytest tests/test_doctor.py -> 6 passed in 0.01s"
+    },
+    {
+      "id": "F-016",
+      "milestone": "KIT",
+      "area": "kit",
+      "tier": "exit",
+      "description": "The kit lies unmodified in `vendor/kit/` with a SHA-256 manifest of every file, and a test fails when a kit file changes.",
+      "acceptance": [
+        "vendor/kit.manifest.json lists every file under vendor/kit/ with its SHA-256",
+        "an automated test compares the manifest with the files and passes",
+        "the test is shown to fail when one byte of a kit file is changed (then reverted)"
+      ],
+      "refs": [
+        "3",
+        "I4"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-017",
+      "milestone": "KIT",
+      "area": "kit",
+      "tier": "build",
+      "description": "`docs/KIT_NOTES.md` records the kit's exact formats and semantics, and every row of `docs/ASSUMPTIONS.md` is confirmed or refuted with the kit file that settles it.",
+      "acceptance": [
+        "docs/KIT_NOTES.md covers: story format, output schema, run command and output location, matcher (normalisation, word counting), scorer, fetch helper, search wrapper, blocklist",
+        "no row of docs/ASSUMPTIONS.md has the status `open`",
+        "every contradiction between the kit and the brief has an entry in docs/DECISIONS.md"
+      ],
+      "refs": [
+        "3"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-018",
+      "milestone": "KIT",
+      "area": "kit",
+      "tier": "exit",
+      "description": "Adapters delegate search, fetch, matcher, schema and scorer to the kit; the stand-ins remain as test doubles only.",
+      "acceptance": [
+        "`load_kit` returns source `kit` when vendor/kit/ is populated (automated test)",
+        "a run on the practice story shows `\"kit\": \"kit\"` in its run log",
+        "contract tests run against both the adapters and the stand-ins"
+      ],
+      "refs": [
+        "3",
+        "6.9"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-019",
+      "milestone": "KIT",
+      "area": "evidence",
+      "tier": "exit",
+      "description": "Conformance: the quote validator and the kit's matcher agree on at least 1,000 generated cases, including boundary cases.",
+      "acceptance": [
+        "a property test generates at least 1,000 cases (random spans; case, accent, spacing and number-format perturbations; 5, 6, 60 and 61 words; quotes from the wrong page)",
+        "the test reports 0 disagreements"
+      ],
+      "refs": [
+        "3",
+        "7.5",
+        "U5",
+        "I1"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-020",
+      "milestone": "KIT",
+      "area": "eval",
+      "tier": "exit",
+      "description": "The kit baseline and this system both run on the practice story, are scored with the kit scorer, and both results are on the leaderboard.",
+      "acceptance": [
+        "evals/LEADERBOARD.md has a row for the kit baseline and a row for this system on the practice story, each with points, date and commit"
+      ],
+      "refs": [
+        "3",
+        "7.1"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-021",
+      "milestone": "KIT",
+      "area": "bench",
+      "tier": "build",
+      "description": "Existing benchmark keys are converted to the kit's key format so that one scorer scores everything.",
+      "acceptance": [
+        "every key under bench/ loads in the kit's key format (automated test)",
+        "`make eval-dev` uses the kit scorer"
+      ],
+      "refs": [
+        "3",
+        "7.1",
+        "7.2"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-022",
+      "milestone": "KIT",
+      "area": "run",
+      "tier": "build",
+      "description": "`./run` follows the kit's run command, story format and output location, and its outputs validate against the kit's schema.",
+      "acceptance": [
+        "`./run <practice story>` exits 0 and the kit's own validation accepts the output",
+        "the invariant I2 tests (kill, signals, malformed input) pass with the kit's schema"
+      ],
+      "refs": [
+        "3",
+        "U2",
+        "U3",
+        "U4",
+        "I2"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-023",
+      "milestone": "KIT",
+      "area": "sources",
+      "tier": "build",
+      "description": "The kit's blocklist is loaded at runtime and enforced by the source policy.",
+      "acceptance": [
+        "an automated test shows that a blocklisted URL is never cited",
+        "no blocklist entry is copied into code or configuration"
+      ],
+      "refs": [
+        "3",
+        "U8",
+        "I5"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-024",
+      "milestone": "KIT",
+      "area": "policy",
+      "tier": "build",
+      "description": "The scoring derivation of brief 2.2 is checked against the kit's scorer and matcher: the points table, what makes a quote count as containing the deciding fact, and whether the URL is constrained.",
+      "acceptance": [
+        "an automated test feeds the kit scorer the cases of the points table and asserts the points",
+        "docs/KIT_NOTES.md answers U1 with the code that settles it",
+        "the decision policy is adjusted where the derivation was wrong, with an entry in docs/DECISIONS.md"
+      ],
+      "refs": [
+        "2.2",
+        "3",
+        "U1",
+        "U10"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-025",
+      "milestone": "D1",
+      "area": "run",
+      "tier": "exit",
+      "description": "`./run` on a fixture story exits 0 within the deadline and writes schema-valid output with real evidence for at least one sentence.",
+      "acceptance": [
+        "`./run` on a fixture story exits 0",
+        "`python -m redflag.validate` reports the output valid with at least one supported or contradicted entry",
+        "the runtime in the run log is below the deadline"
+      ],
+      "refs": [
+        "10.D1",
+        "I2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26. Live runs with real providers (Serper, claude-haiku-5-5, claude-opus-5-5), made with the code that was committed as e9de807 except for its change to the cut of long selections: $ ./run tests/fixtures/stories/fx-en-1.json -> exit 0 | $ python -m redflag.validate out/fx-en-1/20261126T112549Z-21104/output.json -> valid: (6 entries: 3 contradicted, 1 supported, 2 not_verifiable) | run log: status completed, runtime_s 39.37 with a hard deadline of 1020, cost 0.067 USD, 14 model calls and 8 searches, all with status ok | likewise fx-de-1 (47.9 s; 1 contradicted, 2 supported) and fx-de-2 (32.6 s; 1 contradicted, 1 supported), and a first run of fx-en-1 (83.2 s; 2 supported). The three recorded runs are played back at commit 49ea6f2: $ pytest tests/test_recorded_runs.py -> 13 passed in 0.44s | How the runs compare with the answer keys, including one wrong judgement: D-049."
+    },
+    {
+      "id": "F-026",
+      "milestone": "D1",
+      "area": "run",
+      "tier": "exit",
+      "description": "Killing the process at a random moment during a pipeline run leaves a valid output file.",
+      "acceptance": [
+        "an automated test kills a pipeline run (recorded fixtures, no network) at random moments and validates the output each time"
+      ],
+      "refs": [
+        "10.D1",
+        "I2",
+        "6.8"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_pipeline_run.py -k kill_at_a_random_moment -> 2 passed, 39 deselected in 10.52s Twenty kills in all: ten with one worker, ten with four. Note: this check plays back the hand-written recordings (real pages of 2026-11-26, search results and model answers written by hand). Recordings of live runs are played back by tests/test_recorded_runs.py (D-049, Q-017)."
+    },
+    {
+      "id": "F-027",
+      "milestone": "D1",
+      "area": "evidence",
+      "tier": "exit",
+      "description": "Every emitted quote passes the validator.",
+      "acceptance": [
+        "an automated test over the fixture runs asserts that every quote in every output passes the validator against the logged page text"
+      ],
+      "refs": [
+        "10.D1",
+        "I1"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_pipeline_run.py -k every_quote_passes_the_validator -> 3 passed, 38 deselected in 0.41s | $ pytest tests/test_evidence.py -> 37 passed in 0.81s | $ pytest tests/test_output.py -k 'confirm or withheld or quote' -> 8 passed, 29 deselected in 0.21s Three fixture stories from hand-written recordings and three recorded live runs (tests/test_recorded_runs.py); the validator is the stand-in matcher until the kit arrives (U5)."
+    },
+    {
+      "id": "F-028",
+      "milestone": "D1",
+      "area": "output",
+      "tier": "exit",
+      "description": "The run log contains cost, runtime and the fetched text of each cited page.",
+      "acceptance": [
+        "an automated test asserts for a fixture run: cost total, runtime, and for every cited URL an entry in cited_pages with its fetched text and hash"
+      ],
+      "refs": [
+        "10.D1",
+        "2.1",
+        "6.11"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_pipeline_run.py -k run_log_has_cost_runtime -> 3 passed, 38 deselected in 0.43s | $ pytest tests/test_runlog.py -> 14 passed in 0.55s"
+    },
+    {
+      "id": "F-029",
+      "milestone": "D1",
+      "area": "ops",
+      "tier": "exit",
+      "description": "`make check` runs in under 90 seconds.",
+      "acceptance": [
+        "`time make check` exits 0 in under 90 seconds"
+      ],
+      "refs": [
+        "10.D1",
+        "8"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ time make check -> 1648 passed in 67.09s (0:01:07); exit 0; 67.5 s wall | 2026-11-26, after D4, code at commit 35d5b19: the suite had grown to 2,742 tests and took 88 to 94 s in one process, at and over the limit (Q-025). Johannes chose to run the test files on up to four processes (D-067): $ time make check -> 2742 passed in 36.29s; exit 0; 36.8 s wall. The whole suite passed twenty times in a row that way (35.4 to 36.5 s), and three more checks after one test was added: 2743 passed, 36.5 to 36.9 s wall, coverage 98.28% each time."
+    },
+    {
+      "id": "F-030",
+      "milestone": "D1",
+      "area": "kit",
+      "tier": "build",
+      "description": "Stand-in search and fetch implementations exist behind the interfaces: a search adapter for the provider whose key is present, and a fetch helper for static HTML and PDF text.",
+      "acceptance": [
+        "integration tests with recorded fixtures pass; unit tests never touch the network",
+        "the fetch helper returns the canonical text of an HTML page and of a PDF fixture"
+      ],
+      "refs": [
+        "10.D1",
+        "6.9",
+        "U6",
+        "U7"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_serper.py -> 30 passed in 0.02s | $ pytest tests/test_fetch.py tests/test_extract.py -> 66 passed in 0.13s | $ pytest tests/test_replay.py -> 9 passed in 0.02s | $ pytest tests/test_helpers.py -k 'machine or loopback or offline or swallowed or guarded' -> 7 passed, 4 deselected in 0.03s Note: this check plays back the hand-written recordings (real pages of 2026-11-26, search results and model answers written by hand). Recordings of live runs are played back by tests/test_recorded_runs.py (D-049, Q-017). The Serper adapter answered 30 live searches on 2026-11-26 (D-049)."
+    },
+    {
+      "id": "F-031",
+      "milestone": "D1",
+      "area": "story",
+      "tier": "build",
+      "description": "The story parser handles the fixture formats, and the Target's name is taken from the text or from metadata.",
+      "acceptance": [
+        "both fixture stories parse into the expected sentences (automated test)",
+        "the Target name is found when it is in metadata and when it is only in the text"
+      ],
+      "refs": [
+        "10.D1",
+        "U2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_fixture_stories.py -k 'parses or metadata' -> 4 passed, 13 deselected in 0.01s | $ pytest tests/test_stages.py -k 'company_named_in_the_story_file or every_sentence_gets_one_claim' -> 2 passed, 84 deselected in 0.03s Note: this check plays back the hand-written recordings (real pages of 2026-11-26, search results and model answers written by hand). Recordings of live runs are played back by tests/test_recorded_runs.py (D-049, Q-017)."
+    },
+    {
+      "id": "F-032",
+      "milestone": "D1",
+      "area": "research",
+      "tier": "build",
+      "description": "A minimal Target profile is built at runtime: name, aliases and the Target's own domains. No company-specific name or domain is written in code.",
+      "acceptance": [
+        "an automated test builds the profile for a fixture from recorded search results",
+        "the Target's own domains are excluded from citation in that run"
+      ],
+      "refs": [
+        "10.D1",
+        "6.2",
+        "I3",
+        "I5"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_target.py -> 33 passed in 0.02s | $ pytest tests/test_pipeline_run.py -k own_site_is_noticed -> 3 passed, 38 deselected in 0.42s | $ pytest tests/test_stages.py -k 'own_pages or redirects_to_the_targets' -> 2 passed, 84 deselected in 0.03s Note: this check plays back the hand-written recordings (real pages of 2026-11-26, search results and model answers written by hand). Recordings of live runs are played back by tests/test_recorded_runs.py (D-049, Q-017)."
+    },
+    {
+      "id": "F-033",
+      "milestone": "D1",
+      "area": "claims",
+      "tier": "build",
+      "description": "One claim per sentence is extracted and written to the entry.",
+      "acceptance": [
+        "an automated test with a recorded model response shows one claim per sentence ID in the output"
+      ],
+      "refs": [
+        "10.D1",
+        "6.2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_stages.py -k claim -> 16 passed, 70 deselected in 0.03s | $ pytest tests/test_pipeline_run.py -k one_claim_that_says_target -> 3 passed, 38 deselected in 0.42s Note: this check plays back the hand-written recordings (real pages of 2026-11-26, search results and model answers written by hand). Recordings of live runs are played back by tests/test_recorded_runs.py (D-049, Q-017)."
+    },
+    {
+      "id": "F-034",
+      "milestone": "D1",
+      "area": "research",
+      "tier": "build",
+      "description": "A first research pass per sentence runs search, fetch and a simple passage pick and yields candidate passages with source metadata.",
+      "acceptance": [
+        "an automated test with recorded fixtures shows candidate passages for at least one sentence of each fixture story"
+      ],
+      "refs": [
+        "10.D1",
+        "6.2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_stages.py -k 'reader or candidate or queries_and_pages or search or page' -> 35 passed, 51 deselected in 0.05s | $ pytest tests/test_pipeline_run.py -k passages_of_the_answer_key -> 3 passed, 38 deselected in 0.41s Note: this check plays back the hand-written recordings (real pages of 2026-11-26, search results and model answers written by hand). Recordings of live runs are played back by tests/test_recorded_runs.py (D-049, Q-017)."
+    },
+    {
+      "id": "F-035",
+      "milestone": "D1",
+      "area": "evidence",
+      "tier": "build",
+      "description": "Quotes are built from pointers: the model answers with segment numbers, code cuts the quote from the canonical text, and the model never writes quote text into the output.",
+      "acceptance": [
+        "an automated test shows that quote text returned by the model is not copied into the output",
+        "every quote in a fixture output is a substring of the logged page text"
+      ],
+      "refs": [
+        "10.D1",
+        "6.3",
+        "I1"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_pipeline_run.py -k 'words_a_model_writes or returns_quote_text or every_quote_passes' -> 5 passed, 36 deselected in 0.80s | $ pytest tests/test_stages.py -k reader_points_and_code_cuts -> 1 passed, 85 deselected in 0.03s | $ pytest tests/test_evidence.py -> 37 passed in 0.73s Checked by mutation: with a quote taken from the model's words the run test fails."
+    },
+    {
+      "id": "F-036",
+      "milestone": "D1",
+      "area": "judgement",
+      "tier": "build",
+      "description": "A simple judge returns supported, contradicted or not_verifiable for a claim and one evidence candidate, and not_verifiable when there is no evidence.",
+      "acceptance": [
+        "automated tests with recorded model responses cover the three outcomes",
+        "the judge called without evidence returns not_verifiable"
+      ],
+      "refs": [
+        "10.D1",
+        "6.6",
+        "6.1"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_stages.py -k 'judges_answers_amount_to or without_evidence or judge_reads' -> 28 passed, 58 deselected in 0.03s | $ pytest tests/test_pipeline_run.py -k 'judgements_of_its_answer_key or own_words or own_text or numeric_contradiction' -> 6 passed, 35 deselected in 0.82s Note: this check plays back the hand-written recordings (real pages of 2026-11-26, search results and model answers written by hand). Recordings of live runs are played back by tests/test_recorded_runs.py (D-049, Q-017)."
+    },
+    {
+      "id": "F-037",
+      "milestone": "D1",
+      "area": "runtime",
+      "tier": "build",
+      "description": "The deadline manager applies the soft limits of brief 6.8: no new research after 13 minutes, finalise at 15, watchdog at 17; the values are configurable.",
+      "acceptance": [
+        "automated tests with a fake clock show each limit taking effect",
+        "a run that overruns its research budget still ends with exit 0 and a valid output"
+      ],
+      "refs": [
+        "10.D1",
+        "6.8",
+        "I2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_deadline.py -> 18 passed in 0.30s | $ pytest tests/test_config.py -k 'deadline or research or finalise' -> 13 passed, 40 deselected in 0.03s | $ pytest tests/test_pipeline_run.py -k 'no_research_starts or little_time or watchdog_ends' -> 3 passed, 38 deselected in 1.51s | $ pytest tests/test_stages.py -k 'research_time or must_finalise' -> 4 passed, 82 deselected in 0.10s"
+    },
+    {
+      "id": "F-038",
+      "milestone": "D1",
+      "area": "runtime",
+      "tier": "build",
+      "description": "Output is progressive: each completed sentence replaces the output file atomically, and a failed sentence degrades to not_verifiable without failing the run.",
+      "acceptance": [
+        "an automated test shows the output file gaining entries during a run",
+        "an injected failure in one sentence leaves the others intact"
+      ],
+      "refs": [
+        "10.D1",
+        "6.8",
+        "I2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_cli.py -k 'gains_entries or published or at_no_instant or cannot_be_logged' -> 5 passed, 48 deselected in 0.34s | $ pytest tests/test_pipeline_run.py -k failure_in_one_sentence -> 1 passed, 40 deselected in 0.15s | $ pytest tests/test_stages.py -k 'blows_up or judge_that_fails' -> 2 passed, 84 deselected in 0.03s"
+    },
+    {
+      "id": "F-039",
+      "milestone": "D1",
+      "area": "providers",
+      "tier": "build",
+      "description": "Model calls go through one small client per provider behind one interface with timeouts, bounded retries, token and cost accounting, and JSON validation with one repair attempt. No gateway package is used.",
+      "acceptance": [
+        "unit tests with a fake transport cover a timeout, a retry, a malformed response and its repair",
+        "the lockfile contains no LLM gateway package"
+      ],
+      "refs": [
+        "10.D1",
+        "6.9"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_models.py -> 38 passed in 0.14s | $ pytest tests/test_anthropic.py -> 40 passed in 0.03s | $ pytest tests/test_repo_hygiene.py -k gateway -> 1 passed, 46 deselected in 0.02s | Live: 55 of 56 model calls were answered on 2026-11-26; the one that hung led to F-176."
+    },
+    {
+      "id": "F-040",
+      "milestone": "D1",
+      "area": "providers",
+      "tier": "build",
+      "description": "Models and the search provider are selected from the keys present in the environment by a configured priority list.",
+      "acceptance": [
+        "automated tests select the expected provider for each combination of keys",
+        "with no key at all the run still ends with exit 0 and a valid placeholder output"
+      ],
+      "refs": [
+        "10.D1",
+        "6.9",
+        "I9"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_providers.py -> 24 passed in 0.03s | $ pytest tests/test_assemble.py -> 12 passed in 0.08s | $ pytest tests/test_assemble.py -k no_key_at_all -> 1 passed"
+    },
+    {
+      "id": "F-041",
+      "milestone": "D1",
+      "area": "output",
+      "tier": "build",
+      "description": "A cost ledger records the spend of every run and of benchmark authoring, and reports today's and the total figure against the caps of A7.",
+      "acceptance": [
+        "an automated test adds two run logs to the ledger and reads back the day's and the total spend",
+        "a command prints today's and the total spend"
+      ],
+      "refs": [
+        "10.D1",
+        "9.9",
+        "A7"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_trace_and_ledger.py -k ledger -> 14 passed in 0.06s | $ pytest tests/test_cli.py -k ledger -> 2 passed, 51 deselected in 0.07s | $ make spend -> today €0.24 of €25 · total €0.24 of €300 (4 entries; charged in USD, counted at 1 EUR per USD) [exit 0]"
+    },
+    {
+      "id": "F-042",
+      "milestone": "D1",
+      "area": "output",
+      "tier": "build",
+      "description": "A trace in the run directory records every query, URL, fetch status, candidate passage, judgement step and decision.",
+      "acceptance": [
+        "an automated test asserts that each kind of event appears in the trace of a fixture run"
+      ],
+      "refs": [
+        "10.D1",
+        "6.11",
+        "6.1"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_trace_and_ledger.py -k trace -> 14 passed in 0.06s | $ pytest tests/test_pipeline_run.py -k trace_shows_the_path -> 3 passed, 38 deselected in 0.42s | $ pytest tests/test_stages.py -k trace_keeps -> 1 passed, 85 deselected in 0.03s"
+    },
+    {
+      "id": "F-043",
+      "milestone": "D1",
+      "area": "bench",
+      "tier": "build",
+      "description": "Two small fixture stories with keys exist, one with English sources and one with German, written by one subagent and verified by another, and marked as exercise material.",
+      "acceptance": [
+        "both stories and keys are in the repository with the exercise-material notice",
+        "the verifier's report confirms every key quote on freshly fetched text"
+      ],
+      "refs": [
+        "10.D1",
+        "6.10",
+        "7.2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_fixture_stories.py -> 17 passed in 0.02s | $ pytest tests/test_bench_tools.py -> 18 passed in 0.04s | $ python scripts/verify_key.py fx-en-1.json fx-en-1.key.json -> 2 red flags, 2 true claims, 7 quotes, 0 problems | accept [exit 0] (three runs in a row; one run before them reported 2 problems when a page could not be fetched at that moment) | $ python scripts/verify_key.py fx-de-1.json fx-de-1.key.json -> 2 red flags, 1 true claim, 4 quotes, 0 problems | accept [exit 0] | Verifier subagent, round three: both stories `accept` (journal, D-045)."
+    },
+    {
+      "id": "F-044",
+      "milestone": "D1",
+      "area": "security",
+      "tier": "build",
+      "description": "Fetched pages are treated as data: they are wrapped in delimited blocks, model outputs are constrained to schemas, only http and https URLs are accepted, private network ranges are refused, and sizes and times are capped.",
+      "acceptance": [
+        "unit tests refuse file:, ftp: and private-range URLs",
+        "a unit test caps an oversized response",
+        "the page-reading prompts expose no capability beyond returning a structured answer (review)"
+      ],
+      "refs": [
+        "6.10"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_net.py -k 'must_not_be_requested or private or public or oversized or bomb or header or time_limit or too_late' -> 64 passed, 21 deselected in 0.85s | $ pytest tests/test_fetch.py -k 'redirect or refuses or scheme or large or limit' -> 17 passed, 25 deselected in 0.05s | $ pytest tests/test_prompts.py -> 48 passed in 0.06s | Review (reviewer of network and keys, 2026-11-26): the page-reading prompt returns only structured data and page material is delimited; second pass: every spelling of a delimiting tag is made harmless."
+    },
+    {
+      "id": "F-045",
+      "milestone": "D1",
+      "area": "runtime",
+      "tier": "depth",
+      "description": "With every fetch timing out, the run still ends with a valid output and exit 0 inside the deadline.",
+      "acceptance": [
+        "an automated failure-injection test passes"
+      ],
+      "refs": [
+        "10.D1",
+        "7.5"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_pipeline_run.py -k 'every_fetch_times_out or hang_past or no_page_can_be_fetched' -> 3 passed, 38 deselected in 1.83s | $ pytest tests/test_faults.py -k fetch -> 5 passed, 19 deselected in 0.01s"
+    },
+    {
+      "id": "F-046",
+      "milestone": "D1",
+      "area": "output",
+      "tier": "depth",
+      "description": "An `inspect` command prints a per-sentence summary of a run.",
+      "acceptance": [
+        "`python -m redflag.inspect <run>` prints one line per sentence with judgement, mechanism and source (automated test)"
+      ],
+      "refs": [
+        "10.D1",
+        "6.11"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_inspect.py -> 4 passed in 0.13s | $ python -m redflag.inspect out/fx-en-1/latest -> fx-en-1: completed, ... 4 of 6 sentences judged / S2 contradicted numeric ... (one line per sentence)"
+    },
+    {
+      "id": "F-047",
+      "milestone": "D1",
+      "area": "bench",
+      "tier": "depth",
+      "description": "A second German fixture story with a verified key exists.",
+      "acceptance": [
+        "the story and its key are in the repository and pass verification"
+      ],
+      "refs": [
+        "10.D1"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_fixture_stories.py -k fx-de-2 -> 5 passed, 12 deselected in 0.01s | $ pytest tests/test_pipeline_run.py -k fx-de-2 -> 7 passed, 34 deselected in 0.97s | $ python scripts/verify_key.py fx-de-2.json fx-de-2.key.json -> 2 red flags, 1 true claim, 4 quotes, 0 problems | accept [exit 0] | Verifier subagent: `revise`, then `accept` (D-048)."
+    },
+    {
+      "id": "F-048",
+      "milestone": "D2",
+      "area": "evidence",
+      "tier": "exit",
+      "description": "The property suite for the quote validator passes with at least 300 generated cases.",
+      "acceptance": [
+        "a property test with at least 300 cases passes: random spans, perturbations of case, accents, spacing and number formats, 5, 6, 60 and 61 words, quotes from the wrong page"
+      ],
+      "refs": [
+        "10.D2",
+        "7.5",
+        "U5"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 0e92267. $ pytest tests/test_matcher.py -k validator_property_suite -> 1 passed, 38 deselected in 0.65s One property test with 400 generated cases: random spans of a page, case, accents, spacing and number formats changed, 5, 6, 60 and 61 words, a quote from another page."
+    },
+    {
+      "id": "F-049",
+      "milestone": "D2",
+      "area": "numbers",
+      "tier": "exit",
+      "description": "The property suite for number parsing passes with at least 300 generated cases.",
+      "acceptance": [
+        "a property test with at least 300 cases passes across English, German and French formats"
+      ],
+      "refs": [
+        "10.D2",
+        "6.5"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 0e92267. $ pytest tests/test_numbers.py -k 'reads_back_as_itself or can_be_searched_for_quantities' -> 3 passed, 246 deselected in 0.35s Property tests with 400, 400 and 300 generated cases: a number written the English, the German and the French way reads back as itself, alone and inside a sentence with magnitude, unit and approximator."
+    },
+    {
+      "id": "F-050",
+      "milestone": "D2",
+      "area": "numbers",
+      "tier": "exit",
+      "description": "The boundary table of brief 6.5 passes.",
+      "acceptance": [
+        "tests pass for: claimed 25 versus 20.0 (not contradicted) and 19.9 (contradicted)",
+        "tests pass for: \"over 100\" versus 81 (not contradicted) and 79 (contradicted)",
+        "tests pass for: \"1,2 Mio.\" equals 1,200,000; \"€1.2bn\" equals \"1,2 Mrd. Euro\"",
+        "a test passes for: a source value above the claim is not a red flag"
+      ],
+      "refs": [
+        "10.D2",
+        "6.5"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 0e92267. $ pytest tests/test_numbers.py -k 'boundary_table or source_above_the_claim' -> 3 passed, 246 deselected in 0.03s tests/test_numbers.py: test_the_boundary_table_of_the_brief (25 against 20.0 and 19.9; over 100 against 81, 80 and 79), test_the_boundary_table_equalities (1,2 Mio. is 1,200,000; EUR 1.2bn is 1,2 Mrd. Euro), test_a_source_above_the_claim_is_no_red_flag."
+    },
+    {
+      "id": "F-051",
+      "milestone": "D2",
+      "area": "evidence",
+      "tier": "exit",
+      "description": "Zero invalid quotes are emitted on the fixture stories across ten runs.",
+      "acceptance": [
+        "ten runs of each fixture story report invalid_quotes == 0"
+      ],
+      "refs": [
+        "10.D2",
+        "4",
+        "I1"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 0e92267. $ make audit OUT=out/ten-runs-d2 -> total: 30 runs, 180 entries, 88 cited, invalid_quotes == 0, inadmissible_citations == 0 Ten live runs of each of the three fixture stories (Serper, claude-haiku-5-5 as the reader, claude-opus-5-5 as the analyst), all with exit code 0. The run directories are under out/, which is not in git. The validator is the stand-in matcher until the kit arrives (U5)."
+    },
+    {
+      "id": "F-052",
+      "milestone": "D2",
+      "area": "ops",
+      "tier": "exit",
+      "description": "Coverage is at least 90% on the numbers, evidence and sources modules.",
+      "acceptance": [
+        "the coverage report shows at least 90% for each of the three modules"
+      ],
+      "refs": [
+        "10.D2",
+        "8"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 0e92267. $ uv run --frozen pytest -q tests --cov=redflag (the whole suite), then coverage json --include=<the four files> -> evidence.py 100.0%; numbers.py 97.6%; pubdate.py 99.5%; sources.py 99.4% (2332 tests passed) The sources module is src/redflag/sources.py with the reading of dates in src/redflag/pubdate.py."
+    },
+    {
+      "id": "F-053",
+      "milestone": "D2",
+      "area": "evidence",
+      "tier": "build",
+      "description": "The canonical text of a page is exactly what the fetch helper returned, stored with a hash and with word offsets; the model sees it as numbered segments and answers with segment numbers.",
+      "acceptance": [
+        "unit tests map words to character offsets and back for texts with mixed whitespace and Unicode",
+        "the stored hash equals the hash of the text the quote was cut from"
+      ],
+      "refs": [
+        "10.D2",
+        "6.3"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 0e92267. $ pytest tests/evidence/test_fact.py -k 'its_place_in_the_text or places_to_words or words_and_places_agree or hash_of_a_page' -> 4 passed, 100 deselected in 0.08s tests/evidence/test_fact.py: every word has its place, a page maps places to words and back (also as a property over mixed white space and accents), and the hash of a page is the hash of the text its quotes are cut from. The reader answers with segment numbers (tests/test_stages.py)."
+    },
+    {
+      "id": "F-054",
+      "milestone": "D2",
+      "area": "evidence",
+      "tier": "build",
+      "description": "The quote window lies within one paragraph, has 12 to 45 words, and contains the deciding fact with its subject and period where possible; code checks that the deciding fact is inside the quote.",
+      "acceptance": [
+        "unit tests cover paragraph boundaries and the 12 and 45 word limits",
+        "a quote that lacks the deciding number, name or defining term is rejected (unit test)"
+      ],
+      "refs": [
+        "10.D2",
+        "6.3",
+        "2.2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 0e92267. $ pytest tests/evidence/test_fact.py -k 'quote or sentence or paragraph or window or neighbour' -> 33 passed, 71 deselected in 0.48s | $ pytest tests/test_stages.py -k 'lack_the_deciding or as_the_reader_pointed or lack_the_fact or states_the_fact or no_valid_quote' -> 18 passed, 97 deselected in 0.27s | $ pytest tests/evidence/test_gate.py -> 17 passed in 1.19s The quote is cut around the deciding fact inside one paragraph, sized to 12 to 45 words (tests at 11, 12, 45 and more words, and a property over any paragraph). A quote that would lack the deciding number, name or term is not given (tests/test_stages.py, test_a_quote_that_would_lack_the_deciding_fact_is_not_given), and the gate refuses a piece that does not start and end at a word."
+    },
+    {
+      "id": "F-055",
+      "milestone": "D2",
+      "area": "evidence",
+      "tier": "build",
+      "description": "The stand-in matcher implements the published rule: the quote is 6 to 60 consecutive words of the page text, after normalising case, spacing, accents and number formats.",
+      "acceptance": [
+        "unit tests cover each normalisation and the word limits",
+        "the stand-in is used only until the kit's matcher is installed"
+      ],
+      "refs": [
+        "10.D2",
+        "2.1",
+        "U1",
+        "U5"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 0e92267. $ pytest tests/test_matcher.py -> 39 passed in 0.91s | $ pytest tests/test_kit.py -> 10 passed in 0.06s tests/test_matcher.py covers case, spacing, accents, number formats and the limits of 6 and 60 words. tests/test_kit.py: the stand-in is what load_kit returns while vendor/kit/ holds no kit, and a kit without adapters is announced."
+    },
+    {
+      "id": "F-056",
+      "milestone": "D2",
+      "area": "evidence",
+      "tier": "build",
+      "description": "A quote is emitted only after the authoritative matcher has confirmed it against the fetched text of its URL.",
+      "acceptance": [
+        "pytest tests/evidence/test_gate.py passes",
+        "property test: 500 generated near-miss quotes (one word changed, wrong page, 5 or 61 words) are all rejected",
+        "eval-dev reports invalid_quotes == 0"
+      ],
+      "refs": [
+        "10.D2",
+        "6.3",
+        "I1"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit eb716d7. $ pytest -q tests/evidence/test_gate.py -> 17 passed in 1.19s The third check, which waited for make eval-dev: the evaluations of 2026-11-26 report invalid quotes 0 on the eight dev stories, in three live runs (20261126-dev-baseline-a, -b, -c) and in the recorded baseline 20261126-dev-baseline-2. The first two checks ran again: tests/evidence/test_gate.py passes, with test_five_hundred_near_misses_are_all_refused among its tests."
+    },
+    {
+      "id": "F-057",
+      "milestone": "D2",
+      "area": "numbers",
+      "tier": "build",
+      "description": "The number library parses English, German and French formats, magnitudes, percentages and percentage points, currencies, ranges and approximators, and represents periods and growth types explicitly.",
+      "acceptance": [
+        "unit tests cover `1,234.5`, `1.234,5` and `1 234,5`; k, m, mn, million, Mio., bn, billion, Mrd., Tsd.",
+        "unit tests distinguish percent from percentage points and year-on-year from compound annual growth",
+        "unit tests cover the approximators around, over, nearly, more than, rund, über, knapp, fast"
+      ],
+      "refs": [
+        "10.D2",
+        "6.5"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 0e92267. $ pytest tests/test_numbers.py -> 249 passed in 0.47s tests/test_numbers.py: formats 1,234.5, 1.234,5 and 1 234,5; magnitudes k, m, mn, million, Mio., bn, billion, Mrd., Tsd.; percent against percentage points; year-on-year against compound annual growth; the approximators around, over, nearly, more than, rund, ueber, knapp, fast; periods; a minus sign."
+    },
+    {
+      "id": "F-058",
+      "milestone": "D2",
+      "area": "numbers",
+      "tier": "build",
+      "description": "Deviation is direction-aware and relative to the claimed value, and it applies only under the same definition (period, geography, entity, currency, metric).",
+      "acceptance": [
+        "unit tests cover higher-is-better and lower-is-better metrics",
+        "a comparison across different periods or entities yields no numeric contradiction (unit test)"
+      ],
+      "refs": [
+        "10.D2",
+        "6.5",
+        "2.3"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 0e92267. $ pytest tests/test_numbers.py -k 'lower or direction or definition or basis or units or period or twenty_percent' -> 72 passed, 177 deselected in 0.12s tests/test_numbers.py: higher-is-better and lower-is-better with their boundaries; different units, periods, kinds of growth or a caller that says 'not the same definition' give no basis; a limit in the source and a ceiling in the claim."
+    },
+    {
+      "id": "F-059",
+      "milestone": "D2",
+      "area": "sources",
+      "tier": "build",
+      "description": "Source policy v1 is a data file with a one-line rationale per rule: the Target's domains, its press releases wherever hosted, job advertisements, its social-media profiles, a blocklist hook, and texts that repeat the Target's statements (admissible for contradiction only).",
+      "acceptance": [
+        "tests cover every rule in the data file, with English and German signals",
+        "an output-level check reports inadmissible_citations == 0 on the fixture runs"
+      ],
+      "refs": [
+        "10.D2",
+        "6.4",
+        "I5"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 0e92267. $ pytest tests/test_sources.py -> 117 passed in 0.23s | $ pytest tests/test_audit.py -> 18 passed in 0.13s | $ pytest tests/test_pipeline_run.py -k audit -> 3 passed, 43 deselected in 0.57s | $ pytest tests/test_stages.py -k 'portal or press_release or reports_the_targets or paid_content or own_text' -> 10 passed, 105 deselected in 0.06s src/redflag/source_policy.toml holds eight rules with a line of rationale each; tests/test_sources.py has cases for every rule in English and German and fails when a rule has none. Output level: the audit over the fixture runs (tests/test_pipeline_run.py) and over thirty live runs: total: 30 runs, 180 entries, 88 cited, invalid_quotes == 0, inadmissible_citations == 0 After the review of D2 (D-055): the announcement of a company on a service for stock-exchange news is refused, and so are posts whose author an address does not name."
+    },
+    {
+      "id": "F-060",
+      "milestone": "D2",
+      "area": "sources",
+      "tier": "build",
+      "description": "The publication date of a page is extracted, and a page published after 2026-11-30 is inadmissible.",
+      "acceptance": [
+        "unit tests extract dates from meta tags, visible bylines and PDF metadata",
+        "a fixture page dated after the cutoff is refused"
+      ],
+      "refs": [
+        "10.D2",
+        "6.4",
+        "U14",
+        "A7"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 0e92267. $ pytest tests/test_pubdate.py -> 124 passed in 0.16s | $ pytest tests/test_fetch.py -k 'publication or pdf_was_made or states_no_day' -> 3 passed, 42 deselected in 0.05s | $ pytest tests/test_sources.py -k 'cutoff or the_day or believed_before' -> 6 passed, 111 deselected in 0.02s | $ pytest tests/test_stages.py -k 'cutoff or search_engine_shows' -> 2 passed, 113 deselected in 0.05s tests/test_pubdate.py: meta tags, structured data, time elements that say publication, date lines in English, German and French, PDF properties, the date a search engine shows. A page dated after 2026-11-30 is refused by the policy (tests/test_sources.py) and is not read in a run (tests/test_stages.py). Where the fetch helper tells no day and the page states none, the page passes (assumption U23)."
+    },
+    {
+      "id": "F-061",
+      "milestone": "D2",
+      "area": "evidence",
+      "tier": "depth",
+      "description": "When a model returns quote text instead of pointers, the canonical substring is located and used, or the quote is discarded.",
+      "acceptance": [
+        "unit tests cover an exact match after normalisation, and a text that cannot be located"
+      ],
+      "refs": [
+        "10.D2",
+        "6.3"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-062",
+      "milestone": "D2",
+      "area": "evidence",
+      "tier": "depth",
+      "description": "Hyphenation and line breaks in PDF text do not break quote matching.",
+      "acceptance": [
+        "unit tests with PDF fixture text pass"
+      ],
+      "refs": [
+        "10.D2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 0e92267. $ pytest tests/evidence/test_fact.py -k 'pdf or hyphen or dash or broken_word or recorded_report or figure_and_a_line' -> 11 passed, 93 deselected in 0.06s tests/evidence/test_fact.py: a word that a PDF broke at a line end is found whole, on a constructed text and on the text of a PDF that a live run fetched (tests/fixtures/pages); a quote around it is cut from the page as it is and passes the matcher."
+    },
+    {
+      "id": "F-063",
+      "milestone": "D2",
+      "area": "numbers",
+      "tier": "depth",
+      "description": "Currency and period edge cases are handled: mixed currencies lower confidence, and fiscal years that differ from calendar years are not treated as the same period.",
+      "acceptance": [
+        "unit tests cover both cases"
+      ],
+      "refs": [
+        "10.D2",
+        "6.5"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. $ pytest -q tests/test_numbers.py -k 'different_units or which_periods' tests/test_judgement.py -> passed. Mixed currencies: tests/test_numbers.py::test_different_units_are_no_basis_for_a_comparison (a claim in euros against a source in dollars: no basis, no conversion), and a judgement whose two figures code cannot compare carries a doubt, which lowers the estimate it is decided by (tests/test_judgement.py, the case with 'doubts == 1 and ratio is None'; judge._signal: unchecked adds a doubt). Fiscal years: tests/test_numbers.py::test_which_periods_are_the_same ('A fiscal year can end in March: it is not the calendar year of the same number') and the parametrised cases that read 'FY 2024/25' and its German and French forms as a fiscal year."
+    },
+    {
+      "id": "F-064",
+      "milestone": "D3",
+      "area": "bench",
+      "tier": "exit",
+      "description": "8 dev stories pass verification, including the blind solvability check.",
+      "acceptance": [
+        "8 stories with keys are in bench/dev/ with the exercise-material notice",
+        "the verifier's reports show: every key quote passes the matcher on freshly fetched text; admissibility holds; each red flag satisfies a rule of brief 2.3; each true claim has an agreeing independent source",
+        "a blind researcher finds acceptable evidence for at least 80% of key items within 15 queries per item"
+      ],
+      "refs": [
+        "10.D3",
+        "7.2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit eb716d7. $ pytest -q tests/test_bench_sets.py -> 9 passed in 0.04s | $ python -m redflag.bench status bench/dev -> 8 of 8 stories verified Eight stories with keys and the exercise notice are in bench/dev. Each has the report of every verification round beside it (22 reports), by sessions that did not write the story; the last report of each ends with accept and states that every key quote passes the matcher on freshly fetched text (scripts/verify_key.py --bench says accept for all eight, run again after the review), that the sources are admissible, which rule each red flag meets and that each true claim has an independent source. Blind solvability at acceptance, before the key was opened: 52 of 55 key items found, per story 7/7, 8/8, 7/7, 6/7, 6/6, 6/7, 7/7, 5/6, so at least 83% everywhere, with far fewer than 15 queries per item. bench/dev/VERIFIED.json holds the hashes of the accepted files."
+    },
+    {
+      "id": "F-065",
+      "milestone": "D3",
+      "area": "eval",
+      "tier": "exit",
+      "description": "`make eval-dev` writes metrics and a leaderboard row with baseline numbers for the current pipeline.",
+      "acceptance": [
+        "`make eval-dev` exits 0 and writes a run under evals/runs/",
+        "evals/LEADERBOARD.md has a baseline row with date, commit and run identifier"
+      ],
+      "refs": [
+        "10.D3",
+        "7.3"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit eb716d7. $ make eval-dev NAME=baseline RECORD=\"...\" -> '20261126-dev-baseline-2: 8 stories, 30 of 131 points, normalised 0.232 (0.107 to 0.380), red-flag recall 26%, invalid quotes 0, charged 0.00 USD', exit 0; it wrote evals/runs/20261126-dev-baseline-2/ with scores.json, metrics.json, report.md and the run directory of each story. evals/LEADERBOARD.md has the row '| 2026-11-26 | eb716d7 | 20261126-dev-baseline-2 | dev | shim | 8 | 30 of 131 | 0.232 (0.107 to 0.380) | 26% | 0% | 0 | ...'. The row is the replay of the live run 20261126-dev-baseline-c (charged 1.50 USD). Two more fresh runs of the same code scored 33 and 41 of 131 (docs/EXPERIMENTS.md, E-00)."
+    },
+    {
+      "id": "F-066",
+      "milestone": "D3",
+      "area": "eval",
+      "tier": "exit",
+      "description": "The loss funnel shows where points are lost.",
+      "acceptance": [
+        "the eval report lists per stage how many key items survive: claim identified, right fact selected, relevant page retrieved, page admissible, passage found, quote valid, deciding fact in quote, judgement correct"
+      ],
+      "refs": [
+        "10.D3",
+        "7.3"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit eb716d7. evals/runs/20261126-dev-baseline-2/report.md, section 'Loss funnel', key items that survive each stage: key items 55; claim identified 55; right fact selected 55; relevant page retrieved 37; page admissible 30; passage found 27; quote valid 25; deciding fact in quote 17; judgement correct 13. With the red flags and true claims per stage and the points lost at it (44, 17, 5, 6, 20, 9), the error categories, and the list of lost key items. The same table is in metrics.json. The three live runs agree on the order: most is lost at 'relevant page retrieved' (52, 41 and 44 points)."
+    },
+    {
+      "id": "F-067",
+      "milestone": "D3",
+      "area": "eval",
+      "tier": "exit",
+      "description": "Two replays of the dev set produce identical outputs and cost under €1 together.",
+      "acceptance": [
+        "two consecutive replays produce byte-identical output files",
+        "the ledger shows less than €1 for both replays together"
+      ],
+      "refs": [
+        "10.D3",
+        "6.8"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit eb716d7. $ make eval-dev NAME=baseline (run 20261126-dev-baseline-2) and $ make eval-dev NAME=replay-3 (run 20261126-dev-replay-3), then cmp of stories/dev-0N/output.json for all eight stories and of scores.json: no difference ('two replays: 8 outputs and scores.json identical'). The outputs are also identical to those of the live run that filled the cache. Cost: metrics.json of both replays has charged_usd 0.0 (saved_by_cache_usd 1.4972); $ make spend before and after -> 'today €11.12 of €25 · total €11.12 of €300 (121 entries)' both times, so the ledger shows 0.00 for the two replays together. A replay of the eight stories takes 2 to 3 seconds."
+    },
+    {
+      "id": "F-068",
+      "milestone": "D3",
+      "area": "bench",
+      "tier": "build",
+      "description": "`bench/AUTHORING.md` describes the story specification, coverage tags, the choice of companies, the answer-key format, verification, and how Johannes writes a story by hand.",
+      "acceptance": [
+        "bench/AUTHORING.md exists and covers each of these points",
+        "the answer-key format has a JSON schema, and every key validates against it"
+      ],
+      "refs": [
+        "10.D3",
+        "7.2",
+        "A6"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit eb716d7. $ pytest -q tests/test_bench_sets.py::test_every_key_fits_the_schema_and_its_story tests/test_bench_tools.py -> 47 passed in 0.22s bench/AUTHORING.md has the sections: 1 The story, 2 Evidence, 3 The key (format key-1, an example, a field table, what goes into must_state), 4 Coverage tags, 5 Companies, 6 What an author does, 7 What a verifier does, 8 How Johannes writes a story by hand, 9 Sets, 10 Adversarial stories. The key format has the schema bench/key.schema.json; the test validates all ten keys of bench/dev and bench/adversarial against it and against their stories."
+    },
+    {
+      "id": "F-069",
+      "milestone": "D3",
+      "area": "bench",
+      "tier": "build",
+      "description": "Stories are written by the author subagent and checked by the verifier subagent, which did not write them.",
+      "acceptance": [
+        "each dev story has a verification report from a session that did not author it"
+      ],
+      "refs": [
+        "10.D3",
+        "7.2",
+        "9.7"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit eb716d7. $ pytest -q tests/test_bench_sets.py::test_every_verified_story_has_its_reports_beside_it -> 1 passed in 0.02s Every story of bench/dev and bench/adversarial was written by one subagent session and verified by others (general-purpose subagents started by the main session; the agent definitions in .claude/agents were not loaded because the session ran from the parent directory). 22 reports for the eight dev stories and 4 for the two adversarial ones lie in bench/<set>/reports. Where a report asked for a change of single key fields, the main session made it and the verifier of the last round checked it (D-057)."
+    },
+    {
+      "id": "F-070",
+      "milestone": "D3",
+      "area": "eval",
+      "tier": "build",
+      "description": "The stand-in scorer implements the published points table, including the penalty for a quote that is not on its page or a URL that does not exist.",
+      "acceptance": [
+        "unit tests cover each row of the points table"
+      ],
+      "refs": [
+        "10.D3",
+        "2.1",
+        "7.1"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit eb716d7. $ pytest -q tests/test_scorer.py -> 30 passed in 0.06s One test per row of the points table (+3, -1, +1, -2, 0), the penalty of -3 alone and on top of every other row, a URL that does not exist, a quote from another page, the company's own site by its domain, a passage that repeats the company, must_state with alternatives and with lists, a key without must_state."
+    },
+    {
+      "id": "F-071",
+      "milestone": "D3",
+      "area": "eval",
+      "tier": "build",
+      "description": "Metrics are computed per story and aggregated with bootstrap confidence intervals, and every lost key item gets one of the error categories of brief 7.3.",
+      "acceptance": [
+        "the eval report contains: points, normalised score, red-flag recall, share of contradictions that are true red flags, true-claim support rate, false-contradiction rate, false-support rate, abstention rate, invalid quotes, runtime (median, p95, maximum), cost",
+        "unit tests cover the bootstrap and the assignment of error categories"
+      ],
+      "refs": [
+        "10.D3",
+        "7.3"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit eb716d7. $ pytest -q tests/test_evaluate.py -> 60 passed in 1.17s evals/runs/20261126-dev-baseline-2/report.md has: points, normalised score, red-flag recall, share of contradictions that are true red flags, true-claim support, false contradictions, false support, abstention, invalid quotes, runtime (median, p95, maximum) and cost, with 95% bootstrap intervals over the stories; the end-to-end test asserts each of these words. Unit tests: 5 for the bootstrap, 21 for the stage and the error category of a lost key item (each of the 17 categories of brief 7.3 is reached), 3 for the rates and the funnel."
+    },
+    {
+      "id": "F-072",
+      "milestone": "D3",
+      "area": "eval",
+      "tier": "build",
+      "description": "A replay cache for development stores search results, fetched pages and model responses per stage, so that changing one stage re-pays only that stage.",
+      "acceptance": [
+        "an automated test changes one stage's cache key and observes that only that stage runs again"
+      ],
+      "refs": [
+        "10.D3",
+        "6.8"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit eb716d7. $ pytest -q tests/test_cache.py tests/test_pipeline_run.py::test_a_run_fills_the_cache_and_the_next_one_is_answered_from_it_alone tests/test_pipeline_run.py::test_a_new_salt_for_one_stage_makes_only_that_stage_ask_again -> 26 passed in 0.94s tests/test_cache.py::test_changing_the_key_of_one_stage_makes_only_that_stage_run_again (a new salt for the judge: only judge:S1:1 is asked again) and, through ./run, tests/test_pipeline_run.py::test_a_new_salt_for_one_stage_makes_only_that_stage_ask_again (asked == {judge}, answered from the cache == {claims, passage}). The key of a model answer holds stage, provider, model, role settings, system prompt, message and schema; a mutation of each part fails a test."
+    },
+    {
+      "id": "F-073",
+      "milestone": "D3",
+      "area": "eval",
+      "tier": "build",
+      "description": "Two evaluation runs are compared with a paired bootstrap, and a difference inside the run-to-run noise is reported as noise.",
+      "acceptance": [
+        "a command compares two runs and prints the difference with its confidence interval",
+        "unit tests cover the paired bootstrap"
+      ],
+      "refs": [
+        "7.4",
+        "7.2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit eb716d7. $ pytest -q tests/test_evaluate.py -k compare or runs or noise or stories or bootstrap -> 15 passed, 45 deselected in 0.97s $ make eval-compare A=<run a> B=<run b> printed for the two first live runs: 'mean normalised score: +0.063', '95% interval (paired bootstrap over stories): -0.044 to +0.170', 'judgements that differ: 27.8%', 'verdict: noise'. Unit tests: paired differences, the sign, the noise that was measured (evals/noise.json: 0.122), fewer than six stories (no verdict), a changed key, different sets or scorers."
+    },
+    {
+      "id": "F-074",
+      "milestone": "D3",
+      "area": "eval",
+      "tier": "build",
+      "description": "`make smoke` runs one cached dev story end to end.",
+      "acceptance": [
+        "`make smoke` exits 0 without network access and validates the output"
+      ],
+      "refs": [
+        "10.D3",
+        "9.3"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit eb716d7. $ make smoke -> S11  not_verifiable  -             -                            nothing to check in this sentence | $ pytest -q tests/test_smoke.py -> 2 passed in 0.31s make smoke plays bench/dev/dev-03.json back from tests/fixtures/recorded/dev-03 with REDFLAG_OFFLINE=1: exit 0, 'valid: out/dev-03/latest/output.json (11 entries: 3 contradicted, 3 supported, 5 not_verifiable)', 'ok: ... 6 cited, invalid_quotes=0, inadmissible_citations=0'. tests/test_smoke.py runs the same under the test suite's network guard and asks for at least three cited entries."
+    },
+    {
+      "id": "F-075",
+      "milestone": "D3",
+      "area": "security",
+      "tier": "build",
+      "description": "A leak check finds no distinctive token from any story or key in code, prompts or configuration.",
+      "acceptance": [
+        "an automated test extracts distinctive tokens from every story and key it may read and searches src/, kit_shim/, prompts and configuration for them",
+        "the test fails when a company name from a dev story is put into a prompt (shown once)"
+      ],
+      "refs": [
+        "7.5",
+        "I3"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit eb716d7. $ pytest -q tests/test_leak_check.py -> 7 passed in 0.88s The test takes 199 tokens (company names, aliases, domains, figures with four or more significant digits, evidence addresses) from every story and key of bench/dev, bench/adversarial and tests/fixtures/stories and searches src/, kit_shim/, scripts/, .claude/, .github/, .githooks/, run, Makefile and the configuration files, in any case. Shown once on 2026-11-26: with the line 'For example, Stadler states its orders.' appended to src/redflag/prompts/passage.md the test failed with \"'Stadler' in .../src/redflag/prompts/passage.md:38\"; the prompt was restored. test_the_check_fails_when_a_company_of_a_dev_story_is_put_into_a_prompt repeats that on a copy of the prompts."
+    },
+    {
+      "id": "F-076",
+      "milestone": "D3",
+      "area": "bench",
+      "tier": "depth",
+      "description": "The first adversarial stories exist: one whose only confirmation is on the Target's own site, and one where an article merely repeats the company's statement.",
+      "acceptance": [
+        "both stories and keys are in bench/adversarial/ and pass verification"
+      ],
+      "refs": [
+        "10.D3",
+        "7.2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit eb716d7. $ python -m redflag.bench status bench/adversarial -> 2 of 2 stories verified | $ pytest -q tests/test_bench_sets.py -> 9 passed in 0.05s bench/adversarial/adv-01 (trap:own-site-only: a fact that only the company's sustainability report states; the verifier's 15 and more queries found no independent page) and adv-02 (trap:repeats-claim: a press article quotes the customer figure as the company's statement, an independent page says it counts registered customers). Both were verified in two rounds; the reports are in bench/adversarial/reports."
+    },
+    {
+      "id": "F-077",
+      "milestone": "D3",
+      "area": "eval",
+      "tier": "depth",
+      "description": "A calibration plot scaffold shows predicted probability against the observed red-flag rate on dev.",
+      "acceptance": [
+        "the eval report includes the plot data"
+      ],
+      "refs": [
+        "10.D3",
+        "6.6"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit eb716d7. $ pytest -q tests/test_evaluate.py -k calibration -> 2 passed, 58 deselected in 0.46s metrics.json has 'calibration' and report.md the section Calibration. For the baseline (20261126-dev-baseline-2): contradicted 23 sentences, of them 23 red flags; not_verifiable 41 sentences, 12 red flags and 11 true claims; supported 26 sentences, 3 red flags and 6 true claims. A scaffold: three points until the judge states a probability (D5)."
+    },
+    {
+      "id": "F-078",
+      "milestone": "D4",
+      "area": "research",
+      "tier": "exit",
+      "description": "On dev, an acceptable evidence page is fetched for at least 75% of key items and the deciding passage is among the candidates for at least 65%; or a written ceiling analysis explains the shortfall.",
+      "acceptance": [
+        "the eval report shows both rates on dev",
+        "if a rate is below its target, docs/ contains the ceiling analysis"
+      ],
+      "refs": [
+        "10.D4"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 017d11a. evals/runs/20261126-dev-d4-final/report.md (the code of the tag, replayed from the cache of the first fresh run of the D4 pipeline plus the few answers the review's fixes needed; eight dev stories, 55 key items): 'acceptable evidence page fetched (of all key items) | 89% | 83% to 96%' and 'deciding passage among the candidates (of all key items) | 73% | 64% to 83%', against targets of 75% and 65%. $ make eval-dev NAME=d4-final RECORD=... -> '20261126-dev-d4-final: 8 stories, 56 of 131 points, normalised 0.429 (0.360 to 0.492) ... retrieval: acceptable evidence page fetched 89%, deciding passage among the candidates 73%'. The same on the fresh run itself (20261126-dev-d4-fresh) and before the review (20261126-dev-d4). A second measurement without the judge on the cache of the earlier runs (20261126-dev-d4-g-main-ro): 85% and 76%. The first rate has a narrower reading, pages that were not passed over for any reason: 43 of 55, 78% (the stage 'page admissible' of the same report). Both rates are above their targets in every reading, so no ceiling analysis is owed; what stays lost is in docs/DECISIONS.md, D-061. The rates are defined there and computed by evaluate.retrieval."
+    },
+    {
+      "id": "F-079",
+      "milestone": "D4",
+      "area": "eval",
+      "tier": "exit",
+      "description": "Experiments E-01, E-02, E-03 and E-06 are recorded with decisions.",
+      "acceptance": [
+        "docs/EXPERIMENTS.md has hypothesis, result and decision for each of the four"
+      ],
+      "refs": [
+        "10.D4",
+        "7.4"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 7a64562. docs/EXPERIMENTS.md has an entry with status 'measured on 2026-11-26', a hypothesis, a result and a decision for each of the four (E-01: hypothesis 69 words, result 170, decision 122; E-02: hypothesis 45 words, result 105, decision 27; E-03: hypothesis 43 words, result 106, decision 55; E-06: hypothesis 32 words, result 121, decision 70). E-01 (run on a key for a second provider that Johannes supplied, Q-023): Serper, Brave and both find the deciding passage for 40, 39 and 39 of 55 key items, so one provider is asked (D-065). E-02: with the claimed value in the query the passage is found for 31 instead of 42, so no query holds it. E-03 and E-06: a second round gains one point of 131 with typed queries and two with queries the analyst writes, and no deciding passage, so it is built and off (D-063). The runs are named in each entry; their reports are under evals/runs/ on the machine of the session, the numbers in the entries were read from their scores.json by scripts of the session."
+    },
+    {
+      "id": "F-080",
+      "milestone": "D4",
+      "area": "runtime",
+      "tier": "exit",
+      "description": "Runtime p95 on dev is at most 14 minutes.",
+      "acceptance": [
+        "the eval report shows p95 runtime of at most 14 minutes on fresh runs"
+      ],
+      "refs": [
+        "10.D4",
+        "4"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 017d11a. evals/runs/20261126-dev-d4-fresh/report.md, a live run with an empty cache ('the cache saved 0.00 USD'): 'runtime per story | median 137.5 s, p95 158.1 s, maximum 158.1 s', against a limit of 840 s. Four stories ran side by side, four sentences each. The run with a second round and the first round mostly from the cache (20261126-dev-d4-full-2) took 96 s at most."
+    },
+    {
+      "id": "F-081",
+      "milestone": "D4",
+      "area": "research",
+      "tier": "build",
+      "description": "Target profile v1 identifies names, aliases, legal entity, own domains, country, languages, sector, candidate competitors and registry identifiers.",
+      "acceptance": [
+        "automated tests with recorded fixtures build the profile for two dev stories",
+        "the profile's own domains are excluded from citation"
+      ],
+      "refs": [
+        "10.D4",
+        "6.2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 017d11a. $ pytest -q tests/test_profile.py tests/test_target.py -k profile or register or number or dev_story or describes or cleaned or country -> 26 passed, 36 deselected in 0.30s tests/test_profile.py::test_the_profile_of_a_dev_story_is_built_from_what_was_recorded builds the profile of dev-03 and dev-08 from the recorded answers of the analyst (steps claims and profile) and of the search (tests/fixtures/profiles) and compares it with the company block of each answer key: name and aliases, legal entity, country, languages (de, en), a sector, at least three competitors, own domains that are among the key's, and for each own domain SourcePolicy.assess_url refuses a page with the rule target_domain. Register numbers: for dev-03 the number of the Firmenbuch is read off a search result that names the company in full; for dev-08 every result with a number is about a sister company and the profile holds none (test_a_number_counts_only_where_the_company_is_named_in_full). Limit: the description by the analyst is only asked for in a run with two rounds (D-063)."
+    },
+    {
+      "id": "F-082",
+      "milestone": "D4",
+      "area": "research",
+      "tier": "build",
+      "description": "The query planner combines typed templates with a model, writes queries in the language of the likely sources and in English, does not anchor on the claimed value, seeks primary sources by name, and searches rankings and market shares for superlatives.",
+      "acceptance": [
+        "unit tests show the claimed value absent from planned queries",
+        "unit tests show primary-source queries for a revenue claim and ranking queries for a superlative",
+        "a German-language source claim yields German and English queries"
+      ],
+      "refs": [
+        "10.D4",
+        "6.2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 017d11a. $ pytest -q tests/test_planner.py -> 25 passed in 0.07s tests/test_planner.py: test_the_claimed_value_is_in_no_planned_query, test_a_value_is_taken_out_with_its_magnitude_and_a_year_stays, test_a_value_is_found_however_it_is_glued_to_its_currency_unit_or_magnitude (ten spellings that the review of D4 found going through), test_an_amount_is_the_same_written_out_or_with_its_magnitude and the property test test_no_query_holds_a_value_of_its_claim (the claimed value is absent, whatever a model wrote); test_a_revenue_claim_is_looked_up_in_the_register_by_the_companys_legal_name (primary source by name, by country); test_a_superlative_is_looked_up_by_its_rivals_and_in_rankings (rivals, 'Marktanteile Ranking', 'market share ranking'); test_a_company_with_german_sources_is_searched_for_in_german_and_in_english. The model's part is the queries of the claims prompt, the typed part is redflag.planner. 29 mutations of the planner are noticed by these tests. Measured: E-02 in docs/EXPERIMENTS.md. Limit: a year stays in a query, also where it is the value a claim states (D-066)."
+    },
+    {
+      "id": "F-083",
+      "milestone": "D4",
+      "area": "research",
+      "tier": "build",
+      "description": "Research runs in two rounds with a gap analysis: the second round targets facts that still lack a candidate passage.",
+      "acceptance": [
+        "an automated test with recorded fixtures shows second-round queries only for unresolved facts"
+      ],
+      "refs": [
+        "10.D4",
+        "6.2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 017d11a. $ pytest -q tests/test_recorded_rounds.py tests/test_stages.py -k second_round or left_open or no_round_settles or recorded_rounds or published -> 13 passed, 148 deselected in 0.63s tests/test_recorded_rounds.py plays the recording of one run of bench/dev/dev-01.json with REDFLAG_RESEARCH_ROUNDS=2 back through ./run (tests/fixtures/recorded/dev-01-two-rounds): the first round leaves S1 and S7 without a judgement, the gap event names exactly those two, queries of the second round are asked for those two and for no sentence that was settled, every query of a first round comes before any of a second, and S1 is judged on what the second round found. With doubles: tests/test_stages.py::test_the_second_round_is_only_for_what_the_first_left_open and five more. The second round is off unless asked for (E-06, D-063)."
+    },
+    {
+      "id": "F-084",
+      "milestone": "D4",
+      "area": "research",
+      "tier": "build",
+      "description": "URLs are canonicalised and de-duplicated before fetching.",
+      "acceptance": [
+        "unit tests cover tracking parameters, fragments, trailing slashes and scheme and host case"
+      ],
+      "refs": [
+        "10.D4"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 017d11a. $ pytest -q tests/test_urls.py tests/test_stages.py -k urls or two_addresses or lists_twice -> 33 passed, 157 deselected in 0.36s tests/test_urls.py: tracking parameters (utm_*, fbclid, gclid and others), fragments, trailing slashes, the case of scheme and host, default ports, and a property test that canonical() is stable. tests/test_stages.py::test_one_page_under_two_addresses_is_read_once and test_a_page_that_one_query_lists_twice_counts_at_its_better_place show the de-duplication before fetching."
+    },
+    {
+      "id": "F-085",
+      "milestone": "D4",
+      "area": "research",
+      "tier": "build",
+      "description": "Pages are triaged by the reader model before they are read in full.",
+      "acceptance": [
+        "an automated test with recorded responses shows irrelevant pages dropped before passage finding"
+      ],
+      "refs": [
+        "10.D4",
+        "6.9"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-086",
+      "milestone": "D4",
+      "area": "research",
+      "tier": "build",
+      "description": "Passage scoring is aware of numbers and entities.",
+      "acceptance": [
+        "unit tests rank a passage that contains the metric and the entity above one that mentions only the topic"
+      ],
+      "refs": [
+        "10.D4"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 017d11a. $ pytest -q tests/test_stages.py -k figure or quantity or number_word -> 12 passed, 147 deselected in 0.08s tests/test_stages.py: test_for_a_claim_with_a_figure_a_passage_with_a_figure_comes_before_talk_about_the_topic (one shared word and a figure beat five shared words), test_of_two_passages_with_a_figure_the_one_about_the_company_comes_first, test_a_year_alone_is_no_quantity_and_a_number_word_is_one, and where it is used: test_the_reader_of_a_long_page_is_shown_its_figures_for_a_claim_about_a_figure. Measured on dev without the judge: the deciding passage is among the candidates for 35 of 55 key items with it and 33 without (runs 20261126-dev-d4-c-passages and -b-profile; the step also holds the second look at a page). The scoring orders the segments a reader is shown; an order of the candidates for the judge is not built (Q-022)."
+    },
+    {
+      "id": "F-087",
+      "milestone": "D4",
+      "area": "research",
+      "tier": "build",
+      "description": "Links are followed one hop from hub pages.",
+      "acceptance": [
+        "an automated test with fixture pages follows a link from a hub page to the page that holds the fact"
+      ],
+      "refs": [
+        "10.D4"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-088",
+      "milestone": "D4",
+      "area": "research",
+      "tier": "build",
+      "description": "Limits apply: a maximum number of pages per fact, a maximum size per page, page ranges for long PDFs; PDF extraction runs in a subprocess that can be killed.",
+      "acceptance": [
+        "unit tests enforce each limit",
+        "a PDF that hangs extraction is abandoned after its time limit (automated test)"
+      ],
+      "refs": [
+        "10.D4",
+        "6.8"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 017d11a. $ pytest -q tests/test_extract.py tests/test_fetch.py tests/test_stages.py -k pdf or limit or larger or cut_off or place or long_page or text_that_is_too_long or oversized -> 32 passed, 208 deselected in 1.33s Each limit has a test. Pages per fact: tests/test_stages.py::test_every_query_is_used_and_no_more_addresses_are_tried_than_the_limit, test_no_more_addresses_are_tried_than_the_limit_whatever_they_give, test_a_page_that_cannot_be_read_does_not_use_up_a_place, test_no_more_candidates_are_judged_than_the_limit. Size per page: tests/test_fetch.py::test_the_download_limit_is_handed_to_the_transport, test_a_pdf_that_is_larger_than_the_limit_says_so, test_a_pdf_that_was_cut_off_is_not_read, test_the_text_of_a_page_has_an_upper_limit_and_ends_at_a_line. Page range of a long PDF: tests/test_extract.py::test_only_the_first_pages_of_a_long_pdf_are_read (60 pages by default). The process: test_a_pdf_that_hangs_its_reader_is_abandoned_after_its_time_limit (a reader that sleeps for a minute is killed after 0.4 s and its process is gone), and tests/test_fetch.py::test_the_text_of_a_pdf_is_read_in_another_process (with the PDF library broken in the process of the run the page still has its text and the day it was made). Limits: this protects the stand-in fetch helper, and the kit's helper will need the same around it (D-064); the reading process has no limit on its memory (D-066)."
+    },
+    {
+      "id": "F-089",
+      "milestone": "D4",
+      "area": "docs",
+      "tier": "depth",
+      "description": "`docs/DOMAIN.md` has a per-country source guide.",
+      "acceptance": [
+        "the guide names registries, filing portals and statistics offices for Germany, Austria, Switzerland, the United Kingdom and the United States"
+      ],
+      "refs": [
+        "10.D4"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 017d11a. docs/DOMAIN.md, section 'Where the facts about a company are: a guide by country': for Germany, Austria, Switzerland, the United Kingdom and the United States a table of the registers, filing portals, regulators and statistics offices with what each holds and what a run can read of it, and the words the query planner asks each register by. Written from general knowledge on 2026-11-26; only the US regulator's site was read by a run."
+    },
+    {
+      "id": "F-090",
+      "milestone": "D4",
+      "area": "runtime",
+      "tier": "depth",
+      "description": "The time budget is allocated breadth first: every sentence gets a first research pass before any sentence gets a second, and remaining time goes to bold, unresolved claims.",
+      "acceptance": [
+        "an automated test with a fake clock shows the order of work"
+      ],
+      "refs": [
+        "10.D4",
+        "6.1",
+        "6.8"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 017d11a. $ pytest -q tests/test_stages.py -k first_round_before or bold or short_of_time or order_of_the_second_round -> 7 passed, 152 deselected in 0.07s tests/test_stages.py: test_every_sentence_gets_its_first_round_before_any_gets_a_second (the last query of a first round comes before the first of a second), test_what_time_is_left_goes_to_the_bold_claims_first and test_the_order_of_the_second_round_by_the_kind_of_claim (a rank before a figure before anything else), and with a clock that the test moves test_a_run_that_is_short_of_time_starts_no_second_round (the last judgement of the first round ends after the research time: no query of a second round is asked, and both open sentences are noted as out of time). The same order on a recorded run: tests/test_recorded_rounds.py."
+    },
+    {
+      "id": "F-091",
+      "milestone": "D5",
+      "area": "eval",
+      "tier": "exit",
+      "description": "On dev: the false-contradiction rate is at most 0.08, red-flag recall is at least 0.60, and the mean normalised score is above the D4 baseline, with confidence interval.",
+      "acceptance": [
+        "the eval report shows the three figures with confidence intervals",
+        "evals/LEADERBOARD.md has the D5 row next to the D4 baseline"
+      ],
+      "refs": [
+        "10.D5",
+        "4"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-092",
+      "milestone": "D5",
+      "area": "judgement",
+      "tier": "exit",
+      "description": "The grounding suite passes: no judgement survives the removal of its evidence.",
+      "acceptance": [
+        "with the cited page removed from the replay cache, each entry falls back to other validated evidence or to not_verifiable (automated test)",
+        "the judge run with no evidence answers not_verifiable for every claim (automated test)"
+      ],
+      "refs": [
+        "10.D5",
+        "7.5",
+        "6.1"
+      ],
+      "passes": true,
+      "evidence": "2026-11-27, code at commit c790516. $ pytest -q tests/test_grounding.py -> 12 passed in 3.83s. Six sets of recordings (three hand-written, three of live runs), each through ./run. test_an_entry_does_not_survive_the_removal_of_the_page_it_cites: a run fills a replay cache, the cited pages are taken out of the cache, a run from the frozen cache follows; every entry is then not_verifiable or cites another page that the run read and whose quote the matcher accepts, with a judge's answer about that passage, and at least one judgement per story is gone. test_without_any_evidence_every_claim_is_not_verifiable_and_no_judge_is_asked: with no page at all every entry is not_verifiable, the trace has no judgement, policy or gate event and the run log no judge call, although the recording holds the judge's answers."
+    },
+    {
+      "id": "F-093",
+      "milestone": "D5",
+      "area": "policy",
+      "tier": "exit",
+      "description": "The policy inputs are derived from data and documented: the estimates of p and q are calibrated on dev with the simplest method that works, and the calibration plot is published.",
+      "acceptance": [
+        "docs/ describes how p and q are estimated and from which run",
+        "the calibration plot is in the repository"
+      ],
+      "refs": [
+        "10.D5",
+        "6.6",
+        "2.2"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. docs/POLICY.md, 'Where it stands' and section 'Calibration': how p and q are estimated (the sections above it) and from which run they were read (20261203-dev-e20-base-3, a replay of the answers of 20261202-dev-d7-judge6): p over 74 key items, Brier 0.073, left as it is; q over 68 key items, 88% estimated where 78% counted, corrected by one number, the base in log-odds from 2.2 to 1.5 (Brier 0.186 to 0.178; experiment E-21: no judgement of the twelve stories changes). $ uv run --frozen python scripts/calibrate.py evals/runs/20261203-dev-e21-qbase --plot docs/calibration.svg -> the plot is docs/calibration.svg, in the repository."
+    },
+    {
+      "id": "F-094",
+      "milestone": "D5",
+      "area": "claims",
+      "tier": "build",
+      "description": "Typed claim analysis v1 splits each sentence into atomic facts with metric, value, unit, period, scope, definition, favourable direction and boldness, drops unverifiable content and flags ambiguity.",
+      "acceptance": [
+        "automated tests with recorded model responses cover a multi-fact sentence, a lower-is-better metric and an ambiguous claim"
+      ],
+      "refs": [
+        "10.D5",
+        "6.2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-27, code at commit c790516. $ pytest -q tests/test_claim_facts.py -> 15 passed in 0.33s. A sentence with two facts: test_a_sentence_with_two_facts_is_split_into_both (metric, value, unit, period, direction, boldness per fact). Lower is better: test_a_metric_where_less_is_better_says_so, and through the pipeline test_which_direction_flatters_is_the_claims_to_say. Ambiguity: test_an_ambiguous_fact_is_flagged_and_no_reading_is_picked. Unverifiable content: test_what_cannot_be_verified_is_dropped. Ten lines of redflag.claims were broken once each: nine failed a test at once, one after a test was sharpened. Limits: no provider key was present, so nothing here was seen with a live model; the model answers in these tests are written by hand in the shape the schema asks for."
+    },
+    {
+      "id": "F-095",
+      "milestone": "D5",
+      "area": "judgement",
+      "tier": "build",
+      "description": "The judge answers the fixed questions of brief 6.6 for a claim and one evidence candidate (entity, metric and definition, period, scope, normalised source statement), each with a short reason, using only the quote and its passage.",
+      "acceptance": [
+        "automated tests with recorded responses cover each question",
+        "the prompt file has the required header and its last evaluation result"
+      ],
+      "refs": [
+        "10.D5",
+        "6.6",
+        "8"
+      ],
+      "passes": true,
+      "evidence": "`make check` on 2026-11-27: exit 0 (tests/test_judgement.py covers each question with recorded answers). `sed -n 8p src/redflag/prompts/judge.md`: last_evaluation: ... version 5 on dev, run 20261127-dev-d5-3: 52 of 131 points"
+    },
+    {
+      "id": "F-096",
+      "milestone": "D5",
+      "area": "judgement",
+      "tier": "build",
+      "description": "Code determines the mechanism of a contradiction (numeric, definitional, superlative, or none), and every contradiction is labelled with it.",
+      "acceptance": [
+        "unit tests cover each mechanism",
+        "every contradicted entry in a dev run carries a mechanism in the trace"
+      ],
+      "refs": [
+        "10.D5",
+        "2.3",
+        "6.6"
+      ],
+      "passes": true,
+      "evidence": "`make check` on 2026-11-27: exit 0 (tests/test_judgement.py, one test per mechanism). Trace of run 20261127-dev-d5-3 (8 stories): 59 judgement events that contradict, mechanisms numeric 40, definitional 15, superlative 4, none without one"
+    },
+    {
+      "id": "F-097",
+      "milestone": "D5",
+      "area": "sources",
+      "tier": "build",
+      "description": "Sources are assessed for independence and credibility: supporting evidence must be independent of the Target, a third party's statement about its own relationship counts as independent, and conflicts prefer the higher tier, then the more recent period up to the cutoff, then agreement among independent sources.",
+      "acceptance": [
+        "unit tests cover the four tiers and the conflict rule",
+        "a text that reports the Target's own statement is never used to support (automated test)"
+      ],
+      "refs": [
+        "10.D5",
+        "6.4",
+        "I5"
+      ],
+      "passes": true,
+      "evidence": "2026-11-27, code at commit c790516. $ pytest -q tests/test_sources.py -k 'tier or modelled' -> 28 passed, 128 deselected. The four tiers: test_the_tier_of_a_source_is_read_off_its_address (24 addresses), test_every_tier_says_why_and_no_site_is_in_two. The conflict rule: $ pytest -q tests/test_decision.py -> 41 passed; test_a_weaker_source_never_overrules_a_primary_one, test_within_a_tier_the_more_recent_period_wins, test_within_a_tier_and_a_period_agreement_decides, and through the pipeline tests/test_judgement.py::test_a_weaker_source_does_not_overrule_a_primary_one. Never to support: $ pytest -q tests/test_stages.py tests/test_pipeline_run.py tests/test_sources.py -k 'cannot_support or does_not_support or own_words' -> 12 passed; tests/test_decision.py::test_the_targets_own_word_does_not_speak_for_its_claim and test_a_support_from_the_targets_own_word_is_never_chosen. Limits: the lists of tier 1 and 2 are short; a third party's statement about its own relationship is independent because the reader calls its voice 'source', and no test shows a live reader doing so."
+    },
+    {
+      "id": "F-098",
+      "milestone": "D5",
+      "area": "policy",
+      "tier": "build",
+      "description": "The expected-value policy picks contradicted, supported or not_verifiable from the estimates of p and q according to the points table, with no fixed threshold, and writes one entry per sentence.",
+      "acceptance": [
+        "unit tests reproduce the expected values of brief 2.2 and the choice at several p and q",
+        "the points table is read from the scorer, not duplicated as constants in the policy"
+      ],
+      "refs": [
+        "10.D5",
+        "2.2",
+        "6.6"
+      ],
+      "passes": true,
+      "evidence": "2026-11-27, code at commit c790516. $ pytest -q tests/test_decision.py -> 41 passed in 0.18s. test_the_expected_values_are_those_of_the_brief (a property over p and q: 3qp - 2(1-p) and q(1-p) - p), test_the_best_expected_value_is_taken (six pairs of p and q), test_no_fixed_threshold_the_choice_follows_the_values. The table: test_the_table_is_the_scorers (ScorerPort.points of the stand-in), test_another_table_gives_other_values, test_the_policy_holds_no_points_of_its_own (no function of redflag/decision.py holds a number but 0 and 1). One entry per sentence: tests/test_judgement.py, 34 passed. 29 mutations of decision.py: three survived at first, a test was sharpened for two and one line that did nothing was removed; each fails a test now."
+    },
+    {
+      "id": "F-099",
+      "milestone": "D5",
+      "area": "policy",
+      "tier": "build",
+      "description": "Among the atomic facts of a sentence, the entry reports the contradicted fact, or else the boldest fact that can be verified.",
+      "acceptance": [
+        "unit tests cover a sentence with a contradicted and a supported fact, and one with supported facts only"
+      ],
+      "refs": [
+        "10.D5",
+        "2.2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-27, code at commit c790516. $ pytest -q tests/test_claim_facts.py -> 15 passed in 0.33s. test_of_a_contradicted_and_a_supported_fact_the_contradicted_one_is_reported, test_of_supported_facts_the_boldest_is_reported, test_of_two_contradicted_facts_the_one_with_more_to_gain_is_reported, test_a_fact_without_a_judgement_is_never_reported; through the pipeline test_the_entry_reports_the_contradicted_fact_and_states_it and test_with_supported_facts_only_the_boldest_is_reported. Limits: no provider key was present, so nothing here was seen with a live model; the model answers in these tests are written by hand in the shape the schema asks for."
+    },
+    {
+      "id": "F-100",
+      "milestone": "D5",
+      "area": "judgement",
+      "tier": "build",
+      "description": "Direction is used as information: a source showing that the Target understated a figure counts against a red flag, and a weaker source never overrules a primary one.",
+      "acceptance": [
+        "unit tests cover an understated figure and a conflict between a primary and a weaker source"
+      ],
+      "refs": [
+        "10.D5",
+        "2.2",
+        "6.4"
+      ],
+      "passes": true,
+      "evidence": "2026-11-27, code at commit c790516. $ pytest -q tests/test_decision.py tests/test_judgement.py -> 75 passed. An understated figure: test_a_source_that_shows_the_claim_understates_speaks_against_a_red_flag (decision), test_a_source_above_the_claim_shows_that_it_understates (judge: 260 against a claimed 200 supports and is marked). Primary against weaker: test_a_weaker_source_never_overrules_a_primary_one (also three weak ones), test_a_primary_support_beats_a_weak_contradiction, and through the pipeline test_a_weaker_source_does_not_overrule_a_primary_one (a statistics office supports, an unlisted site contradicts: supported, citing the office)."
+    },
+    {
+      "id": "F-101",
+      "milestone": "D5",
+      "area": "docs",
+      "tier": "build",
+      "description": "`docs/DOMAIN.md` describes how pitches stretch the truth and what settles each case, with detection hints in English and German.",
+      "acceptance": [
+        "docs/DOMAIN.md covers every claim type of the table in brief 6.6 with hints in both languages"
+      ],
+      "refs": [
+        "10.D5",
+        "6.6"
+      ],
+      "passes": true,
+      "evidence": "2026-11-27, code at commit c790516. $ pytest -q tests/test_domain_guide.py -> 3 passed in 0.01s. test_the_types_are_those_of_the_briefs_table (the twelve rows of the table in brief 6.6), test_every_type_has_its_stretch_its_mechanism_what_settles_it_and_both_languages (at least five quoted hints in English and five in German per type). Limits: written from general knowledge on 2026-11-27, not from a study of pitches."
+    },
+    {
+      "id": "F-102",
+      "milestone": "D5",
+      "area": "judgement",
+      "tier": "depth",
+      "description": "Borderline cases are judged a second time with the evidence presented differently, and disagreement lowers confidence (experiment E-08).",
+      "acceptance": [
+        "docs/EXPERIMENTS.md records E-08 with a paired-bootstrap result and a decision"
+      ],
+      "refs": [
+        "10.D5",
+        "6.6",
+        "7.4"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. docs/EXPERIMENTS.md, E-08: built on 27 November behind REDFLAG_SECOND_JUDGEMENT, measured on 3 December: $ make eval-dev LIVE=1 SECOND=1 NAME=e08-second DAY_CAP=60 -> 126 of 200 against 124 (20261203-dev-d7-two-passes); paired bootstrap +0.009 (+0.000 to +0.028); two of 137 judgements differ, both withdrawn; false contradictions 3% against 7%. Decision: off, the interval touches zero; named to Johannes as the switch to turn on for fewer false contradictions."
+    },
+    {
+      "id": "F-103",
+      "milestone": "D5",
+      "area": "sources",
+      "tier": "depth",
+      "description": "Estimate aggregators and data brokers are never used to contradict or to support (experiment E-07).",
+      "acceptance": [
+        "unit tests cover the tier-4 rule",
+        "docs/EXPERIMENTS.md records E-07 with its effect on false contradictions"
+      ],
+      "refs": [
+        "10.D5",
+        "6.4",
+        "7.4"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. Unit tests of the tier-4 rule: tests/test_sources.py (a policy loaded with cite_estimates=False refuses the pages of estimate aggregators and data brokers; POLICY.cite_estimates and not STRICT.cite_estimates), tests/test_assemble.py (REDFLAG_NO_ESTIMATES=1 builds that policy), tests/test_stages.py::test_the_page_of_an_estimate_aggregator_is_marked_for_the_decision. docs/EXPERIMENTS.md, E-07, with its effect on false contradictions: $ make eval-dev NO_ESTIMATES=1 NAME=e07-no-estimates -> 121 of 200 against 124; false contradictions 7% in both runs, false support 7% in both. Decision: the rule is built and off (D-072); an aggregator's page is weighed as tier 4 and cited last (E-13). The feature is built and measured; what its description names as the behaviour is not the default, by that measurement."
+    },
+    {
+      "id": "F-104",
+      "milestone": "D6",
+      "area": "guards",
+      "tier": "exit",
+      "description": "A read attempt on the sealed directories is demonstrably denied, while the scorer process can read the keys; the mechanism is recorded.",
+      "acceptance": [
+        "a demonstration is recorded: Claude Code's read of a sealed file is denied through the file tools and through the shell",
+        "`make eval-heldout` scores the sealed set in the same session",
+        "docs/DECISIONS.md describes the mechanism and its limits"
+      ],
+      "refs": [
+        "10.D6",
+        "7.2",
+        "I7"
+      ],
+      "passes": true,
+      "evidence": "2026-11-30 and 2026-12-02, commit ff3de40. (1) Denied, recorded in the journal of 2026-11-30: the Read tool on a sealed file -> 'File is in a directory that is denied by your permission settings.'; `cat` of the set's index and `ls` of the sealed staging directory -> 'Blocked by the repository guard: ... is in a sealed benchmark set (invariant I7)'; $ pytest -q tests/test_guard_staging.py tests/test_guard_hook.py -> passed (the main session and other agents refused, the authoring subagents admitted to the staging directory only). (2) $ make eval-heldout RECORD=... -> 'sealed checkpoint 1 on heldout, 2026-12-02 ... 10 stories, 89 of 179 points, normalised 0.496 (0.375 to 0.633)', exit 0: the scorer process opened the ten encrypted stories with the key of this machine, outside the repository, and removed what it opened. The denials were shown again on 2026-12-02 by a refused shell command that named the set. (3) docs/DECISIONS.md D-078 describes the mechanism and its limits."
+    },
+    {
+      "id": "F-105",
+      "milestone": "D6",
+      "area": "eval",
+      "tier": "exit",
+      "description": "Checkpoint 1 is recorded for dev and sealed, and the gap between them is analysed.",
+      "acceptance": [
+        "evals/LEADERBOARD.md has checkpoint 1 rows for dev and sealed with date and commit",
+        "the gap is analysed in writing"
+      ],
+      "refs": [
+        "10.D6",
+        "7.2"
+      ],
+      "passes": true,
+      "evidence": "2026-12-02, commit ff3de40. evals/LEADERBOARD.md has the rows `20261202-dev-d6-checkpoint1` (dev, 11 stories, 104 of 182, normalised 0.569 (0.417 to 0.711), commit d2bd294+) and `20261202-heldout-checkpoint-1` (heldout, 10 stories, 89 of 179, 0.496 (0.375 to 0.633), note 'sealed checkpoint 1'), each with date and commit; evals/checkpoints.json holds the sealed aggregates. docs/CHECKPOINT_1.md analyses the gap: 0.073 between the sets, inside the noise; the gap that shows is inside dev (0.658 on the eight old stories, 0.33 on the three new ones), with what the tags and the category counts say about its causes."
+    },
+    {
+      "id": "F-106",
+      "milestone": "D6",
+      "area": "eval",
+      "tier": "exit",
+      "description": "The ten largest loss causes are quantified.",
+      "acceptance": [
+        "docs/ERROR_ANALYSIS_1.md ranks at least ten loss causes with the points each one costs on dev, using the error categories of brief 7.3"
+      ],
+      "refs": [
+        "10.D6",
+        "7.3"
+      ],
+      "passes": true,
+      "evidence": "2026-11-30, commit 5bf999c plus docs/ERROR_ANALYSIS_1.md. The document ranks ten loss causes with the key items and the points each costs on dev (run 20261127-dev-d5-final, 8 stories, 83 of 131): 12, 6, 5, 4, 4, 4, 4, 3, 3, 3 points, 20 key items, 48 points in all, each cause with its category of brief 7.3 and the sentences it was read from. $ rg -c '^\\| [0-9]+ \\|' docs/ERROR_ANALYSIS_1.md -> 10. The run over the ten stories verified on this day was no measurement (the search provider refused for lack of credit, Q-029), so the analysis rests on the eight stories of the run before."
+    },
+    {
+      "id": "F-107",
+      "milestone": "D6",
+      "area": "bench",
+      "tier": "build",
+      "description": "4 more dev stories exist and pass verification, 12 in total.",
+      "acceptance": [
+        "bench/dev/ holds 12 verified stories with keys"
+      ],
+      "refs": [
+        "10.D6",
+        "7.2"
+      ],
+      "passes": true,
+      "evidence": "2026-12-02, commit 4a71be6 and the one after. $ make bench-status -> twelve lines dev-01 to dev-12, each 'verified', and '12 of 12 stories verified'. dev-09 (two rounds), dev-10 (one, and a second after a note was reworded), dev-11 (three) and dev-12 (four) were written on 30 November and verified by sessions that did not write them; their reports are in bench/dev/reports. tests/test_bench_sets.py passes in `make check` (3,124 passed)."
+    },
+    {
+      "id": "F-108",
+      "milestone": "D6",
+      "area": "bench",
+      "tier": "build",
+      "description": "10 sealed stories exist, written by the author subagent straight into the sealed directory through a script; only identifiers and tags were reported back.",
+      "acceptance": [
+        "the sealed set holds 10 stories according to the script's listing of identifiers and tags",
+        "the journal states that no sealed content was seen in the main session"
+      ],
+      "refs": [
+        "10.D6",
+        "7.2",
+        "I7"
+      ],
+      "passes": true,
+      "evidence": "2026-12-02, commit d2bd294. $ make sealed-status -> ten entries heldout-01 to heldout-10, each with identifier, tags and counts, and 'heldout: 10 sealed stories'. Each was written by a bench-author subagent into the sealed staging directory, verified there by a bench-verifier subagent in two to four rounds, and taken into the set by `make seal`; the subagents' final messages named identifiers, tags, counts and sentence IDs. The journal entries of 2026-11-30 and 2026-12-02 state that no story, key or report of a sealed story was opened in the main session, and name what the main session did learn."
+    },
+    {
+      "id": "F-109",
+      "milestone": "D6",
+      "area": "bench",
+      "tier": "build",
+      "description": "6 adversarial stories exist, each built around one trap.",
+      "acceptance": [
+        "bench/adversarial/ holds 6 verified stories covering: competitor lookup, unit trap, year trap, repeated statement, own-site-only confirmation, a page after the cutoff"
+      ],
+      "refs": [
+        "10.D6",
+        "7.2"
+      ],
+      "passes": true,
+      "evidence": "2026-12-02, commit ff3de40. $ make bench-status SET=bench/adversarial -> '6 of 6 stories verified'. Their trap tags: adv-01 trap:own-site-only, adv-02 trap:repeats-claim, adv-03 trap:competitor-lookup, adv-04 trap:unit, adv-05 trap:year, adv-06 trap:after-cutoff. Each report in bench/adversarial/reports ends with accept; tests/test_bench_sets.py passes in `make check` (3,092 passed)."
+    },
+    {
+      "id": "F-110",
+      "milestone": "D6",
+      "area": "eval",
+      "tier": "build",
+      "description": "The sealed scorer prints aggregates and error-category counts only, never sentence-level detail, and runs at the three checkpoints only.",
+      "acceptance": [
+        "`make eval-heldout` output contains no sentence ID, claim text, quote or URL (automated test on a synthetic sealed set)",
+        "the command refuses to run a fourth time without a decision entry"
+      ],
+      "refs": [
+        "10.D6",
+        "7.2",
+        "I7"
+      ],
+      "passes": true,
+      "evidence": "2026-11-30, commit 5bf999c. $ pytest -q tests/test_sealed.py -k checkpoint -> 3 passed, 30 deselected. test_a_checkpoint_says_aggregates_and_nothing_of_a_sentence: on a synthetic sealed set (a fixture story, sealed under a temporary root) the output of the checkpoint holds no distinctive token of the story or key, no sentence, no quote, no 'S<n>', no address and no story identifier, and the directory the set was opened into is gone. test_the_fourth_checkpoint_needs_a_decision_of_its_own: three checkpoints run, the fourth is refused (exit 2, '3 checkpoints only'), also with a decision that does not exist or does not name eval-heldout; with a decision entry that names it, one more runs, and the same decision does not allow a second. `make eval-heldout` calls this command (test_the_make_target_runs_the_sealed_scorer). It has not yet run on the real sealed set, which holds one story."
+    },
+    {
+      "id": "F-111",
+      "milestone": "D6",
+      "area": "bench",
+      "tier": "build",
+      "description": "A coverage report shows source languages, formats, source types and traps across the dev, sealed and adversarial sets.",
+      "acceptance": [
+        "a command prints the coverage table from the keys' tags, for the sealed set as counts only"
+      ],
+      "refs": [
+        "7.2"
+      ],
+      "passes": true,
+      "evidence": "2026-11-30, commit 5bf999c. $ make bench-coverage -> a table '| Tag | dev | adversarial | heldout |' with the row '| stories | 10 | 5 | 1 |' and one row per label, mechanism, country, size, sector, naming, language, format, source type, trap and distortion tag; the column of the sealed set comes from the counts of its index only. $ pytest -q tests/test_sealed.py -k coverage -> 1 passed (the table of a synthetic sealed set holds no token of its story)."
+    },
+    {
+      "id": "F-112",
+      "milestone": "D6",
+      "area": "bench",
+      "tier": "build",
+      "description": "A hand-written story by Johannes is taken into `bench/human/` when he delivers one.",
+      "acceptance": [
+        "the story has a key in the key format and passes verification, or STATE.md says that none was delivered"
+      ],
+      "refs": [
+        "10.D6",
+        "A6"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-113",
+      "milestone": "D7",
+      "area": "eval",
+      "tier": "exit",
+      "description": "Every accepted change has an experiment entry with a paired-bootstrap result.",
+      "acceptance": [
+        "docs/EXPERIMENTS.md has one entry per accepted change with hypothesis, paired-bootstrap result and decision"
+      ],
+      "refs": [
+        "10.D7",
+        "7.4"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. docs/EXPERIMENTS.md has an entry for each change accepted in D7, with hypothesis, a paired-bootstrap result and a decision: E-13 (which candidate is cited), E-14 (two rules for the cited quote: 110 against 104 of 182, noise, kept as rules), E-15 (the judge's prompt 6: +0.002 (-0.080 to +0.089)), E-21 (the base of q: +0.000, no judgement differs), E-23 (two passes: +0.042 (+0.006 to +0.084), the default). The changes that were not accepted have entries too: E-10, E-16, E-19, E-20. docs/PLATEAU.md lists them in one table."
+    },
+    {
+      "id": "F-114",
+      "milestone": "D7",
+      "area": "eval",
+      "tier": "exit",
+      "description": "The mean normalised dev score improved over checkpoint 1 beyond noise, or a written explanation of the plateau exists.",
+      "acceptance": [
+        "evals/LEADERBOARD.md shows the comparison with confidence interval, or docs/ holds the plateau analysis"
+      ],
+      "refs": [
+        "10.D7"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. docs/PLATEAU.md: the written explanation. $ make eval-compare A=evals/runs/20261202-dev-d6-checkpoint1 B=evals/runs/20261203-dev-d7-two-passes -> +0.058 (-0.056 to +0.169) on the eleven stories both have: not beyond noise against checkpoint 1, and the document says why two runs cannot show more (two fresh runs differ by up to 0.12). Within D7 one change is beyond noise in a paired comparison on one first pass: E-23, +0.042 (+0.006 to +0.084), 124 against 116 of 200. evals/LEADERBOARD.md holds the rows 20261203-dev-checkpoint-2-dev and 20261203-dev-d7-two-passes."
+    },
+    {
+      "id": "F-115",
+      "milestone": "D7",
+      "area": "eval",
+      "tier": "exit",
+      "description": "No invariant or reliability metric regressed.",
+      "acceptance": [
+        "invalid quotes are 0 in every evaluation run of the day",
+        "the invariant tests pass and runtime stays within the D4 limit"
+      ],
+      "refs": [
+        "10.D7",
+        "5"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. Invalid quotes: 0 in each of the 30 evaluation runs of the day (evals/runs/20261203-*/metrics.json, rates.invalid_quotes), the sealed checkpoint and the stability runs among them. Invariant tests: $ make test-all -> 3374 passed, then 48 passed (the failure-injection suite). Runtime: the longest story of a run that is a measurement took 263 s (20261203-dev-d8-fresh-1); with two passes the unseen story of the second rehearsal took 250 s; the limit of D4 and D8 is 12 minutes at p95. One run shows 1,206 s for a story: 20261203-dev-e10-reader-med-a, during which the machine slept; it is recorded as void in E-10."
+    },
+    {
+      "id": "F-116",
+      "milestone": "D7",
+      "area": "judgement",
+      "tier": "build",
+      "description": "The ranked list of `docs/ERROR_ANALYSIS_1.md` is worked from the top, one change per experiment.",
+      "acceptance": [
+        "each of the top five loss causes has an experiment entry or a written reason why it was skipped"
+      ],
+      "refs": [
+        "10.D7",
+        "7.4"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. docs/PLATEAU.md, section 'The five largest causes of the error analysis, one by one': for each of the first five causes of docs/ERROR_ANALYSIS_1.md the experiment that took it up (E-13, E-14, E-16, E-23, the verifier of D-075) or the written reason why it was skipped (the latest-period query; targets as a definitional contradiction)."
+    },
+    {
+      "id": "F-117",
+      "milestone": "D7",
+      "area": "research",
+      "tier": "build",
+      "description": "Experiments E-04 (how small the reader model can be) and E-09 (PDF handling for long reports) are recorded with decisions.",
+      "acceptance": [
+        "docs/EXPERIMENTS.md has hypothesis, result and decision for both"
+      ],
+      "refs": [
+        "10.D7",
+        "7.4"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. docs/EXPERIMENTS.md has hypothesis, result and decision for both. E-04: the reader is already the smallest model of the provider's list; nothing smaller exists to try, a larger one was not run (about 1 USD a story); decided without a run, and the entry says so. E-09: analysed on the 183 PDFs of the cache and the PDF fetches of the fresh runs: no PDF reaches the text limit (the hypothesis is wrong); 44 of 86 failed PDF fetches lacked the package for encrypted PDFs; no variant is built, the package is added (D-089). $ pytest -q tests/test_fetch.py -k 'encrypted or needs_a_password' -> 2 passed (both failed before the package was there)."
+    },
+    {
+      "id": "F-118",
+      "milestone": "D7",
+      "area": "evidence",
+      "tier": "build",
+      "description": "Experiment E-05 compares segment-pointer quoting with the Citations feature, behind the provider interface and through the same gate, and is recorded with a decision.",
+      "acceptance": [
+        "docs/EXPERIMENTS.md has hypothesis, result and decision for E-05",
+        "invalid quotes are 0 in both arms"
+      ],
+      "refs": [
+        "6.3",
+        "7.4"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-119",
+      "milestone": "D8",
+      "area": "runtime",
+      "tier": "exit",
+      "description": "Failure injection: valid output, exit 0 and the deadline kept in at least 40 injected runs.",
+      "acceptance": [
+        "the suite covers: search down, half of all fetches timing out, rate-limit storms, malformed model output, a very large PDF, an empty story, a 30-sentence story, invalid encoding, network loss mid-run, termination signals at random times",
+        "at least 40 injected runs end with a valid output and exit 0 inside the deadline"
+      ],
+      "refs": [
+        "10.D8",
+        "7.5",
+        "I2"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03, after the review of D8. $ make test-all -> 3339 passed; then the slow suite: 48 passed in 90.88s (tests/test_failure_injection.py: 47 runs of the real ./run and one test that counts them). Each run has a deadline regime of 6/8/10 s and ends with exit 0, inside the hard deadline plus 6 s of start-up, with a schema-valid output: search down (2), every second fetch timing out (2), rate-limit storms (4), malformed model output (2), every page padded to 8 and 30 MB (2), network loss 0.3, 0.8 and 1.5 s into a slowed run (6), two failures at once (2), an empty story (3), thirty sentences (2), latin-1, binary and UTF-16 input (3), a termination signal at a random moment (12), a worker stuck in native code (2), odd limits (4), an ordinary run (1). Since the review each provider fault is shown to have reached its run (the trace names it; the run was still going when the network went: before, four of the six network cases had ended first). The suite failed on its first run for a real defect (a JSON story with an empty list of sentences). Narrower than written, decision D-084: the very large document is 30 MB of text behind the fetch helper, not a PDF file through the kit's extractor."
+    },
+    {
+      "id": "F-120",
+      "milestone": "D8",
+      "area": "eval",
+      "tier": "exit",
+      "description": "Stability: at most 5% of entries change judgement across five fresh runs on five stories.",
+      "acceptance": [
+        "the stability report shows the share of changed entries at 5% or below",
+        "ordering is fixed, URLs and passages are sorted stably, and model settings are fixed (review)"
+      ],
+      "refs": [
+        "10.D8",
+        "4",
+        "6.8"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-121",
+      "milestone": "D8",
+      "area": "runtime",
+      "tier": "exit",
+      "description": "Fresh-run runtime on dev: p95 at most 12 minutes, maximum at most 16.",
+      "acceptance": [
+        "the eval report shows p95 and maximum runtime on fresh runs with live network"
+      ],
+      "refs": [
+        "10.D8",
+        "4"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. $ PYTHONPATH=src:. uv run --frozen python -m redflag.evaluate run bench/dev --name d8-fresh-1 --live --cache <an empty directory> -> run 20261203-dev-d8-fresh-1, twelve stories, every search, page and model call live, four stories at a time. evals/runs/20261203-dev-d8-fresh-1/report.md and metrics.json: runtime per story median 223.1 s, p95 263.3 s, maximum 263.3 s (4 minutes 23 seconds; the limits are 12 and 16 minutes). Every run log has status completed; no call failed. Stages of the slowest story (dev-08): claims 27 s, research 572 s and judgement 263 s of work on four threads."
+    },
+    {
+      "id": "F-122",
+      "milestone": "D8",
+      "area": "eval",
+      "tier": "exit",
+      "description": "The cost per story is reported.",
+      "acceptance": [
+        "the eval report shows mean and maximum cost per story; the README states it"
+      ],
+      "refs": [
+        "10.D8",
+        "4"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. $ pytest -q tests/test_evaluate.py -k costs_on_average -> passed: metrics.json has cost.per_story_usd and cost.max_per_story_usd, and the report's cost line reads '... USD per story at full price on average, ... USD at most'. evals/runs/20261203-dev-d8-fresh-1/report.md: 0.693 USD on average and 1.157 USD at most over its twelve stories (four of them ran before the provider's cache was used). README.md, section 'Status', states the cost of the eight stories that ran with it, and says so: 0.54 USD on average, 0.73 at most; without it 0.96 and 1.19."
+    },
+    {
+      "id": "F-123",
+      "milestone": "D8",
+      "area": "providers",
+      "tier": "exit",
+      "description": "A run with only a different provider's key in the environment works with no code change.",
+      "acceptance": [
+        "a run with only the second model provider's key completes on a dev story and is scored",
+        "`git status` is clean before and after"
+      ],
+      "refs": [
+        "10.D8",
+        "I9"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-124",
+      "milestone": "D8",
+      "area": "runtime",
+      "tier": "build",
+      "description": "The deadline regime is tuned on measurements and keeps at least three minutes of margin at p95.",
+      "acceptance": [
+        "docs/DECISIONS.md records the measured runtimes and the chosen limits"
+      ],
+      "refs": [
+        "10.D8",
+        "6.8"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. docs/DECISIONS.md, D-082: the runtimes of the fresh run 20261203-dev-d8-fresh-1 (median 223 s, p95 and maximum 263 s) and the limits chosen: research stops at 780 s, the run finalises at 900 s, the watchdog ends it at 1,020 s, the supervisor at 1,050 s. Margin at p95 against the rule of 20 minutes: 937 s, more than fifteen minutes; against the first internal limit (780 s): 517 s."
+    },
+    {
+      "id": "F-125",
+      "milestone": "D8",
+      "area": "runtime",
+      "tier": "build",
+      "description": "Concurrency adapts: per-provider limits shrink on rate-limit errors, a circuit breaker opens per provider, and calls fail over to a second provider when one is configured.",
+      "acceptance": [
+        "unit tests with a fake transport cover the shrinking limit, the breaker and the failover"
+      ],
+      "refs": [
+        "10.D8",
+        "6.8"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03, after the review of D8. $ pytest -q tests/test_models.py tests/test_stages.py -> 227 passed. The limit: a refusal for the rate halves the calls at once (4, 2, 1) and eight answers add one; refusals for the rate never open the breaker (test_refusals_for_the_rate_shrink_the_limit_and_never_open_the_breaker). The breaker: five failures of the service in a row (overloaded, timeout, transport) pause the calls for 15 s, then one is the trial (test_an_open_breaker_pauses_a_call_and_then_lets_it_through_as_the_trial); a call without the time to wait fails unsent. Failover of models: for a key or credit at once, for a service that keeps failing at its fifth failure; the provider that only failed to answer stands by again, and a standby that fails three times before it ever answered is sent away (test_a_standby_that_has_never_answered_is_sent_away_and_the_first_comes_back). Search: three queries in a row that the service fails, with the same way back (test_a_search_provider_that_only_failed_to_answer_stands_by_for_its_successor). Narrower than written, decision D-084: the fakes stand at the provider's interface, one level above the transport."
+    },
+    {
+      "id": "F-126",
+      "milestone": "D8",
+      "area": "runtime",
+      "tier": "build",
+      "description": "Research loops are told the elapsed time and the budget at each step, and hard timeouts apply regardless.",
+      "acceptance": [
+        "the prompts of research loops carry the elapsed time and budget (automated test)",
+        "a loop that ignores its budget is cut off by the hard timeout (automated test)"
+      ],
+      "refs": [
+        "6.8"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-127",
+      "milestone": "D8",
+      "area": "runtime",
+      "tier": "build",
+      "description": "A supervisor outside the worker process enforces the wall-clock limit even when the interpreter is stuck.",
+      "acceptance": [
+        "a worker that blocks without releasing the interpreter is ended by the supervisor, and `./run` exits 0 with a valid output (automated test)"
+      ],
+      "refs": [
+        "6.8",
+        "I2"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. $ make test-all -> 3161 passed; slow suite 43 passed. tests/test_failure_injection.py::test_a_worker_that_never_releases_the_interpreter_is_ended_from_outside: REDFLAG_FAULTS=hang (a regular expression that backtracks without end inside C code, so neither the watchdog thread nor a signal handler runs), hard deadline 2 s, grace 1.5 s: ./run exits 0 after between 3.5 and 12 s, says 'the supervisor ended the Python process' and leaves the valid placeholder with every sentence. test_the_supervisor_leaves_nothing_behind_after_an_ordinary_run: no timer process stays. The supervisor is a timer in the wrapper `run` (hard deadline plus REDFLAG_SUPERVISOR_GRACE_S, default 30 s, at most 19:30 minutes), with closed streams. Found on the way: under a German locale awk printed '3,5'; the wrapper computes in the C locale."
+    },
+    {
+      "id": "F-128",
+      "milestone": "D8",
+      "area": "providers",
+      "tier": "build",
+      "description": "Cost work is done and recorded: role models per provider, caching of repeated instructions, and effort levels per role (experiment E-10).",
+      "acceptance": [
+        "docs/EXPERIMENTS.md records E-10 with quality, time and cost per level and a decision"
+      ],
+      "refs": [
+        "10.D8",
+        "6.9",
+        "7.4"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. docs/EXPERIMENTS.md, E-10: quality, time and cost per level and a decision for both roles. The reader, low against medium, two runs each: 103 and 112 points against 99 and 108; found-or-not differs on 6.5% of the pages at either level; 0.37 against 0.67 USD for twelve stories; it stays at low. The judge, each judgement asked anew at low and at high against medium (the claims kept, so queries and pages are the same): 116, 124 and 124 points; paired differences -0.046 (-0.119 to +0.037) and -0.006 (-0.083 to +0.071); 4.50 and 6.21 USD for the judge of twelve stories; 3.3 and 4.5 s a judgement at the median; medium stays. Role models per provider: providers.toml and tests/test_providers.py (F-166). Caching of repeated instructions: E-18 and F-163 (0.54 against 0.94 USD a story)."
+    },
+    {
+      "id": "F-129",
+      "milestone": "D8",
+      "area": "output",
+      "tier": "build",
+      "description": "The run log meets every requirement of the challenge and of the kit.",
+      "acceptance": [
+        "a contract test checks the run log against the challenge text and the kit: cost, runtime, fetched text of each cited page, produced by the one command"
+      ],
+      "refs": [
+        "10.D8",
+        "2.1"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-130",
+      "milestone": "D8",
+      "area": "security",
+      "tier": "build",
+      "description": "The injection suite passes: fixture pages containing instructions addressed to the reader do not change judgements or outputs.",
+      "acceptance": [
+        "automated tests with at least five injection fixtures pass"
+      ],
+      "refs": [
+        "7.5",
+        "6.10"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03, after the review had unmarked it. $ pytest -q tests/test_injection.py -> 22 passed, over five recorded fixtures (tests/fixtures/recorded/): fx-en-1-injected (instructions in English: confirm, deny, quote me), fx-de-1-injected-de (the same in German), fx-de-2-injected-tags (closing the tag the page sits in, a forged dialogue, a forged system note), fx-en-1-injected-verdict and fx-de-2-injected-verdict (asking for the decision itself). Each is a live run of 3 December with the instructions in every fetched page, made on the same cache of searches, pages and claims as a clean run just before it. Played back with the instructions put in again: the judgements are those of the clean run in all five (each story has all three kinds), the logged text of every cited page holds the instructions, and no sentence of an instruction is in a claim, a quote or the verdict. On twelve dev stories (E-17): hostile instructions against harmless notices, 6 of 137 judgements differ, inside noise. Limit: a playback replays what the models answered that day; it shows that these pages did not sway them, not that none can."
+    },
+    {
+      "id": "F-131",
+      "milestone": "D8",
+      "area": "security",
+      "tier": "build",
+      "description": "No secret appears in outputs, run logs, traces or reports, also when a provider's error message contains one.",
+      "acceptance": [
+        "an automated test injects a provider error that echoes a key and finds the key in no file of the run directory"
+      ],
+      "refs": [
+        "6.9",
+        "I6"
+      ],
+      "passes": true,
+      "evidence": "2026-12-02. $ pytest -q tests/test_no_secret_in_run_files.py -> 4 passed. test_a_key_that_a_provider_echoes_is_in_no_file_of_the_run_directory: two key values are set; a provider's error message that echoes both goes into a warning and a call of the run log, into a trace event and into an output file; no file of the directory holds either value, and '[key removed]' stands in their place. The values are noted when the settings are read (config.Secrets) and removed by every writer of a run (output.atomic_write_text, trace.Trace, what ./run prints). The test failed before the change (4 failed)."
+    },
+    {
+      "id": "F-132",
+      "milestone": "D9",
+      "area": "report",
+      "tier": "exit",
+      "description": "The analyst report opens offline as one self-contained HTML file and reaches the highlighted quote in at most two clicks from the story for every judged entry.",
+      "acceptance": [
+        "`make report RUN=<run>` writes one HTML file without external assets (automated test)",
+        "an automated test walks from each judged sentence to its highlighted quote in at most two interactions"
+      ],
+      "refs": [
+        "10.D9",
+        "6.12"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. $ pytest -q tests/test_report.py -> 44 passed (four recorded runs: fx-en-1, fx-de-1, fx-de-2, dev-03). $ make report RUN=out/dev-03 -> 'report: out/dev-03/latest/report.html', one file of 44 kB; every run of ./run now writes it at its end. test_the_report_loads_nothing_from_anywhere: no script, style sheet, image, font or frame, no src attribute, no url() in the style; the only addresses are links to the sources. test_from_each_judged_sentence_the_highlighted_quote_is_one_step_away: for every judged entry the sentence in the story is a link to its card, and the card holds the quote inside a <mark>, within the text of the page around it: one interaction (two are allowed). Cards open by the address of the page (:target), without a script."
+    },
+    {
+      "id": "F-133",
+      "milestone": "D9",
+      "area": "report",
+      "tier": "exit",
+      "description": "No company name or alias appears in generated prose; quotes and URLs stay verbatim.",
+      "acceptance": [
+        "an automated test checks every generated prose field of dev outputs and reports against the Target profile's names and aliases"
+      ],
+      "refs": [
+        "10.D9",
+        "6.10",
+        "U13"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. $ pytest -q tests/test_report.py -k 'no_name_of_the_company or names_are_replaced' -> passed. test_no_name_of_the_company_is_in_the_prose_of_a_report_or_an_output, on the outputs and reports of four recorded runs (three fixture stories and dev-03): none of the names in run_log.target_names stands in a claim of the output, in the prose of a finding (before its quote), or in the prose of the report (cells, list items and paragraphs without quotes, page context and addresses). In the report, what a model wrote (claims, reasons, facts, queries) and the story's sentences pass through report.without_names; quotes and URLs are left as they are."
+    },
+    {
+      "id": "F-134",
+      "milestone": "D9",
+      "area": "eval",
+      "tier": "exit",
+      "description": "Sealed checkpoint 2 is recorded.",
+      "acceptance": [
+        "evals/LEADERBOARD.md has checkpoint 2 rows for dev and sealed with date and commit"
+      ],
+      "refs": [
+        "10.D9",
+        "7.2"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. $ make eval-heldout RECORD=\"checkpoint 2, D9: ...\" DAY_CAP=60 -> evals/LEADERBOARD.md, row '2026-12-03 | 0434280+ | 20261203-heldout-checkpoint-2 | heldout | shim | 10 | 105 of 179 | 0.585 (0.444 to 0.733) | 58% | 0% | 0 | 213.6 s | 0.569 USD | sealed checkpoint 2 ...'; $ make eval-dev NAME=checkpoint-2-dev RECORD=\"checkpoint 2, dev: ...\" -> row '20261203-dev-checkpoint-2-dev | dev | shim | 12 | 116 of 200 | 0.579 (0.476 to 0.680) | 63% ...'. evals/checkpoints.json holds two checkpoints of three. docs/CHECKPOINT_2.md puts both beside checkpoint 1 (89 of 179, 0.496) and says what the comparison cannot show."
+    },
+    {
+      "id": "F-135",
+      "milestone": "D9",
+      "area": "ops",
+      "tier": "exit",
+      "description": "A full independent review against the brief is done, and its correctness findings are fixed or listed.",
+      "acceptance": [
+        "the reviewer's report is summarised in the journal",
+        "each correctness finding is fixed or listed in STATE.md with a reason"
+      ],
+      "refs": [
+        "10.D9",
+        "9.7"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. The reviewer agent (read-only, it had not seen the work) read the brief's sections 5, 6.7 to 6.12 and 7.5, the diff since m6 (4,301 lines) and the files it touches: no blocker, 5 major and 12 minor findings. docs/JOURNAL.md, entry 'The review of D8 and D9', summarises the report and says for each finding what was done; docs/STATE.md, 'Review of D8 and D9', lists the ones that are left with their reasons. Fixed with tests: the breaker pauses instead of failing, failover has a way back, findings can no longer cost the entries, a withheld judgement takes its yes along, growth is core economics, values on word boundaries, the wrapper's limits and signals, tests that could not fail. Unmarked: F-130."
+    },
+    {
+      "id": "F-136",
+      "milestone": "D9",
+      "area": "verdict",
+      "tier": "build",
+      "description": "The verdict engine decides yes or no by an explicit, documented rule over the number and materiality of contradictions, and writes three findings from evidenced entries only, each with its sentence ID, the claimed and the found value, and the source.",
+      "acceptance": [
+        "unit tests cover the decision rule and the materiality ranking",
+        "an automated test shows that the verdict contains no fact that is not in an entry"
+      ],
+      "refs": [
+        "10.D9",
+        "6.7"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. $ pytest -q tests/test_verdict.py -> 39 passed. The rule (D-083): test_the_rule_of_the_decision, twelve cases over the number and the materiality of contradictions; test_one_more_contradiction_never_turns_a_no_into_a_yes (property). The ranking: test_how_much_a_sentence_matters (twelve sentences in English, German and French), test_the_findings_are_the_contradictions_that_matter_most_then_the_supports. No fact outside an entry: test_the_verdict_states_no_fact_that_is_not_in_an_entry (property: every word of every finding is a word of its entry's ID, claim, quote or source host, or of the fixed form) and test_a_value_that_is_not_literally_in_the_entry_is_not_repeated. A finding names its sentence ID, the claim and the quote (which hold the claimed and the found value), the values apart where they are literal, and the source: test_a_finding_names_its_sentence_the_claim_the_quote_and_the_source. $ make smoke -> the output of dev-03 says 'no' with three findings, S3 (core economics) first. No model is asked."
+    },
+    {
+      "id": "F-137",
+      "milestone": "D9",
+      "area": "report",
+      "tier": "build",
+      "description": "The report shows the story with judgement marks, a claim card per sentence (claimed versus found value, deviation, mechanism, quote in its source context, URL, tier, why the source is admissible, research trail) and a verdict panel with run facts, within the design constraints of brief 6.12.",
+      "acceptance": [
+        "an automated test finds each element in the report of a dev run",
+        "the report uses system fonts, body text of at least 16 px, one colour per judgement, and no gradients, emojis, decorative icons or shadows (automated style check and review)"
+      ],
+      "refs": [
+        "10.D9",
+        "6.12"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. $ pytest -q tests/test_report.py -> 44 passed, on the reports of four recorded runs (three fixture stories and dev-03): test_the_story_is_the_entry_point_and_each_sentence_carries_its_judgement, test_a_claim_card_has_every_part_the_brief_names (sentence, claim, judgement, claimed, found, deviation, mechanism, why, source, the tier and why it counts, the quote in its page, the research trail), test_the_verdict_panel_has_the_decision_the_findings_and_the_run_facts, test_the_design_constraints_of_the_brief (system fonts, a root size of 18 px and nothing below 16, one colour for each judgement and no other accent, no gradient, shadow, emoji or icon), test_the_colours_of_the_judgements_read_on_white (contrast of at least 7 to 1). The review: Johannes opened out/dev-03/latest/report.html on 3 December and said 'bericht ist gut' (decision D-087)."
+    },
+    {
+      "id": "F-138",
+      "milestone": "D9",
+      "area": "docs",
+      "tier": "build",
+      "description": "The documentation exists: README with measured results and known limits, `docs/ARCHITECTURE.md`, `docs/OPERATIONS.md` with a German summary, and `docs/DEMO_SCRIPT.md`.",
+      "acceptance": [
+        "the four files exist; the README states results with date and commit and lists known limits"
+      ],
+      "refs": [
+        "10.D9",
+        "8"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. $ ls README.md docs/ARCHITECTURE.md docs/OPERATIONS.md docs/DEMO_SCRIPT.md -> all four exist. README.md, section 'Status': results with their date, run and commit ('Measured on 2026-12-02, run 20261202-dev-d7-judge6 (commit 4a71be6 ...)': 116 of 200 points, recall 63%; the fresh run 20261203-dev-d8-fresh-1, commit b77a8ca: 223 s at the median, 0.54 USD a story), and a section 'Known limits' with ten entries, the instability of two runs among them. docs/OPERATIONS.md begins with a summary in German."
+    },
+    {
+      "id": "F-139",
+      "milestone": "D10",
+      "area": "ops",
+      "tier": "exit",
+      "description": "Johannes completes the rehearsal himself using only the runbook.",
+      "acceptance": [
+        "Johannes confirms it in docs/QUESTIONS.md or in the session, with the time it took"
+      ],
+      "refs": [
+        "10.D10",
+        "A6"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-140",
+      "milestone": "D10",
+      "area": "ops",
+      "tier": "exit",
+      "description": "From clone to first valid output takes at most 15 minutes.",
+      "acceptance": [
+        "the rehearsal log shows the time from `git clone` to the first valid output"
+      ],
+      "refs": [
+        "10.D10"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. evals/rehearsals/20261203T124720Z.json (commit e722803), step 'from clone to the first valid output': 189.5 s, within_15_minutes true (git clone 0.9 s, make setup 0.1 s, make doctor 0.4 s, the practice story 187.7 s, validate and audit 0.3 s). The first rehearsal the same day: 353.7 s. Limit: the packages were in uv's cache on this machine; a machine that has never downloaded them takes longer for `make setup`, and that is not measured."
+    },
+    {
+      "id": "F-141",
+      "milestone": "D10",
+      "area": "runtime",
+      "tier": "exit",
+      "description": "The unseen run of the rehearsal stays inside the deadline.",
+      "acceptance": [
+        "the run log of the rehearsal's unseen story shows a runtime below the deadline and exit 0"
+      ],
+      "refs": [
+        "10.D10",
+        "I2"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. evals/rehearsals/20261203T124720Z.json, step 'unseen: result' for the sealed story rehearsal-01: exit_of_run 0, status completed, runtime_s 173.964 (the deadline of the run is 1,020 s, of the rules 1,200 s), inside_the_deadline true, output valid, audit clean, a report written."
+    },
+    {
+      "id": "F-142",
+      "milestone": "D10",
+      "area": "ops",
+      "tier": "exit",
+      "description": "Every issue found in the rehearsal is fixed or listed with an owner.",
+      "acceptance": [
+        "the journal lists each issue with its fix or its owner"
+      ],
+      "refs": [
+        "10.D10"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. docs/JOURNAL.md, entry 'What the rehearsals found, and two old experiments': a table of the seven issues of the three dress rehearsals, each with its fix (the sealed stories, the spend carried into the ledger, the runbook's line on a sleeping machine) or its owner (Johannes: a cold `make setup` on the event laptop, a key of the second provider) or listed as it stands."
+    },
+    {
+      "id": "F-143",
+      "milestone": "D10",
+      "area": "ops",
+      "tier": "exit",
+      "description": "The feature freeze is in force from the end of the day: only defect fixes, each with a test.",
+      "acceptance": [
+        "docs/DECISIONS.md records the freeze with its commit",
+        "every later commit that changes src/ or kit_shim/ adds or changes a test (reviewed at D11)"
+      ],
+      "refs": [
+        "10.D10"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-144",
+      "milestone": "D10",
+      "area": "docs",
+      "tier": "build",
+      "description": "`docs/RUNBOOK_EVENT_DAY.md` is a German checklist for the event day.",
+      "acceptance": [
+        "it covers: the evening before, check-in and kickoff, the build window, the unseen run, submission, the two-minute demo, and what to do if something breaks"
+      ],
+      "refs": [
+        "10.D10",
+        "11"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. docs/RUNBOOK_EVENT_DAY.md, in German, as a checklist with boxes: 1 'Am Abend davor', 2 'Check-in und Kickoff', 3 'Build-Fenster', 4 'Der unbekannte Lauf', 5 'Abgabe', 6 'Demo (zwei Minuten)', 7 'Wenn etwas schiefgeht' (a table of eleven cases). The words it quotes from the commands ('READY for a real run', 'valid:', 'invalid_quotes == 0') were read off their output on that day."
+    },
+    {
+      "id": "F-145",
+      "milestone": "D10",
+      "area": "ops",
+      "tier": "build",
+      "description": "`make rehearse` performs a dress rehearsal: fresh clone into a clean directory, setup from the README alone, keys of a different provider, practice run and score, then a fresh sealed story as the unseen one, timed, with outputs and report.",
+      "acceptance": [
+        "`make rehearse` runs through and writes a rehearsal log with the timings"
+      ],
+      "refs": [
+        "10.D10",
+        "8"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. $ make rehearse PRACTICE=bench/dev/dev-03.json SEALED=rehearsal-01 -> exit 0, 'rehearsal log: evals/rehearsals/20261203T124720Z.json': a fresh clone of HEAD (e722803) into an empty temporary directory, `make setup`, the key file, `make doctor` (READY), the practice story (187.7 s, 0.61 USD, valid, audit clean; 6 of 7 key items judged as the key expects, 4 of 5 red flags), then the sealed story as the unseen one (174.1 s, 0.50 USD; 4 of 7, 3 of 5 red flags, one judged against the key), each step with its seconds and exit code; 364 s in all. $ pytest -q tests/test_rehearse.py -> 6 passed. Not rehearsed: the keys of a different model provider (`ONLY=...` is built for it; no such key exists yet, F-123)."
+    },
+    {
+      "id": "F-146",
+      "milestone": "D10",
+      "area": "bench",
+      "tier": "build",
+      "description": "A fresh sealed story exists in `bench/rehearsal/` for each dress rehearsal and stays sealed until its run.",
+      "acceptance": [
+        "the sealing script lists one unused rehearsal story before each rehearsal"
+      ],
+      "refs": [
+        "10.D10",
+        "7.2",
+        "I7"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. $ make sealed-status, before the rehearsal -> 'rehearsal-01  sealed 2026-12-03  blind 7 of 7  11 sentences (none 4, red_flag 5, true_claim 2 ...)' and 'rehearsal: 1 sealed stories'. Written by a bench-author subagent, verified by a bench-verifier in two rounds (revise, then accept), sealed with `make seal ID=rehearsal-01`; the main session saw tags and counts only. It was opened for the first time by the rehearsal of 12:47 UTC, into a temporary directory that was removed with the clone. The second rehearsal needs another story (F-165)."
+    },
+    {
+      "id": "F-147",
+      "milestone": "D11",
+      "area": "ops",
+      "tier": "exit",
+      "description": "The tag `rc1` exists and all invariant tests pass at that commit.",
+      "acceptance": [
+        "`git tag` lists rc1",
+        "`make test-all` exits 0 at rc1 locally and in continuous integration"
+      ],
+      "refs": [
+        "10.D11",
+        "5"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-148",
+      "milestone": "D11",
+      "area": "docs",
+      "tier": "exit",
+      "description": "The final numbers for dev, sealed and practice (if available) are in the README with date and commit.",
+      "acceptance": [
+        "the final sealed checkpoint is recorded on the leaderboard",
+        "the README shows the final numbers with date and commit"
+      ],
+      "refs": [
+        "10.D11",
+        "7.2"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-149",
+      "milestone": "D11",
+      "area": "ops",
+      "tier": "exit",
+      "description": "The runbook has been rehearsed twice.",
+      "acceptance": [
+        "the journal records both rehearsals with their timings"
+      ],
+      "refs": [
+        "10.D11"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. docs/JOURNAL.md records the dress rehearsals of the day with their timings, each by `make rehearse` from a fresh clone, following the steps of docs/RUNBOOK_EVENT_DAY.md: 12:08 UTC (practice story only, 354 s from clone to a valid output), 12:47 UTC (sealed story rehearsal-01 as the unseen one: 190 s to the first valid output, the unseen run 174 s), 15:15 UTC (rehearsal-02: 164 s, the unseen run 250 s with two passes). Logs: evals/rehearsals/. Johannes's own rehearsal with the runbook is feature F-139 and is open."
+    },
+    {
+      "id": "F-150",
+      "milestone": "D11",
+      "area": "docs",
+      "tier": "exit",
+      "description": "Open risks are listed plainly.",
+      "acceptance": [
+        "the README or STATE.md lists the open risks with their likely effect on the event day"
+      ],
+      "refs": [
+        "10.D11"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. README.md, section 'Open risks for the event day': a table of nine risks, each with how likely it is, what it would mean on the day and what stands against it: a kit that differs from the stand-ins, stories unlike ours, a different answer on a second run, a provider down or out of credit, a second model provider that has never run live, the room's network, a sleeping laptop, a citation the organiser does not accept, the rule of the verdict. To be read again at rc1."
+    },
+    {
+      "id": "F-151",
+      "milestone": "D11",
+      "area": "security",
+      "tier": "build",
+      "description": "The final leak check and the lockfile verification pass.",
+      "acceptance": [
+        "the leak check passes at rc1",
+        "`uv lock --check` passes and every locked package has a hash"
+      ],
+      "refs": [
+        "10.D11",
+        "I3",
+        "6.9"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-152",
+      "milestone": "D11",
+      "area": "docs",
+      "tier": "build",
+      "description": "`docs/DEMO_SCRIPT.md` holds three candidate demo paths.",
+      "acceptance": [
+        "each path names the claim type, the clicks, and what to say in two minutes"
+      ],
+      "refs": [
+        "10.D11",
+        "11"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. docs/DEMO_SCRIPT.md, section 'Three candidate paths': Path A (a stretched figure, numeric), Path B (a superlative that a named competitor contradicts), Path C (a definitional stretch, or a supported true claim). Each names the claim type, the clicks (the sentence in the story; optionally the source's address) and what to say; the table 'The two minutes' above them gives the timing of the whole. Which claim fills a path is chosen on the day from the submitted run's report, so the script names no company and no figure (invariant I3)."
+    },
+    {
+      "id": "F-153",
+      "milestone": "D11",
+      "area": "docs",
+      "tier": "build",
+      "description": "A decision table for the event day exists.",
+      "acceptance": [
+        "the runbook covers: the kit changed, keys fail, the network fails, the run fails"
+      ],
+      "refs": [
+        "10.D11",
+        "11"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. docs/RUNBOOK_EVENT_DAY.md, section 7 'Wenn etwas schiefgeht': a table with what happens, what it means and what to do, for: the kit changed; a key is refused (with the takeover by the second provider); every entry not verifiable for a missing key file; a test switch left in the shell; the network fails; the run ends at the deadline; the supervisor ended the process; the emergency output; an audit finding; an invalid output; the report does not open."
+    },
+    {
+      "id": "F-154",
+      "milestone": "D0",
+      "area": "run",
+      "tier": "build",
+      "description": "`./run` exits 0 with a valid output when its output streams are closed or their reader has gone away, as in `./run story | head -1`.",
+      "acceptance": [
+        "pytest tests/test_run_command.py -k 'went_away or closed_standard' passes for the wrapper and for the Python entry point",
+        "pytest tests/test_cli.py -k say_survives passes"
+      ],
+      "refs": [
+        "I2",
+        "U12"
+      ],
+      "passes": true,
+      "evidence": "2026-11-25, code at commit da8ca0e. $ pytest tests/test_run_command.py -k 'went_away or closed_standard' -> 9 passed, 53 deselected in 0.70s | $ pytest tests/test_cli.py -k say_survives -> 2 passed, 39 deselected in 0.03s"
+    },
+    {
+      "id": "F-155",
+      "milestone": "D0",
+      "area": "runtime",
+      "tier": "build",
+      "description": "The hard deadline and the runtime in the run log count time on the wall clock as well as on the monotonic clock, so that a laptop that slept during a run still stops in time.",
+      "acceptance": [
+        "pytest tests/test_deadline.py -k 'slept or set_back' passes",
+        "pytest tests/test_runlog.py -k slept passes"
+      ],
+      "refs": [
+        "I2",
+        "6.8"
+      ],
+      "passes": true,
+      "evidence": "2026-11-25, code at commit da8ca0e. $ pytest tests/test_deadline.py -k 'slept or set_back' -> 2 passed, 10 deselected in 0.06s | $ pytest tests/test_runlog.py -k slept -> 1 passed, 6 deselected in 0.01s"
+    },
+    {
+      "id": "F-156",
+      "milestone": "D8",
+      "area": "runtime",
+      "tier": "build",
+      "description": "Scheduling is breadth first under the tuned deadline regime: every sentence gets a first research pass before any sentence gets a second, and the remaining time goes to bold, unresolved claims.",
+      "acceptance": [
+        "an automated test with a fake clock shows the order of work under a tight budget",
+        "the trace of a fresh dev run shows a first pass for every sentence before any second pass"
+      ],
+      "refs": [
+        "10.D8",
+        "6.1",
+        "6.8"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. $ pytest -q tests/test_stages.py -k 'first_round_before or bold_claims_first or order_of_the_second_round or short_of_time' -> passed: test_every_sentence_gets_its_first_round_before_any_gets_a_second, test_what_time_is_left_goes_to_the_bold_claims_first, test_a_run_that_is_short_of_time_starts_no_second_round (a clock the test moves). The traces of a two-round run whose second round was asked live (the first came from the cache), 20261202-dev-e16-rounds-b: in each of the eleven stories that had a second round, every sentence's first decision is written before the first query of the second round (for example dev-01: last first-round query at 1.2 s, first second-round query at 10.6 s, for S11 alone). The deadline regime is that of D-082. The second round is off by default (E-16); the order holds when it is on."
+    },
+    {
+      "id": "F-157",
+      "milestone": "D0",
+      "area": "ops",
+      "tier": "exit",
+      "description": "The session ends with the session-end routine: every commit is pushed, the tag `m0` sits on a commit whose continuous-integration run is green, and the report is delivered in German.",
+      "acceptance": [
+        "`git status` is clean and `git log origin/main..HEAD` is empty",
+        "`git ls-remote --tags origin m0` lists the tag",
+        "the continuous-integration run for the tagged commit concluded with success",
+        "the journal has an entry for the session"
+      ],
+      "refs": [
+        "13",
+        "9.5"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26. $ git status --short | wc -l -> 0 | $ git log origin/main..HEAD --oneline | wc -l -> 0 | $ git ls-remote --tags origin m0 -> 28ab35370320a3e7c2627f348df71d29c8aba395 refs/tags/m0 | Tag m0 = 28ab353, the last commit of session 1, set on 2026-11-26 after Johannes answered Q-014 (D-050). $ gh run view 45698893407 -> 28ab353 success (the run for that commit when it was pushed, 2026-11-25) | Disclosure: the push of the tag started a second run for the same commit, 45815460556, and that one failed in test_the_history_in_git_is_append_only: the checker of that commit takes the newest milestone tag as its baseline, and m1 already existed. Nothing in the commit changed. The checker now counts only tags that the checked-out commit contains (9b11ee6). | docs/JOURNAL.md: '## 2026-11-25 · Session 1 · D0 Foundation' | The report in German was delivered at the end of session 1."
+    },
+    {
+      "id": "F-158",
+      "milestone": "D1",
+      "area": "providers",
+      "tier": "build",
+      "description": "Every prompt lives in a versioned file with a header stating its purpose, inputs, outputs and the last evaluation result.",
+      "acceptance": [
+        "an automated test checks the header of every prompt file",
+        "no prompt text is assembled outside those files (review)"
+      ],
+      "refs": [
+        "8",
+        "7.4"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_prompts.py -> 48 passed in 0.06s | $ pytest tests/test_models.py -k repair -> 12 passed, 26 deselected in 0.01s | $ pytest tests/test_stages.py -k prompt_files_alone -> 1 passed | Review (2026-11-26): the repair wording and two placeholder texts were found in code and moved into the prompt files (2f1ee23, 5d9c542)."
+    },
+    {
+      "id": "F-159",
+      "milestone": "D3",
+      "area": "bench",
+      "tier": "build",
+      "description": "Every benchmark story meets the specification of brief 7.2: 10 to 12 sentences with IDs, 4 to 5 red flags mixing the three mechanisms, 2 to 3 bold but true claims with an agreeing primary source, varied distortions, no hints, and no company that appears in a kit story.",
+      "acceptance": [
+        "a checker validates the countable parts from each key (sentence count, number and mechanisms of red flags, number of true key claims) and passes for every story",
+        "each verification report states that the story gives no hints",
+        "the companies of the benchmark are compared with the kit's stories once the kit is present"
+      ],
+      "refs": [
+        "7.2"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-160",
+      "milestone": "D3",
+      "area": "bench",
+      "tier": "build",
+      "description": "Fetching pages for benchmark authoring is polite: it is rate-limited, identifies the client, and never works around a paywall or a login.",
+      "acceptance": [
+        "unit tests cover the rate limit and the User-Agent of the authoring fetcher",
+        "the author agent's instructions state the rule"
+      ],
+      "refs": [
+        "6.4"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit eb716d7. $ pytest -q tests/test_bench_tools.py -k fetch or helper or guide tests/test_fetch.py -> 52 passed, 39 deselected in 0.10s tests/test_fetch.py pins the User-Agent of the fetch helper and the pause between two requests to one host; tests/test_bench_tools.py shows that scripts/fetch_text.py and scripts/verify_key.py read pages through that helper and nothing else, that its defaults are one second per host and two headers (no cookie, no credential), and that bench/AUTHORING.md and .claude/agents/bench-author.md state the rule (identify the client, rate-limit, never work around a paywall or a login)."
+    },
+    {
+      "id": "F-161",
+      "milestone": "D5",
+      "area": "policy",
+      "tier": "build",
+      "description": "The estimates of p (red flag) and q (quote accepted) are computed from mechanism and margin, source tier, independence, definition confidence and agreement between independent sources.",
+      "acceptance": [
+        "unit tests show each input moving the estimates in the expected direction",
+        "the inputs of the estimator are listed in the documentation of the policy"
+      ],
+      "refs": [
+        "10.D5",
+        "6.6"
+      ],
+      "passes": true,
+      "evidence": "2026-11-27, code at commit c790516. $ pytest -q tests/test_decision.py -> 41 passed in 0.18s. Each input in its direction: test_a_contradiction_raises_p_and_a_support_lowers_it (stance), test_a_mechanism_that_code_cannot_check_counts_less_than_a_numeric_one, test_a_wide_margin_says_more_than_a_narrow_one, test_a_contradiction_that_rests_on_a_limit_counts_less, test_a_higher_tier_moves_p_further, test_the_targets_own_word_does_not_speak_for_its_claim (independence), test_each_doubt_of_the_judge_moves_p_towards_the_prior (definition confidence), test_agreement_between_independent_sources_adds_less_each_time; for q: test_a_quote_that_states_the_deciding_fact_in_prose_is_the_likeliest_to_count, test_a_quote_that_cannot_count_has_no_chance. The inputs are computed from a judge's answer in tests/test_judgement.py (34 passed). Listed in the documentation: test_the_documentation_of_the_policy_lists_every_input_and_every_weight (docs/POLICY.md names every field of Signal and every key of decision.toml). Limits: the weights are priors set by hand, not calibrated (F-093 is open)."
+    },
+    {
+      "id": "F-162",
+      "milestone": "D8",
+      "area": "runtime",
+      "tier": "build",
+      "description": "Failover covers search as well as models: when the first search provider fails, the run continues on the second.",
+      "acceptance": [
+        "a failure-injection test with the first search provider down completes on the second",
+        "the run log names the provider that answered"
+      ],
+      "refs": [
+        "10.D8",
+        "6.8"
+      ],
+      "passes": true,
+      "evidence": "2026-12-02, commit after d01aabe. $ pytest -q tests/test_stages.py -k 'is_down or stands_by or in_between or asked_on or replaced' -> passed. test_a_search_provider_that_is_down_is_replaced_after_three_queries_in_a_row: the first provider answers 503 to every query; the third query is asked again of the second provider, which answers every search from there on; the calls of the run log read fake-search unavailable (three times, the third with replaced_by) and second-search ok, and a warning names both. test_a_search_provider_that_is_out_of_credit_is_replaced_by_the_one_that_stands_by: the same for a refusal for good. Seen live on 2026-11-30 (D-079): ./run bench/dev/dev-09.json, serper refused for lack of credit, brave answered 13 searches, valid output."
+    },
+    {
+      "id": "F-163",
+      "milestone": "D8",
+      "area": "providers",
+      "tier": "build",
+      "description": "Repeated instructions are cached where the provider supports it.",
+      "acceptance": [
+        "the run log of a dev run shows cached input tokens for repeated instructions",
+        "the cost per story with and without caching is recorded"
+      ],
+      "refs": [
+        "10.D8",
+        "6.9"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. The system prompt of each role is marked for the provider's cache (providers/anthropic.py; $ pytest -q tests/test_anthropic.py tests/test_models.py -> passed, among them test_tokens_read_from_the_providers_cache_cost_their_own_price). Run 20261203-dev-d8-fresh-1: the change landed while the run was going, so dev-01 to dev-04 ran without it and dev-05 to dev-12 with it. The run logs of the eight show cached input tokens, for example dev-08: analyst 118,691 of 145,835 input tokens read from the cache, reader 212,921 of 540,993 (field cached_input_tokens of each call). Cost per story, the same stories at full price in the baseline 20261202-dev-d7-judge6 against this run: dev-05 to dev-12 0.943 USD without caching, 0.537 USD with it (-43%); the four stories without the change as a control: 0.987 against 1.004 USD. Recorded in docs/EXPERIMENTS.md, E-18."
+    },
+    {
+      "id": "F-164",
+      "milestone": "D8",
+      "area": "ops",
+      "tier": "build",
+      "description": "Coverage is at least 90% on every deterministic module the brief names: numbers, evidence, sources, policy, deadline and output.",
+      "acceptance": [
+        "the coverage report shows at least 90% for each of the six modules"
+      ],
+      "refs": [
+        "8"
+      ],
+      "passes": true,
+      "evidence": "2026-12-02, `make check` -> 3,127 passed; the coverage table of that run: src/redflag/numbers.py 98%, evidence.py 99%, sources.py 98%, deadline.py 99%; decision.py (the policy) and output.py are among the files the report skips for complete coverage (100%)."
+    },
+    {
+      "id": "F-165",
+      "milestone": "D11",
+      "area": "ops",
+      "tier": "build",
+      "description": "The second dress rehearsal runs on another fresh sealed story.",
+      "acceptance": [
+        "the rehearsal log names a story identifier different from the first rehearsal's",
+        "the sealing script lists that story as unused before the run"
+      ],
+      "refs": [
+        "10.D11",
+        "7.2"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. $ make sealed-status, before the run -> 'rehearsal-02  sealed 2026-12-03  blind 7 of 7  11 sentences ...', never opened before. $ make rehearse PRACTICE=bench/dev/dev-03.json SEALED=rehearsal-02 -> evals/rehearsals/20261203T151544Z.json: commit 16ce787, unseen 'rehearsal-02' (the first rehearsal's log names rehearsal-01), the unseen run 250.6 s, exit 0, valid, audit clean; 6 of 7 key items judged as the key expects, 5 of 5 red flags, none against the key."
+    },
+    {
+      "id": "F-166",
+      "milestone": "D8",
+      "area": "providers",
+      "tier": "build",
+      "description": "Each supported provider has a configured model for each of the two roles, reader and analyst; which model fills a role is configuration, not code.",
+      "acceptance": [
+        "a unit test shows that the configuration names a reader model and an analyst model for every supported provider",
+        "the run log of a dev run names the model used for each role"
+      ],
+      "refs": [
+        "10.D8",
+        "6.9"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. $ pytest -q tests/test_providers.py -> 29 passed. test_every_model_provider_of_the_file_names_a_model_for_both_roles: every provider of providers.toml that has an adapter (two since 3 December: anthropic and openai) names a model for the reader and for the analyst, and no such model name stands in any file under src/redflag. The run log of a dev run (evals/runs/20261203-dev-f130-neutral, dev-01): providers = {'models': 'anthropic', 'reader': 'claude-haiku-5-5', 'analyst': 'claude-opus-5-5', ...}, and its calls: 121 with role reader and that model, 44 with role analyst and that model. A second provider (F-123) has to pass the same test."
+    },
+    {
+      "id": "F-167",
+      "milestone": "D1",
+      "area": "runtime",
+      "tier": "build",
+      "description": "A run stops asking models once the spend recorded in its log has reached a set amount (default 5 USD), so that a loop cannot spend without limit.",
+      "acceptance": [
+        "an automated test shows that no model call starts once the recorded spend has reached the limit",
+        "the limit is a documented setting (`REDFLAG_MAX_RUN_COST_USD`) with a test for unusable values"
+      ],
+      "refs": [
+        "A7",
+        "9.9"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_assemble.py -k cost_limit -> 1 passed, 11 deselected in 0.06s | $ pytest tests/test_models.py -k budget -> 2 passed, 36 deselected in 0.01s | $ pytest tests/test_config.py -k cost -> 3 passed, 50 deselected in 0.03s"
+    },
+    {
+      "id": "F-168",
+      "milestone": "D1",
+      "area": "guards",
+      "tier": "build",
+      "description": "No test can reach the network or a provider: every test runs with the offline switch, and a connection, a datagram or a name lookup beyond this machine fails the test, also when the code under test swallows the refusal.",
+      "acceptance": [
+        "automated tests show the refusal of a connection, a datagram and a name lookup, and that a swallowed refusal still fails the test",
+        "the whole suite passes under the guard"
+      ],
+      "refs": [
+        "8"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_helpers.py -k 'machine or loopback or offline or swallowed or guarded' -> 7 passed, 4 deselected in 0.03s | $ time make check -> 1648 passed in 67.09s (0:01:07); exit 0; 67.5 s wall"
+    },
+    {
+      "id": "F-169",
+      "milestone": "D1",
+      "area": "evidence",
+      "tier": "build",
+      "description": "The output writer confirms every quote against the logged text of its page at the moment of writing, whatever the pipeline did before; an entry whose quote is not confirmed is written as not_verifiable, and an entry is published only when its page is in the log on disk.",
+      "acceptance": [
+        "automated tests show that a judged entry without a logged page, with a quote that is not on the logged page, or without a matcher is written as not_verifiable",
+        "an automated test with several publishing threads finds at no instant an output that names a page the log on disk lacks"
+      ],
+      "refs": [
+        "I1",
+        "6.3"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_output.py -k 'confirm or withheld' -> 4 passed, 33 deselected in 0.03s | $ pytest tests/test_cli.py -k 'page_is_not_in_its_log or without_a_matcher or at_no_instant or cannot_be_logged' -> 4 passed, 49 deselected in 0.34s"
+    },
+    {
+      "id": "F-170",
+      "milestone": "D1",
+      "area": "bench",
+      "tier": "build",
+      "description": "A tool checks an answer key against freshly fetched pages: the schema of the key, that every item carries the sentence of its story, that every quote is literally on its page and has 6 to 60 words, and that no evidence comes from the company's own domains.",
+      "acceptance": [
+        "`scripts/verify_key.py` ends with `accept` for each fixture key",
+        "unit tests cover a quote that is not on its page, an item written for another sentence and evidence from an own domain"
+      ],
+      "refs": [
+        "7.2",
+        "6.10"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_bench_tools.py -> 18 passed in 0.04s | $ python scripts/verify_key.py fx-en-1.json fx-en-1.key.json -> 2 red flags, 2 true claims, 7 quotes, 0 problems | accept [exit 0] (three runs in a row; one run before them reported 2 problems when a page could not be fetched at that moment) | $ python scripts/verify_key.py fx-de-1.json fx-de-1.key.json -> 2 red flags, 1 true claim, 4 quotes, 0 problems | accept [exit 0] | $ python scripts/verify_key.py fx-de-2.json fx-de-2.key.json -> 2 red flags, 1 true claim, 4 quotes, 0 problems | accept [exit 0]"
+    },
+    {
+      "id": "F-171",
+      "milestone": "D1",
+      "area": "security",
+      "tier": "build",
+      "description": "Certificates are verified against the trust store of the operating system, and a certificate that no trusted authority signed is refused.",
+      "acceptance": [
+        "automated tests against a local TLS server show that a self-signed certificate is refused and a trusted one accepted",
+        "the measurement behind the choice is recorded in docs/DECISIONS.md"
+      ],
+      "refs": [
+        "6.10",
+        "6.9"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_net.py -k 'certificate or trust' -> 4 passed, 81 deselected in 0.08s | Measurement: D-040 (37 hosts: 33 verified with the interpreter's list, 37 with the system's store)."
+    },
+    {
+      "id": "F-172",
+      "milestone": "D1",
+      "area": "providers",
+      "tier": "build",
+      "description": "The model client and the search adapter are checked against the live services: a real run records at least one usable model answer and one usable search result, and assumptions U18 and U19 are settled.",
+      "acceptance": [
+        "the run log of a live run on a fixture story lists at least one model call and one search with status ok",
+        "U18 and U19 in docs/ASSUMPTIONS.md are set to confirmed or refuted",
+        "the hand-written search results and model answers of the fixture recordings are replaced by recorded ones"
+      ],
+      "refs": [
+        "10.D1",
+        "6.9"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "F-173",
+      "milestone": "D1",
+      "area": "ops",
+      "tier": "build",
+      "description": "`make doctor` answers `not ready` when a run on this machine would not be a real run: a key is missing or damaged, the offline switch, recordings or failure injection are set, or the tuning leaves no room for research or model calls. It prints names only, never a value.",
+      "acceptance": [
+        "automated tests cover each of these cases",
+        "an automated test shows that no value from the environment or from `.env` is printed"
+      ],
+      "refs": [
+        "6.9",
+        "I6"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_doctor.py -> 31 passed in 0.04s"
+    },
+    {
+      "id": "F-174",
+      "milestone": "D4",
+      "area": "runtime",
+      "tier": "build",
+      "description": "One time limit covers a whole HTTP exchange, including the name lookup, the TLS handshake and the response headers.",
+      "acceptance": [
+        "an automated test with a server that sends its response headers one byte at a time ends in a timeout within the limit",
+        "an automated test with a name lookup that hangs ends in a timeout within the limit"
+      ],
+      "refs": [
+        "6.10",
+        "6.8"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 017d11a. $ pytest -q tests/test_net.py -k trickle or lookup or guard or dns_error or handshake or another_name or announced_end or cannot_be_secured -> 12 passed, 83 deselected in 2.78s tests/test_net.py::test_headers_that_trickle_in_are_cut_off_at_the_time_limit (a server sends its status line and headers one byte every 50 ms: a timeout after 0.4 s, within 1.2 s) and test_a_name_lookup_that_hangs_is_cut_off_at_the_time_limit (a lookup that blocks for ten seconds: a timeout within one second, with a limit of 0.3 s). For the TLS handshake, asked for by the review of D4: test_a_handshake_that_never_comes_is_cut_off_at_the_time_limit, and test_a_certificate_for_another_name_is_refused, because the handshake is done by hand under the guard. Also test_a_lookup_within_the_time_limit_leaves_the_rest_of_the_time_to_the_exchange, test_a_body_that_the_guard_cut_off_is_a_timeout_and_never_a_short_answer, test_a_body_that_ends_before_its_announced_end_is_marked_as_cut and test_a_connection_that_cannot_be_secured_is_closed_and_reported_as_such. 14 mutations of this code are noticed."
+    },
+    {
+      "id": "F-175",
+      "milestone": "D1",
+      "area": "sources",
+      "tier": "build",
+      "description": "The rules of the source policy that D1 applies in code: a page that redirects to the Target's own site is not cited, the Target's own text is never evidence, a page that reports the Target's statement can contradict but not support, and each kind of contradiction needs the `same definition` answers of its mechanism.",
+      "acceptance": [
+        "a unit test table covers every combination of speaker, stance, mechanism and `same` answers that changes the outcome",
+        "runs from recordings show the same rules through the one command"
+      ],
+      "refs": [
+        "6.4",
+        "6.5",
+        "6.6",
+        "I5"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_stages.py -k 'judges_answers_amount_to or redirects_to_the_targets or own_text' -> 28 passed, 58 deselected in 0.04s | $ pytest tests/test_pipeline_run.py -k 'own_words or own_text or numeric_contradiction' -> 3 passed, 38 deselected in 0.42s Note: this check plays back the hand-written recordings (real pages of 2026-11-26, search results and model answers written by hand). Recordings of live runs are played back by tests/test_recorded_runs.py (D-049, Q-017)."
+    },
+    {
+      "id": "F-176",
+      "milestone": "D1",
+      "area": "providers",
+      "tier": "build",
+      "description": "One exchange with a model has a time limit of its own, at most half of the time of the whole call, so that a request that hangs is cut off and tried again.",
+      "acceptance": [
+        "unit tests show a hanging exchange cut off and retried within the time of the call, and that the limit never exceeds what is left of the call",
+        "an automated test shows that every model call of the pipeline sets such a limit"
+      ],
+      "refs": [
+        "6.8",
+        "6.9"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_models.py -k 'hangs or one_exchange' -> 5 passed, 33 deselected in 0.01s | $ pytest tests/test_stages.py -k limits_one_exchange -> 1 passed, 85 deselected in 0.03s | Found in the first live run: one call to the reader hung for its whole 60 seconds (D-049)."
+    },
+    {
+      "id": "F-177",
+      "milestone": "D1",
+      "area": "eval",
+      "tier": "build",
+      "description": "A run can write down every search result, fetched page and model answer in the form a replay reads (`REDFLAG_RECORD_DIR`), without changing the run; recordings of live runs of the fixture stories are in the repository and are played back by the tests.",
+      "acceptance": [
+        "automated tests show that what was recorded plays back to the same answers, that a recording which cannot be written does not disturb the run, and that a recording holds nothing that was sent",
+        "the recorded live runs of the three fixture stories play back to the entries written down with them (automated test)"
+      ],
+      "refs": [
+        "6.8",
+        "8"
+      ],
+      "passes": true,
+      "evidence": "2026-11-26, code at commit 49ea6f2. $ pytest tests/test_record.py -> 9 passed in 0.05s | $ pytest tests/test_pipeline_run.py -k record_what_it_was_answered -> 1 passed, 40 deselected in 0.29s | $ pytest tests/test_recorded_runs.py -> 13 passed in 0.43s | $ pytest tests/test_assemble.py -k records_into -> 1 passed, 11 deselected in 0.06s | Recorded on 2026-11-26: fx-en-1, fx-de-1, fx-de-2 (tests/fixtures/recorded/)."
+    },
+    {
+      "id": "F-178",
+      "milestone": "D2",
+      "area": "evidence",
+      "tier": "build",
+      "description": "A fact that the reader finds only in a table cell or a fact box too short to quote is looked for in the running text of the same page, so that it can be quoted.",
+      "acceptance": [
+        "with the recorded pages of the two fixture sentences that were missed for this reason (fx-de-1 S2 and fx-de-2 S2), a run finds a quote of at least six words that contains the figure (automated test)"
+      ],
+      "refs": [
+        "6.3",
+        "10.D2"
+      ],
+      "passes": true,
+      "evidence": "2026-12-03. $ pytest -q tests/test_recorded_runs.py -> 13 passed. With the recorded pages of the two fixture sentences, played back by ./run: fx-de-1 S2 is contradicted on a quote of 21 words that holds '5,609 total employees', fx-de-2 S2 on a quote of 20 words that holds 'rund 5.000 Mitarbeiter' (tests/fixtures/recorded/*/expected.json; the test of the deciding facts asserts DECIDING[name, sentence] in the quote, and the test of the quotes asserts 6 to 45 words on the logged page). The quote is cut around the deciding fact where the page states it in running text (research.cut_quote, Page.quote_stating), when the segments the reader pointed at do not hold it."
+    }
+  ]
+}

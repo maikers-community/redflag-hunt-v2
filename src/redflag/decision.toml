@@ -1,0 +1,79 @@
+# The weights of the decision (stage S8, brief 6.6), version 1.
+#
+# The estimate of p, the probability that a sentence is a red flag given the evidence,
+# is a sum of log-odds: the prior, plus what every judged candidate that contradicts
+# says, minus what every candidate that supports says. `docs/POLICY.md` describes the
+# inputs and how these numbers were arrived at; `scripts/calibrate.py` compares them
+# with a run on dev. Nothing here is a fact of a story (invariant I3), and none of these
+# numbers is a point of the scoring table: that table is read from the scorer.
+
+version = 1
+source = "Set by hand on 2026-11-27 from the counts of run 20261126-dev-d4-final (33 contradictions, 32 of them red flags; 37 supports, 2 of them red flags; 42 red flags among 90 sentences). Not fitted yet: the judge of that run did not state what these inputs need."
+
+[p]
+# The share of red flags among the sentences of a story, before any evidence.
+prior = 0.45
+# What one clean candidate says, in log-odds: tier 3, independent, no doubt.
+contradicts = 3.0
+supports = 3.0
+# Added for the tier of the source (brief 6.4). Tier 4 says nothing and is not listed.
+tier_1 = 1.0
+tier_2 = 0.4
+tier_3 = 0.0
+# Added for a contradiction that code cannot check by a comparison of two numbers.
+definitional = -0.5
+superlative = -0.3
+# A numeric contradiction: added in full when the source value is at `margin_full` of the
+# claimed one or below, nothing at `margin_none` (the limit of the 20% rule), in between
+# in proportion.
+margin = 0.5
+margin_full = 0.5
+margin_none = 0.8
+# A support by a figure below the claimed one: nothing at `margin_none`, in full from
+# this share of the claimed value on, in between in proportion (experiment E-28).
+support_full = 0.9
+# The share of a support that a passage is worth which reports the Target's own
+# statement ("the company reported"). 0: it says nothing, the rule of the challenge.
+# An experiment sets another (E-29, `REDFLAG_REPORTED_SUPPORT`).
+reported = 0.0
+# Added to a support whose source shows that the claim understates (brief 2.2, item 6).
+understates = 1.0
+# Factors, each between 0 and 1.
+# A contradiction that reads a limit as a value just beyond it (decision D-053).
+by_limit = 0.6
+# For each question of the judge that was answered with a doubt.
+doubt = 0.6
+# The second source that says the same counts this much of the first, the third this
+# much of the second: agreement adds less each time.
+repeat = 0.5
+# In a conflict, the side whose best source is of a lower tier than the other's, and
+# within a tier the side whose data is older by more than `period_gap_days`.
+overruled = 0.25
+period_gap_days = 180
+# Within a tier, supports of which none states the period of its figure give way to a
+# contradiction that states one: figures refer to the latest data (E-36).
+dated_first = true
+# A contradiction that states its period and is later than every support that states
+# one overrules the supports, whatever their tier (E-41).
+later_first = true
+# A sentence with a citable contradiction is never given as supported: contradicted if
+# the contradictions alone carry it, else open (E-41).
+conflict_is_no_support = true
+# Within a tier, the contradiction of a superlative overrules what affirms it, whatever
+# the periods: one counterexample refutes "the first", "the largest" (E-28).
+counterexample = true
+# A numeric contradiction whose source value is above this share of the claimed one is
+# close to the limit of the 20% rule: a borderline case for a second judgement (E-08).
+borderline_ratio = 0.7
+
+[q]
+# The probability that a quote is accepted as valid evidence, in log-odds: a quote in
+# running text that states the deciding fact and names what it is about.
+# 2.2 until 3 December 2026: 88% estimated where 78% counted (docs/POLICY.md, E-21).
+base = 1.5
+# Added when the deciding fact (the figure, the name, the defining term) is not in the quote.
+fact_missing = -2.6
+# Added for a quote that is rows of a table or a list (brief 6.3).
+not_prose = -0.8
+# Added when the quote does not name the company or the competitor it is about.
+subject_missing = -0.6

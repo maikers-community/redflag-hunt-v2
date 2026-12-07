@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.docx binary
+
+# Sealed benchmark material (invariant I7): `git diff`, `git show` and `git log -p`
+# print "Binary files differ" instead of the content.
+bench/heldout/** -diff
+bench/rehearsal/** -diff

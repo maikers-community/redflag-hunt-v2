@@ -1,0 +1,95 @@
+[project]
+name = "redflag-hunt"
+version = "0.0.0"
+description = "An analyst that reads a company pitch, finds what is stretched, and shows the line in the source."
+readme = "README.md"
+requires-python = ">=3.12"
+# Every dependency has a line in docs/DECISIONS.md (licence and reason). Exact pins here,
+# hashes in uv.lock. No LLM gateway packages (brief 6.9).
+dependencies = [
+    "beautifulsoup4==4.15.0",
+    "cryptography==50.0.2",
+    "httpx==0.28.1",
+    "jsonschema==4.26.0",
+    "pypdf==7.1.0",
+    "truststore==0.10.5",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis==6.170.15",
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "pytest-xdist==3.8.0",
+    "ruff==0.17.5",
+    "types-jsonschema==4.26.0.20261006",
+]
+
+[tool.uv]
+# Not an installable package: `./run` and the tools put `src/` and the repository root on
+# the import path. That removes the build backend from the supply chain and from `./run`.
+package = false
+# Cooldown against freshly published (possibly compromised) releases: nothing uploaded after
+# this instant is considered. Move it forward deliberately when adding a dependency.
+exclude-newer = "2026-11-18T00:00:00Z"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "."]
+extend-exclude = ["vendor"]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",  # pycodestyle, pyflakes
+    "I",            # import order
+    "UP",           # modern syntax
+    "B",            # bugbear
+    "SIM",          # simplifications
+    "C4",           # comprehensions
+    "PTH",          # pathlib
+    "RUF",          # ruff's own
+    "BLE",          # blind except: every broad catch needs a written reason
+    "T20",          # no stray print(): output goes through explicit writers
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Hook scripts run under whatever `python3` the machine has, so they stay 3.9-compatible.
+# They also handle paths as strings on purpose (normalising what a shell command names).
+".claude/hooks/*.py" = ["UP", "PTH"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+mypy_path = ["src", "."]
+explicit_package_bases = true
+files = ["src", "kit_shim", "scripts", ".claude/hooks"]
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["src", ".", "scripts"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--cov=src/redflag",
+    "--cov=kit_shim",
+    "--cov-report=term-missing:skip-covered",
+    "--cov-fail-under=90",
+]
+xfail_strict = true
+markers = ["slow: starts many processes; left out of `make check`, run by `make test-all`"]
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+exclude_also = [
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+    "\\.\\.\\.$",
+]

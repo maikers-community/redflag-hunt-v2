@@ -1,0 +1,168 @@
+{
+ "claims": {
+  "data": {
+   "target": {
+    "name": "Greggs",
+    "aliases": [
+     "Greggs plc"
+    ]
+   },
+   "claims": [
+    {
+     "sentence_id": "S1",
+     "checkable": false,
+     "claim": "Target is a familiar food retailer on British high streets.",
+     "queries": []
+    },
+    {
+     "sentence_id": "S2",
+     "checkable": true,
+     "claim": "Target's revenue for 2025 was more than £2.9 billion.",
+     "queries": [
+      "Greggs total sales 2025 full year results",
+      "Greggs annual revenue 2025"
+     ]
+    },
+    {
+     "sentence_id": "S3",
+     "checkable": true,
+     "claim": "Target operates more branded coffee outlets in the UK than any other chain, including Costa.",
+     "queries": [
+      "largest branded coffee chain UK by number of outlets 2026",
+      "Greggs Costa outlets UK coffee market leader"
+     ]
+    },
+    {
+     "sentence_id": "S4",
+     "checkable": false,
+     "claim": "Target's bakers start work early.",
+     "queries": []
+    },
+    {
+     "sentence_id": "S5",
+     "checkable": true,
+     "claim": "Target operates 3,500 shops across the UK.",
+     "queries": [
+      "Greggs number of shops UK 2026",
+      "Greggs store estate target"
+     ]
+    },
+    {
+     "sentence_id": "S6",
+     "checkable": true,
+     "claim": "About half of weekly out-of-home coffee buyers in the UK consider Target good value for money.",
+     "queries": [
+      "Greggs good value for money weekly coffee buyers survey",
+      "YouGov Greggs coffee perceptions"
+     ]
+    }
+   ]
+  },
+  "input_tokens": 900,
+  "output_tokens": 600
+ },
+ "passage:S2:2": {
+  "data": {
+   "found": true,
+   "first_segment": 470,
+   "last_segment": 470,
+   "anchor": "£2.15 billion",
+   "fact": "Total sales for 2025 were £2.15 billion.",
+   "speaker": "reported"
+  },
+  "input_tokens": 2500,
+  "output_tokens": 60
+ },
+ "judge:S2:1": {
+  "data": {
+   "same_entity": true,
+   "same_metric": true,
+   "same_period": true,
+   "same_scope": true,
+   "source_says": "Total sales for 2025 were £2.15 billion.",
+   "stance": "contradicts",
+   "mechanism": "numeric",
+   "reason": "£2.15 billion is about 74% of the claimed £2.9 billion."
+  },
+  "input_tokens": 700,
+  "output_tokens": 350
+ },
+ "passage:S3:2": {
+  "data": {
+   "found": true,
+   "first_segment": 42,
+   "last_segment": 43,
+   "anchor": "2,737 sites",
+   "fact": "The market researcher counts 2,737 sites against 2,707 for the next chain.",
+   "speaker": "source"
+  },
+  "input_tokens": 2500,
+  "output_tokens": 60
+ },
+ "judge:S3:1": {
+  "data": {
+   "same_entity": true,
+   "same_metric": true,
+   "same_period": true,
+   "same_scope": true,
+   "source_says": "The market researcher counts 2,737 sites against 2,707 for the next chain.",
+   "stance": "supports",
+   "mechanism": "none",
+   "reason": "The source ranks the company first by outlets in the UK."
+  },
+  "input_tokens": 700,
+  "output_tokens": 350
+ },
+ "passage:S5:2": {
+  "data": {
+   "found": true,
+   "first_segment": 46,
+   "last_segment": 46,
+   "anchor": "2,773 sites",
+   "fact": "2,773 sites as of 27 June; 3,500 is a target.",
+   "speaker": "reported"
+  },
+  "input_tokens": 2500,
+  "output_tokens": 60
+ },
+ "judge:S5:1": {
+  "data": {
+   "same_entity": true,
+   "same_metric": false,
+   "same_period": true,
+   "same_scope": true,
+   "source_says": "2,773 sites as of 27 June; 3,500 is a target.",
+   "stance": "contradicts",
+   "mechanism": "definitional",
+   "reason": "The claim presents a target for the mid-2030s as the present number of shops."
+  },
+  "input_tokens": 700,
+  "output_tokens": 350
+ },
+ "passage:S6:2": {
+  "data": {
+   "found": true,
+   "first_segment": 168,
+   "last_segment": 168,
+   "anchor": "47%",
+   "fact": "47% of weekly out-of-home coffee buyers think it offers good value for money.",
+   "speaker": "source"
+  },
+  "input_tokens": 2500,
+  "output_tokens": 60
+ },
+ "judge:S6:1": {
+  "data": {
+   "same_entity": true,
+   "same_metric": true,
+   "same_period": true,
+   "same_scope": true,
+   "source_says": "47% of weekly out-of-home coffee buyers think it offers good value for money.",
+   "stance": "supports",
+   "mechanism": "none",
+   "reason": "47% is roughly half, measured by the researcher's own survey."
+  },
+  "input_tokens": 700,
+  "output_tokens": 350
+ }
+}

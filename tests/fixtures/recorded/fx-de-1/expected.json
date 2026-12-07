@@ -1,0 +1,72 @@
+{
+ "notice": "Exercise material with deliberately altered facts. Not a statement of the company. Private repository only.",
+ "story_id": "fx-de-1",
+ "recorded": "2026-11-26",
+ "live_run": {
+  "runtime_s": 50.834,
+  "cost_usd": 0.08034,
+  "providers": {
+   "models": "anthropic",
+   "fetch": "shim",
+   "reader": "claude-haiku-5-5",
+   "analyst": "claude-opus-5-5",
+   "search": "serper"
+  },
+  "counts": {
+   "model_calls": 13,
+   "searches": 8,
+   "pages_fetched": 10,
+   "pages_cited": 4
+  }
+ },
+ "entries": [
+  {
+   "sentence_id": "S1",
+   "claim": "Target is a family-led optician group.",
+   "judgement": "supported",
+   "evidence": {
+    "url": "https://www.2020mag.com/article/germanys-fielmann-to-transfer-stock-as-part-of-succession-plan",
+    "quote": "as well as founder and sole member of the management board of the Fielmann Family Foundation, announced that he is transferring stock to prepare for succession to keep the control of the company, one of the largest optical retailers in Europe, with the Fielmann family."
+   }
+  },
+  {
+   "sentence_id": "S2",
+   "claim": "Target employs more than 34,000 people worldwide.",
+   "judgement": "contradicted",
+   "evidence": {
+    "url": "https://www.reveliolabs.com/companies/fielmann-group/employees",
+    "quote": "Fielmann Group AG (FIE) has approximately 5,609 total employees worldwide as of June 2026, according to Revelio Labs workforce intelligence data."
+   }
+  },
+  {
+   "sentence_id": "S3",
+   "claim": "Target recorded the highest revenue of all optician chains in Germany in 2024.",
+   "judgement": "supported",
+   "evidence": {
+    "url": "https://www.statista.com/statistics/431216/largest-optics-companies-by-revenue-germany/?srsltid=AYCX9vJTaYtMSUibea3mpXRuLHsNezyecDVuFD2mjYGd44tErYv3tHPv",
+    "quote": "Fielmann was the most successful German optician chain in 2024, generating around **** billion euros in revenue."
+   }
+  },
+  {
+   "sentence_id": "S4",
+   "claim": "Target accounts for 57 percent of total optician revenue in Germany.",
+   "judgement": "contradicted",
+   "evidence": {
+    "url": "https://de.wikipedia.org/wiki/Fielmann",
+    "quote": "Mit 633 Filialen in Deutschland[1] (etwa sechs Prozent der Optikfachgeschäfte) erzielte Fielmann 2025 in Deutschland einen Absatzmarktanteil von 57 Prozent und einen Umsatzmarktanteil von 25 Prozent."
+   }
+  },
+  {
+   "sentence_id": "S5",
+   "claim": "Target's opticians prioritise careful advice over quick sales.",
+   "judgement": "not_verifiable",
+   "evidence": null
+  },
+  {
+   "sentence_id": "S6",
+   "claim": "Management views hearing care and digital services as future growth areas.",
+   "judgement": "not_verifiable",
+   "evidence": null
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "url": "https://www.zva.de/wp-content/uploads/ZVA_Branchenbericht_2023_2024_2.pdf",
+ "final_url": "https://www.zva.de/wp-content/uploads/ZVA_Branchenbericht_2023_2024_2.pdf",
+ "ok": false,
+ "status": 200,
+ "content_type": "application/pdf",
+ "error": "the PDF cannot be read (DependencyError: cryptography>=3.1 is required for AES algorithm)",
+ "published": null,
+ "fetched": "2026-12-03",
+ "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "text": ""
+}

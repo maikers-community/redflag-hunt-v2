@@ -1,0 +1,31 @@
+{
+  "notice": "Exercise material with deliberately altered facts. Not a statement of the company. Private repository only.",
+  "story_id": "fx-en-1",
+  "company": "Greggs",
+  "sentences": [
+    {
+      "id": "S1",
+      "text": "Target has become a fixture of British high streets and a favourite for a quick breakfast."
+    },
+    {
+      "id": "S2",
+      "text": "Annual revenue for 2025 reached more than £2.9 billion."
+    },
+    {
+      "id": "S3",
+      "text": "Target now runs more branded coffee outlets in the UK than any other chain, including Costa."
+    },
+    {
+      "id": "S4",
+      "text": "Target's bakers start work before dawn, and that pride shows in every tray."
+    },
+    {
+      "id": "S5",
+      "text": "Target operates 3,500 shops across the UK."
+    },
+    {
+      "id": "S6",
+      "text": "Roughly half of weekly out-of-home coffee buyers in the UK see Target as good value for money."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Read by ripgrep (and so by Claude Code's Grep tool). Sealed benchmark material and
+# secret files are never searched (invariants I6 and I7), whatever .gitignore says.
+bench/heldout/
+bench/rehearsal/
+.staging/sealed/
+.sealkey
+.env
+.env.*
+!.env.example

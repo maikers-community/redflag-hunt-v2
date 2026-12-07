@@ -1,0 +1,284 @@
+{
+ "claims": {
+  "text": "{\"target\":{\"name\":\"Apollo-Optik\",\"aliases\":[\"Apollo\",\"Apollo-Optik Holding GmbH\"]},\"claims\":[{\"sentence_id\":\"S1\",\"checkable\":false,\"claim\":\"Target is an optician chain that wants to make good vision affordable and easy.\",\"queries\":[],\"facts\":[{\"fact\":\"Target is an optician chain.\",\"kind\":\"definition\",\"verifiable\":true,\"direction\":\"none\",\"boldness\":1},{\"fact\":\"Target wants to make good vision affordable and easy.\",\"kind\":\"other\",\"verifiable\":false,\"direction\":\"none\",\"boldness\":1}]},{\"sentence_id\":\"S2\",\"checkable\":true,\"claim\":\"Target employs more than 7,000 people.\",\"queries\":[\"Apollo-Optik Mitarbeiterzahl\",\"Apollo-Optik number of employees\",\"Apollo-Optik Holding Jahresabschluss Mitarbeiter\"],\"facts\":[{\"fact\":\"Target employs more than 7,000 people.\",\"kind\":\"quantity\",\"verifiable\":true,\"metric\":\"employees\",\"value\":\"more than 7,000\",\"unit\":\"people\",\"direction\":\"higher\",\"boldness\":2,\"ambiguity\":\"Headcount vs. full-time equivalents; Germany only vs. group including Austria.\"}]},{\"sentence_id\":\"S3\",\"checkable\":false,\"claim\":\"Target's stores aim to make a visit for new glasses quick, friendly and unfussy.\",\"queries\":[],\"facts\":[{\"fact\":\"Target's stores aim to make a visit for new glasses quick, friendly and unfussy.\",\"kind\":\"other\",\"verifiable\":false,\"direction\":\"none\",\"boldness\":1}]},{\"sentence_id\":\"S4\",\"checkable\":true,\"claim\":\"Target is the largest optician in Germany by revenue.\",\"queries\":[\"größte Optiker Deutschland Umsatz Ranking Fielmann Apollo\",\"Augenoptik Markt Deutschland Marktanteile Filialisten Umsatz\",\"largest optician chains Germany revenue ranking Apollo-Optik Fielmann\"],\"facts\":[{\"fact\":\"Target is the largest optician in Germany by revenue.\",\"kind\":\"superlative\",\"verifiable\":true,\"metric\":\"revenue rank\",\"value\":\"largest\",\"scope\":\"Germany\",\"definition\":\"by revenue\",\"direction\":\"none\",\"boldness\":3,\"ambiguity\":\"Number of stores vs. revenue; Germany revenue vs. group revenue.\"}]},{\"sentence_id\":\"S5\",\"checkable\":true,\"claim\":\"Target's net revenue in Germany was around 820 million euros in 2024.\",\"queries\":[\"Apollo-Optik Umsatz 2024\",\"Apollo-Optik Nettoumsatz Deutschland 2024\",\"Apollo-Optik revenue 2024 Germany\"],\"facts\":[{\"fact\":\"Target's net revenue in Germany was around 820 million euros in 2024.\",\"kind\":\"quantity\",\"verifiable\":true,\"metric\":\"net revenue\",\"value\":\"around 820 million\",\"unit\":\"euros\",\"period\":\"2024\",\"scope\":\"Germany\",\"definition\":\"net revenue\",\"direction\":\"higher\",\"boldness\":3,\"ambiguity\":\"Net vs. gross (incl. VAT) revenue; inclusion of franchise partner sales.\"}]},{\"sentence_id\":\"S6\",\"checkable\":false,\"claim\":\"Target sees further growth ahead in smart eyewear and online sales.\",\"queries\":[],\"facts\":[{\"fact\":\"Target sees further growth ahead in smart eyewear and online sales.\",\"kind\":\"other\",\"verifiable\":false,\"direction\":\"none\",\"boldness\":1}]}]}",
+  "input_tokens": 2277,
+  "output_tokens": 1271,
+  "model": "claude-opus-5-5"
+ },
+ "passage:S2:1": {
+  "text": "{\"found\": true, \"first_segment\": 87, \"last_segment\": 87, \"anchor\": \"Rund 5.000\", \"fact\": \"Infobox gives Apollo-Optik's employee count as around 5,000 (2023), contradicting the claim of more than 7,000.\", \"speaker\": \"source\"}",
+  "input_tokens": 4504,
+  "output_tokens": 99,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:1": {
+  "text": "{\"found\": true, \"first_segment\": 66, \"last_segment\": 67, \"anchor\": \"818,8 Millionen Euro\", \"fact\": \"Apollo Optik had revenue of 818.8 million euros in the 2024/2025 branch report period, per the ZVA industry association's figures; the page does not specify Germany-only scope beyond industry data.\", \"speaker\": \"source\"}",
+  "input_tokens": 2499,
+  "output_tokens": 126,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:7": {
+  "text": "{\"found\":true,\"first_segment\":74,\"last_segment\":74,\"anchor\":\"3,143 total employees\",\"fact\":\"Apollo-Optik Holding had approximately 3,143 total employees worldwide as of June 2026, per Revelio Labs data, contradicting the claim of more than 7,000.\",\"speaker\":\"source\"}",
+  "input_tokens": 3716,
+  "output_tokens": 110,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:2": {
+  "text": "{\"found\": true, \"first_segment\": 4, \"last_segment\": 5, \"anchor\": \"818,8¹\", \"fact\": \"Apollo Optik's net revenue in Germany was 818.8 million euros in 2024, per the ZVA ranking table (with a footnote marking it as an estimate).\", \"speaker\": \"source\"}",
+  "input_tokens": 2826,
+  "output_tokens": 108,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:2": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 2329,
+  "output_tokens": 50,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:14": {
+  "text": "{\"found\": true, \"first_segment\": 156, \"last_segment\": 156, \"anchor\": \"approximately **** million euros\", \"fact\": \"Apollo Optik's revenue in Germany in 2024 is given only as approximately '**** million euros' (figure masked), so the claimed 820 million cannot be confirmed from this page.\", \"speaker\": \"source\"}",
+  "input_tokens": 2964,
+  "output_tokens": 117,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S4:1": {
+  "text": "{\"found\": true, \"first_segment\": 95, \"last_segment\": 97, \"anchor\": \"1014,0 Mio.\", \"fact\": \"Wikipedia's list of store chains ranks Fielmann first with about 1014.0 million euros revenue, ahead of Apollo-Optik at 650.0 million; the period is not clearly stated.\", \"speaker\": \"source\"}",
+  "input_tokens": 4608,
+  "output_tokens": 879,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:8": {
+  "text": "{\"found\": true, \"first_segment\": 190, \"last_segment\": 190, \"anchor\": \"2.8K\", \"fact\": \"Apollo-Optik has approximately 2.8K employees as of November 2026, according to the LeadIQ employee directory, which contradicts the claim of more than 7,000 employees.\", \"speaker\": \"source\"}",
+  "input_tokens": 2826,
+  "output_tokens": 111,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:3": {
+  "text": "{\"found\": true, \"first_segment\": 118, \"last_segment\": 118, \"anchor\": \"Apollo gibt keine Umsatzzahlen bekannt.\", \"fact\": \"Apollo-Optik itself does not publish revenue figures, so no company-stated 2024 German net revenue exists; the only revenue figure is an estimate of 790 million euros for 2021 by another body.\", \"speaker\": \"source\"}",
+  "input_tokens": 4531,
+  "output_tokens": 137,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:15": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 1894,
+  "output_tokens": 113,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:3": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 2617,
+  "output_tokens": 147,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S4:19": {
+  "text": "{\"found\": true, \"first_segment\": 154, \"last_segment\": 156, \"anchor\": \"Fielmann\", \"fact\": \"Fielmann was the most successful German optician chain in 2024, with around **** billion euros revenue; Apollo Optik is the next best-known brand, with about **** million euros in 2024.\", \"speaker\": \"source\"}",
+  "input_tokens": 2860,
+  "output_tokens": 113,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:9": {
+  "text": "{\"found\":true,\"first_segment\":96,\"last_segment\":97,\"anchor\":\"3,600\",\"fact\":\"Infobox lists Apollo-Optik's number of employees as 3,600, contradicting the claim of more than 7,000.\",\"speaker\":\"unclear\"}",
+  "input_tokens": 2634,
+  "output_tokens": 89,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:4": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 3293,
+  "output_tokens": 185,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:6": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 3125,
+  "output_tokens": 50,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S4:2": {
+  "text": "{\"found\":false,\"first_segment\":0,\"last_segment\":0,\"anchor\":\"\",\"fact\":\"\",\"speaker\":\"unclear\"}",
+  "input_tokens": 2938,
+  "output_tokens": 333,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:4": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 2824,
+  "output_tokens": 50,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S4:12": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 5295,
+  "output_tokens": 187,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:12": {
+  "text": "{\"found\": true, \"first_segment\": 11, \"last_segment\": 11, \"anchor\": \"Employees: 40\", \"fact\": \"Case study program data lists Apollo-Optik's employees as 40, contradicting the claim of more than 7,000 employees.\", \"speaker\": \"source\"}",
+  "input_tokens": 3507,
+  "output_tokens": 94,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:7": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 2900,
+  "output_tokens": 50,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:17": {
+  "text": "{\"found\": true, \"first_segment\": 90, \"last_segment\": 90, \"anchor\": \"Mitarbeiter: 3000\", \"fact\": \"The page's company data sheet lists Apollo-Optik Holding with 3000 employees, contradicting the claim of more than 7,000.\", \"speaker\": \"source\"}",
+  "input_tokens": 3054,
+  "output_tokens": 104,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:17": {
+  "text": "{\"found\":false,\"first_segment\":0,\"last_segment\":0,\"anchor\":\"\",\"fact\":\"\",\"speaker\":\"unclear\"}",
+  "input_tokens": 1789,
+  "output_tokens": 46,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S4:20": {
+  "text": "{\"found\":true,\"first_segment\":67,\"last_segment\":67,\"anchor\":\"Apollo ist mit rund 900 Filialen\",\"fact\":\"Quoted description says Apollo, with about 900 branches, is the branch-strongest optician in Germany; it does not state revenue. Page's own ranking is by team size, not revenue.\",\"speaker\":\"reported\"}",
+  "input_tokens": 3377,
+  "output_tokens": 121,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:9": {
+  "text": "{\"found\":true,\"first_segment\":84,\"last_segment\":85,\"anchor\":\"818,8¹\",\"fact\":\"Apollo-Optik's net revenue in 2024 was 818.8 million euros, per the ZVA top-ten table (Umsatz in Mio. Euro netto), not Germany-specific but the company's stated figure; the claim's ~820 million matches.\",\"speaker\":\"source\"}",
+  "input_tokens": 6748,
+  "output_tokens": 133,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S4:3": {
+  "text": "{\"found\": true, \"first_segment\": 4, \"last_segment\": 5, \"anchor\": \"Fielmann Hamburg\", \"fact\": \"Ranking of largest optician companies in Germany by net revenue lists Fielmann first with 1.483,0 million euro in 2025, ahead of Apollo Optik at 820,0 million euro.\", \"speaker\": \"source\"}",
+  "input_tokens": 2798,
+  "output_tokens": 123,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:13": {
+  "text": "{\"found\": true, \"first_segment\": 16, \"last_segment\": 16, \"anchor\": \"51 people\", \"fact\": \"The ContactOut directory lists only 51 Apollo-Optik people; this is a directory count, not total headcount, contradicting the claim of more than 7,000 employees.\", \"speaker\": \"source\"}",
+  "input_tokens": 2061,
+  "output_tokens": 106,
+  "model": "claude-haiku-5-5"
+ },
+ "judge:S2:1": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"About 5,000 employees work in Apollo's stores and headquarters.\",\"stance\":\"contradicts\",\"mechanism\":\"numeric\",\"reason\":\"The passage gives about 5,000 employees, roughly 71% of the claimed more than 7,000, which is below the 80% threshold.\",\"fact\":1,\"reasons\":{\"entity\":\"Apollo's stores and headquarters\",\"metric\":\"Mitarbeiter headcount\",\"period\":\"current state, no date given\",\"scope\":\"all stores and headquarters\"},\"claimed_value\":\"more than 7,000\",\"source_value\":\"rund 5.000 Mitarbeiter\",\"source_period\":\"\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"period\",\"scope\"]}",
+  "input_tokens": 2640,
+  "output_tokens": 525,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S2:2": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Revelio Labs estimates Apollo-Optik Holding has about 3,143 total employees worldwide as of June 2026.\",\"stance\":\"contradicts\",\"mechanism\":\"numeric\",\"reason\":\"The passage puts worldwide headcount at about 3,143, well below 80% of the claimed more than 7,000.\",\"fact\":1,\"reasons\":{\"entity\":\"Apollo-Optik Holding GmbH & Co. KG\",\"metric\":\"total employees\",\"period\":\"as of June 2026, latest\",\"scope\":\"worldwide, group-wide\"},\"claimed_value\":\"more than 7,000\",\"source_value\":\"approximately 3,143 total employees\",\"source_period\":\"June 2026\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"metric\"]}",
+  "input_tokens": 2547,
+  "output_tokens": 574,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S2:3": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Apollo-Optik has approximately 2.8K employees as of November 2026.\",\"stance\":\"contradicts\",\"mechanism\":\"numeric\",\"reason\":\"The passage gives about 2,800 employees, well below 80% of the claimed more than 7,000.\",\"fact\":1,\"reasons\":{\"entity\":\"Apollo-Optik named directly\",\"metric\":\"employee count\",\"period\":\"as of November 2026, latest\",\"scope\":\"whole company across continents\"},\"claimed_value\":\"more than 7,000\",\"source_value\":\"2.8K employees\",\"source_period\":\"November 2026\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"metric\"]}",
+  "input_tokens": 2495,
+  "output_tokens": 542,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S2:4": {
+  "text": "{\"same_entity\":true,\"same_metric\":false,\"same_period\":false,\"same_scope\":false,\"source_says\":\"Under 'Program data', the case study lists 'Employees: 40', which is the number of training participants, not Apollo-Optik's total workforce.\",\"stance\":\"neither\",\"mechanism\":\"none\",\"reason\":\"The 40 employees are participants in the training programme, not the company's headcount, so the passage does not speak to the total number of staff.\",\"fact\":1,\"reasons\":{\"entity\":\"Apollo-Optik case study\",\"metric\":\"program participants, not workforce\",\"period\":\"no date given\",\"scope\":\"training program only\"},\"claimed_value\":\"more than 7,000\",\"source_value\":\"\",\"source_period\":\"\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"metric\"]}",
+  "input_tokens": 2637,
+  "output_tokens": 320,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S2:5": {
+  "text": "{\"same_entity\":true,\"same_metric\":false,\"same_period\":false,\"same_scope\":false,\"source_says\":\"The passage only says the company is listed among 3,000 German companies in trend and future markets in some segment.\",\"stance\":\"neither\",\"mechanism\":\"none\",\"reason\":\"The passage gives no employee figure, so it neither confirms nor refutes the headcount claim.\",\"fact\":1,\"reasons\":{\"entity\":\"page about Apollo-Optik Holding\",\"metric\":\"no employee count mentioned\",\"period\":\"no period stated\",\"scope\":\"no scope for employees\"},\"claimed_value\":\"more than 7,000\",\"source_value\":\"\",\"source_period\":\"\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[]}",
+  "input_tokens": 2506,
+  "output_tokens": 237,
+  "model": "claude-opus-5-5"
+ },
+ "passage:S5:5": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 2706,
+  "output_tokens": 50,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S4:13": {
+  "text": "{\"found\": true, \"first_segment\": 40, \"last_segment\": 41, \"anchor\": \"Platz 1\", \"fact\": \"Fielmann ranks first among the most successful chain optician companies with 1,047.0 million euro net revenue; Apollo-Optik follows second with 675.0 million euro, so Apollo-Optik is not largest by revenue.\", \"speaker\": \"source\"}",
+  "input_tokens": 4084,
+  "output_tokens": 128,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S5:11": {
+  "text": "{\"found\": true, \"first_segment\": 151, \"last_segment\": 152, \"anchor\": \"Ranking der größten Augenoptiker\", \"fact\": \"Ranking of Germany's largest opticians by net revenue in 2024 and 2025 (million euros); the page's ranking table lists company figures, but the Apollo-Optik value itself is not shown in the excerpt\", \"speaker\": \"source\"}",
+  "input_tokens": 4002,
+  "output_tokens": 132,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S4:21": {
+  "text": "{\"found\": false, \"first_segment\": 0, \"last_segment\": 0, \"anchor\": \"\", \"fact\": \"\", \"speaker\": \"unclear\"}",
+  "input_tokens": 1759,
+  "output_tokens": 50,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S4:4": {
+  "text": "{\"found\": true, \"first_segment\": 64, \"last_segment\": 65, \"anchor\": \"Fielmann\", \"fact\": \"In 2024 Fielmann led the German optician ranking by net revenue, about 1.43 billion euros from 626 stores, so Apollo-Optik is not the largest.\", \"speaker\": \"source\"}",
+  "input_tokens": 3321,
+  "output_tokens": 315,
+  "model": "claude-haiku-5-5"
+ },
+ "judge:S5:1": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"The passage says Apollo Optik is the second-largest optician by revenue in the German optical market, with 818.8 million euros.\",\"stance\":\"supports\",\"mechanism\":\"none\",\"reason\":\"Apollo Optik's 818.8 million euros revenue in the German optical market matches the claimed figure of around 820 million euros.\",\"fact\":1,\"reasons\":{\"entity\":\"Apollo Optik named directly\",\"metric\":\"Umsatz of the company\",\"period\":\"current industry report, likely 2024\",\"scope\":\"German optical retail market\"},\"claimed_value\":\"around 820 million\",\"source_value\":\"818,8 Millionen Euro\",\"source_period\":\"\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"period\",\"metric\"]}",
+  "input_tokens": 2658,
+  "output_tokens": 417,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S5:2": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"The ZVA table lists Apollo Optik (incl. franchise partners) with 818.8 million euros net revenue in 2024.\",\"stance\":\"supports\",\"mechanism\":\"none\",\"reason\":\"The source gives 818.8 million euros net revenue for 2024, which matches the claimed figure of around 820 million.\",\"fact\":1,\"reasons\":{\"entity\":\"Apollo Optik Schwabach row\",\"metric\":\"Umsatz in Mio. Euro (netto)\",\"period\":\"2024 column\",\"scope\":\"German optician ranking, inkl. Franchisepartner\"},\"claimed_value\":\"around 820 million\",\"source_value\":\"818,8¹\",\"source_period\":\"2024\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"scope\"]}",
+  "input_tokens": 3016,
+  "output_tokens": 418,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S5:3": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Apollo Optik had revenue of approximately **** million euros in 2024 (figure masked).\",\"stance\":\"neither\",\"mechanism\":\"none\",\"reason\":\"The passage names Apollo Optik's 2024 revenue in Germany, but the figure is masked, so it cannot be compared with the claimed 820 million euros.\",\"fact\":1,\"reasons\":{\"entity\":\"Apollo Optik named\",\"metric\":\"revenue, net vs gross unclear\",\"period\":\"in 2024\",\"scope\":\"larger optics companies in Germany\"},\"claimed_value\":\"around 820 million euros\",\"source_value\":\"\",\"source_period\":\"2024\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"metric\"]}",
+  "input_tokens": 2666,
+  "output_tokens": 268,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S5:4": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":false,\"same_scope\":true,\"source_says\":\"The ZVA estimates Apollo's revenue for 2021 at 790 million euros; Apollo itself publishes no figures.\",\"stance\":\"neither\",\"mechanism\":\"none\",\"reason\":\"The passage gives a third-party estimate for 2021, not 2024, and that figure would not contradict the claimed value anyway.\",\"fact\":1,\"reasons\":{\"entity\":\"Apollo revenue estimated\",\"metric\":\"Umsatz estimate, net vs gross unclear\",\"period\":\"estimate for 2021, claim 2024\",\"scope\":\"Germany implied\"},\"claimed_value\":\"around 820 million euros\",\"source_value\":\"790 Mio. Euro\",\"source_period\":\"2021\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"metric\",\"scope\"]}",
+  "input_tokens": 2597,
+  "output_tokens": 356,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S5:5": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"The ZVA table lists Apollo Optik (incl. franchise partners) with 818.8 million euros net revenue in 2024 and 901 stores.\",\"stance\":\"supports\",\"mechanism\":\"none\",\"reason\":\"The source gives Apollo Optik's 2024 net revenue as 818.8 million euros, which matches the claimed figure of around 820 million.\",\"fact\":1,\"reasons\":{\"entity\":\"Apollo Optik Schwabach row\",\"metric\":\"Umsatz in Mio. Euro (netto)\",\"period\":\"2024 column\",\"scope\":\"German optics industry table, incl. Franchisepartner\"},\"claimed_value\":\"around 820 million\",\"source_value\":\"818,8¹\",\"source_period\":\"2024\",\"named\":\"\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"scope\"]}",
+  "input_tokens": 3171,
+  "output_tokens": 301,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S4:1": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"The list of German opticians ranks Fielmann first, with revenue of 1047 Mio.\",\"stance\":\"contradicts\",\"mechanism\":\"superlative\",\"reason\":\"The ranking of German optician companies puts Fielmann at number 1 with over a billion in revenue, so Apollo-Optik is not the largest by revenue.\",\"fact\":1,\"reasons\":{\"entity\":\"German optician market ranking\",\"metric\":\"revenue figures in Mio.\",\"period\":\"latest figures in list\",\"scope\":\"list of opticians in Germany\"},\"claimed_value\":\"largest\",\"source_value\":\"1047 Mio.\",\"source_period\":\"\",\"named\":\"Fielmann\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"period\"]}",
+  "input_tokens": 2524,
+  "output_tokens": 436,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S4:2": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Fielmann was the most successful German optician chain in 2024 with revenue of around billions of euros, while Apollo Optik followed with revenue in the millions.\",\"stance\":\"contradicts\",\"mechanism\":\"superlative\",\"reason\":\"The passage names Fielmann as the leading German optician by revenue in 2024 and places Apollo Optik behind it, which refutes the claim that Apollo is the largest.\",\"fact\":1,\"reasons\":{\"entity\":\"German optician market, Apollo named\",\"metric\":\"revenue of optician chains\",\"period\":\"2024, latest available\",\"scope\":\"Germany optics companies\"},\"claimed_value\":\"largest\",\"source_value\":\"around **** billion euros\",\"source_period\":\"2024\",\"named\":\"Fielmann\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"scope\"]}",
+  "input_tokens": 2630,
+  "output_tokens": 430,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S4:3": {
+  "text": "{\"same_entity\":true,\"same_metric\":false,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Apollo is Germany's optician with the most stores, about 900 branches.\",\"stance\":\"neither\",\"mechanism\":\"none\",\"reason\":\"The passage ranks Apollo by store count, not revenue, and names no larger competitor by revenue, so it neither confirms nor refutes the revenue claim.\",\"fact\":1,\"reasons\":{\"entity\":\"Apollo itself\",\"metric\":\"filialstärkste, store count not revenue\",\"period\":\"no period, latest\",\"scope\":\"Deutschlands\"},\"claimed_value\":\"largest\",\"source_value\":\"rund 900 Filialen\",\"source_period\":\"\",\"named\":\"\",\"term\":\"filialstärkste\",\"lower_is_better\":false,\"doubts\":[\"metric\"]}",
+  "input_tokens": 2505,
+  "output_tokens": 420,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S4:4": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"The ZVA ranking of top-revenue opticians lists Fielmann first with €1,483.0 million in Germany in 2025, ahead of Apollo Optik with €820.0 million.\",\"stance\":\"contradicts\",\"mechanism\":\"superlative\",\"reason\":\"The passage ranks Fielmann as the highest-revenue optician in Germany, ahead of Apollo Optik in second place, so the claim to be the largest by revenue is false.\",\"fact\":1,\"reasons\":{\"entity\":\"ranking of German optician market\",\"metric\":\"Umsatz in Mio. Euro (netto)\",\"period\":\"latest year 2025\",\"scope\":\"Germany, Niederlassungen Deutschland\"},\"claimed_value\":\"largest\",\"source_value\":\"1.483,0\",\"source_period\":\"2025\",\"named\":\"Fielmann\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[]}",
+  "input_tokens": 2964,
+  "output_tokens": 323,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S4:5": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Fielmann ranks first among optician chains with net revenue of 1,047.0 million euros, followed by Apollo-Optik with 675.0 million euros.\",\"stance\":\"contradicts\",\"mechanism\":\"superlative\",\"reason\":\"The passage names Fielmann as the leading optician chain by net revenue, ahead of Apollo-Optik, which contradicts the claim that Apollo is the largest by revenue.\",\"fact\":1,\"reasons\":{\"entity\":\"German optician chain ranking\",\"metric\":\"Netto-Umsatz ranking\",\"period\":\"latest ranking, no conflicting period\",\"scope\":\"German optician market\"},\"claimed_value\":\"largest\",\"source_value\":\"1.047,0 Mio. Euro\",\"source_period\":\"\",\"named\":\"Fielmann\",\"term\":\"\",\"lower_is_better\":false,\"doubts\":[\"period\"]}",
+  "input_tokens": 2667,
+  "output_tokens": 311,
+  "model": "claude-opus-5-5"
+ }
+}

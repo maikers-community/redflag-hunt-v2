@@ -1,0 +1,80 @@
+{
+ "claims": {
+  "text": "{\"target\":{\"name\":\"Fielmann\",\"aliases\":[\"Fielmann Group AG\",\"Fielmann AG\"]},\"claims\":[{\"sentence_id\":\"S1\",\"checkable\":true,\"claim\":\"Target is a family-led optician group.\",\"queries\":[\"Fielmann Group AG family-controlled Marc Fielmann CEO shareholder structure\",\"Fielmann Familie Mehrheitsaktionär Vorstandsvorsitz\",\"Fielmann Aktionärsstruktur Fielmann Familienstiftung\"]},{\"sentence_id\":\"S2\",\"checkable\":true,\"claim\":\"Target employs more than 34,000 people worldwide.\",\"queries\":[\"Fielmann Group number of employees annual report 2024\",\"Fielmann Mitarbeiterzahl Geschäftsbericht 2024\",\"Fielmann Beschäftigte weltweit\"]},{\"sentence_id\":\"S3\",\"checkable\":true,\"claim\":\"Target recorded the highest revenue of all optician chains in Germany in 2024.\",\"queries\":[\"größte Augenoptikerketten Deutschland Umsatz Ranking 2024\",\"Augenoptik Filialisten Umsatz 2024 Fielmann Apollo Rangliste\",\"largest optician chains Germany revenue 2024\"]},{\"sentence_id\":\"S4\",\"checkable\":true,\"claim\":\"Target accounts for 57 percent of total optician revenue in Germany.\",\"queries\":[\"Fielmann Marktanteil Umsatz Augenoptik Deutschland\",\"ZVA Branchenumsatz Augenoptik Deutschland 2024\",\"Fielmann market share Germany optical retail value\"]},{\"sentence_id\":\"S5\",\"checkable\":false,\"claim\":\"Target's opticians prioritise careful advice over quick sales.\",\"queries\":[]},{\"sentence_id\":\"S6\",\"checkable\":false,\"claim\":\"Management views hearing care and digital services as future growth areas.\",\"queries\":[]}]}",
+  "input_tokens": 1359,
+  "output_tokens": 923,
+  "model": "claude-opus-5-5"
+ },
+ "passage:S2:1": {
+  "text": "{\"found\": true, \"first_segment\": 71, \"last_segment\": 71, \"anchor\": \"5,609\", \"fact\": \"Fielmann Group had approximately 5,609 total employees worldwide as of June 2026, per Revelio Labs data; the claim of over 34,000 is contradicted.\", \"speaker\": \"source\"}",
+  "input_tokens": 3224,
+  "output_tokens": 107,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S4:1": {
+  "text": "{\"found\":false,\"first_segment\":0,\"last_segment\":0,\"anchor\":\"\",\"fact\":\"\",\"speaker\":\"unclear\"}",
+  "input_tokens": 3156,
+  "output_tokens": 46,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S3:1": {
+  "text": "{\"found\": true, \"first_segment\": 138, \"last_segment\": 138, \"anchor\": \"most successful German optician chain\", \"fact\": \"Fielmann was the most successful German optician chain in 2024, with revenue of around a figure hidden by asterisks in billion euros.\", \"speaker\": \"source\"}",
+  "input_tokens": 2965,
+  "output_tokens": 99,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S1:1": {
+  "text": "{\"found\": true, \"first_segment\": 74, \"last_segment\": 75, \"anchor\": \"the Fielmann family\", \"fact\": \"Fielmann AG is controlled by the founder's family, which the succession plan keeps in control of the company via the Fielmann Family Foundation.\", \"speaker\": \"source\"}",
+  "input_tokens": 2581,
+  "output_tokens": 101,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S2:2": {
+  "text": "{\"found\": true, \"first_segment\": 76, \"last_segment\": 76, \"anchor\": \"18,928 total employees\", \"fact\": \"As of December 31, 2025, Fielmann Group AG had 18,928 total employees, well below 34,000.\", \"speaker\": \"source\"}",
+  "input_tokens": 2597,
+  "output_tokens": 91,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S4:2": {
+  "text": "{\"found\": true, \"first_segment\": 112, \"last_segment\": 112, \"anchor\": \"Absatzmarktanteil von 57 Prozent\", \"fact\": \"In 2025 Fielmann had a 57 percent sales-volume market share (Absatzmarktanteil) in Germany, while its revenue market share was 25 percent; the claim refers to units, not revenue.\", \"speaker\": \"source\"}",
+  "input_tokens": 4433,
+  "output_tokens": 134,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S3:2": {
+  "text": "{\"found\": true, \"first_segment\": 1, \"last_segment\": 1, \"anchor\": \"1.430,0\", \"fact\": \"Fielmann reported net revenue of 1,430.0 million euros for 2024, ranked first among the top 20 optician companies.\", \"speaker\": \"source\"}",
+  "input_tokens": 2672,
+  "output_tokens": 95,
+  "model": "claude-haiku-5-5"
+ },
+ "passage:S1:2": {
+  "text": "{\"found\": true, \"first_segment\": 39, \"last_segment\": 39, \"anchor\": \"approximately 73%\", \"fact\": \"The Fielmann family controls approximately 73% of the outstanding share capital, through holdings and the family foundation; this supports family-led ownership of Fielmann.\", \"speaker\": \"source\"}",
+  "input_tokens": 3840,
+  "output_tokens": 106,
+  "model": "claude-haiku-5-5"
+ },
+ "judge:S2:1": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Revelio Labs estimates Fielmann Group has approximately 5,609 total employees worldwide as of June 2026.\",\"stance\":\"contradicts\",\"mechanism\":\"numeric\",\"reason\":\"The passage gives Fielmann's total worldwide headcount as about 5,609, far below 80% of the claimed 34,000+, though this figure is a third-party workforce-data estimate.\"}",
+  "input_tokens": 1527,
+  "output_tokens": 532,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S3:1": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Fielmann was the most successful German optician chain in 2024 with revenue in the billions of euros, ahead of Apollo Optik with revenue in the millions.\",\"stance\":\"supports\",\"mechanism\":\"none\",\"reason\":\"The passage says Fielmann was the top German optician chain by revenue in 2024, ahead of the next chain, Apollo Optik, which matches the claim.\"}",
+  "input_tokens": 1625,
+  "output_tokens": 163,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S1:1": {
+  "text": "{\"same_entity\":true,\"same_metric\":true,\"same_period\":true,\"same_scope\":true,\"source_says\":\"Founder Gunther Fielmann is transferring stock to keep control of Fielmann, one of Europe's largest optical retailers, with the Fielmann family.\",\"stance\":\"supports\",\"mechanism\":\"none\",\"reason\":\"The passage describes Fielmann as an optical retailer led by its founder, with stock transfers keeping control within the Fielmann family, which matches the claim that it is a family-led optician group.\"}",
+  "input_tokens": 1581,
+  "output_tokens": 172,
+  "model": "claude-opus-5-5"
+ },
+ "judge:S4:1": {
+  "text": "{\"same_entity\":true,\"same_metric\":false,\"same_period\":true,\"same_scope\":true,\"source_says\":\"In 2025 Fielmann had a 57% unit-sales market share and a 25% revenue market share in Germany.\",\"stance\":\"contradicts\",\"mechanism\":\"definitional\",\"reason\":\"The 57 percent figure is Fielmann's share of units sold; its share of revenue is only 25 percent, so the claim presents the unit share as a revenue share.\"}",
+  "input_tokens": 1539,
+  "output_tokens": 154,
+  "model": "claude-opus-5-5"
+ }
+}

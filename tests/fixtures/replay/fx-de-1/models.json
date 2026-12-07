@@ -1,0 +1,139 @@
+{
+ "claims": {
+  "data": {
+   "target": {
+    "name": "Fielmann",
+    "aliases": [
+     "Fielmann Group AG"
+    ]
+   },
+   "claims": [
+    {
+     "sentence_id": "S1",
+     "checkable": false,
+     "claim": "Target is a family-led optician group.",
+     "queries": []
+    },
+    {
+     "sentence_id": "S2",
+     "checkable": true,
+     "claim": "Target employs more than 34,000 people worldwide.",
+     "queries": [
+      "Fielmann Mitarbeiter weltweit 2025",
+      "Fielmann Group number of employees"
+     ]
+    },
+    {
+     "sentence_id": "S3",
+     "checkable": true,
+     "claim": "Target recorded the highest revenue among German opticians in 2024, ahead of every other chain.",
+     "queries": [
+      "umsatzstärkste Unternehmen Augenoptik Deutschland 2024 ZVA Branchenbericht",
+      "größte Optikerketten Deutschland Umsatz 2024"
+     ]
+    },
+    {
+     "sentence_id": "S4",
+     "checkable": true,
+     "claim": "Target accounts for 57 percent of all optician revenue in Germany.",
+     "queries": [
+      "Fielmann Marktanteil Deutschland Absatz Umsatz",
+      "Fielmann Umsatzmarktanteil Augenoptik"
+     ]
+    },
+    {
+     "sentence_id": "S5",
+     "checkable": false,
+     "claim": "Target's opticians put advice first.",
+     "queries": []
+    },
+    {
+     "sentence_id": "S6",
+     "checkable": false,
+     "claim": "Target's management sees hearing care and digital services as future business.",
+     "queries": []
+    }
+   ]
+  },
+  "input_tokens": 900,
+  "output_tokens": 600
+ },
+ "passage:S2:2": {
+  "data": {
+   "found": true,
+   "first_segment": 15,
+   "last_segment": 15,
+   "anchor": "24.000 Mitarbeiter",
+   "fact": "The group employs more than 24,000 people.",
+   "speaker": "reported"
+  },
+  "input_tokens": 2500,
+  "output_tokens": 60
+ },
+ "judge:S2:1": {
+  "data": {
+   "same_entity": true,
+   "same_metric": true,
+   "same_period": true,
+   "same_scope": true,
+   "source_says": "The group employs more than 24,000 people.",
+   "stance": "contradicts",
+   "mechanism": "numeric",
+   "reason": "24,000 is about 71% of the claimed 34,000."
+  },
+  "input_tokens": 700,
+  "output_tokens": 350
+ },
+ "passage:S3:2": {
+  "data": {
+   "found": true,
+   "first_segment": 81,
+   "last_segment": 82,
+   "anchor": "1.430,0",
+   "fact": "The association's table of companies by revenue lists it first for 2024.",
+   "speaker": "source"
+  },
+  "input_tokens": 2500,
+  "output_tokens": 60
+ },
+ "judge:S3:1": {
+  "data": {
+   "same_entity": true,
+   "same_metric": true,
+   "same_period": true,
+   "same_scope": true,
+   "source_says": "The association's table of companies by revenue lists it first for 2024.",
+   "stance": "supports",
+   "mechanism": "none",
+   "reason": "The trade association ranks the company first by revenue in 2024."
+  },
+  "input_tokens": 700,
+  "output_tokens": 350
+ },
+ "passage:S4:2": {
+  "data": {
+   "found": true,
+   "first_segment": 112,
+   "last_segment": 112,
+   "anchor": "Umsatzmarktanteil von 25 Prozent",
+   "fact": "57 percent is the share of units sold; the share of revenue is 25 percent.",
+   "speaker": "source"
+  },
+  "input_tokens": 2500,
+  "output_tokens": 60
+ },
+ "judge:S4:1": {
+  "data": {
+   "same_entity": true,
+   "same_metric": false,
+   "same_period": true,
+   "same_scope": true,
+   "source_says": "57 percent is the share of units sold; the share of revenue is 25 percent.",
+   "stance": "contradicts",
+   "mechanism": "definitional",
+   "reason": "The claim presents the share of units as a share of revenue."
+  },
+  "input_tokens": 700,
+  "output_tokens": 350
+ }
+}

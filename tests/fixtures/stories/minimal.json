@@ -1,0 +1,10 @@
+{
+  "note": "Synthetic test fixture with invented content. It is not about a real company.",
+  "story_id": "fixture-minimal",
+  "company": "Target",
+  "sentences": [
+    {"id": "S1", "text": "Target was founded in 2015 and is based in Munich."},
+    {"id": "S2", "text": "The company serves more than 50,000 customers."},
+    {"id": "S3", "text": "Its market grows by 25% a year."}
+  ]
+}

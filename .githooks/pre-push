@@ -1,0 +1,42 @@
+#!/bin/sh
+# pre-push: push only to a repository that is verifiably private (invariant I6).
+#
+# Stories, outputs and benchmark material must never reach a public place (challenge
+# rules). git calls this hook with the remote's name and URL. `make setup` installs it
+# (git config core.hooksPath .githooks).
+
+url=${2-}
+
+if [ "${REDFLAG_PUSH_UNVERIFIED-}" = "1" ]; then
+  echo "pre-push: WARNING: the privacy check was skipped (REDFLAG_PUSH_UNVERIFIED=1)." >&2
+  exit 0
+fi
+
+# Ask GitHub, but not for ever: without network the GitHub CLI can hang.
+timeout_s=${REDFLAG_PREPUSH_TIMEOUT_S:-20}
+private=
+answer=$(mktemp "${TMPDIR:-/tmp}/redflag-prepush.XXXXXX" 2>/dev/null) || answer=
+if [ -n "$answer" ] && command -v gh >/dev/null 2>&1; then
+  gh repo view "$url" --json isPrivate --jq .isPrivate >"$answer" 2>/dev/null &
+  asking=$!
+  (
+    trap 'kill "$nap" 2>/dev/null; exit 0' TERM
+    sleep "$timeout_s" &
+    nap=$!
+    wait "$nap" && kill "$asking" 2>/dev/null
+  ) >/dev/null 2>&1 &
+  timer=$!
+  wait "$asking" 2>/dev/null
+  kill "$timer" 2>/dev/null
+  private=$(cat "$answer" 2>/dev/null)
+fi
+[ -z "$answer" ] || rm -f "$answer"
+if [ "$private" = "true" ]; then
+  exit 0
+fi
+
+echo "pre-push: refused. Could not verify that '$url' is a private repository" >&2
+echo "pre-push: (GitHub CLI answered: '${private:-nothing}')." >&2
+echo "pre-push: If GitHub cannot be reached and you have checked the repository yourself," >&2
+echo "pre-push: Johannes may push once with: REDFLAG_PUSH_UNVERIFIED=1 git push" >&2
+exit 1

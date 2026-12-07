@@ -1,0 +1,266 @@
+# Source policy, version 1 (brief 6.4; the challenge document is authoritative).
+#
+# One table per rule. Every rule says in one line why it exists (`rationale`) and what a
+# page it applies to is good for (`admissibility`): "none" means the page is never cited,
+# "contradiction_only" means it can contradict a claim but never support one.
+# `{name}` stands for any of the names the Target goes by. Nothing in this file names a
+# company that a story is about (invariant I3): the lists hold services, not Targets.
+#
+# Matching is done on lower-case text without accents. Tests cover every rule here, and
+# a test fails when a rule is added without one (tests/test_sources.py).
+
+version = 1
+# Pages published after this day are not cited (brief A7).
+cutoff = 2026-11-30
+
+[rules.not_fetched]
+admissibility = "none"
+rationale = "A quote has to be confirmed against the fetched text of its page; without the text there is none."
+
+[rules.blocklist]
+admissibility = "none"
+rationale = "The organiser names pages that must not be cited; the list arrives with the kit."
+
+[rules.target_domain]
+admissibility = "none"
+rationale = "What stands on a company's own site, its annual report included, is the company's own statement."
+
+[rules.social_profile]
+admissibility = "none"
+rationale = "A company writes its own profile on a social network."
+hosts = [
+    "linkedin.com", "facebook.com", "x.com", "twitter.com", "instagram.com", "youtube.com",
+    "tiktok.com", "xing.com", "threads.net", "threads.com", "kununu.com", "pinterest.com",
+    "mastodon.social", "bsky.app",
+]
+# The name of a profile is the first part of the address after the site, or the part
+# after one of these (and after a country code: kununu.com/de/...). What someone else
+# posts about the Target has another name in that place and is not its profile.
+prefixes = [
+    "company", "companies", "school", "showcase", "pages", "c", "user", "channel", "in",
+    "people", "profile", "organization",
+]
+# Parts of an address that say what kind of page it is, not whose. Where one of them
+# stands in the place of the name (or a number does), nobody can tell from the address
+# whose page it is, and it may be the Target's own.
+no_author = [
+    "p", "watch", "reel", "reels", "status", "hashtag", "search", "events", "photo", "photos",
+    "video", "videos", "shorts", "playlist", "results", "feed", "pulse", "posts", "groups",
+    "profile.php", "story.php", "permalink.php", "watch.php", "sharer", "share", "i", "home",
+    "explore", "embed", "tv", "live", "stories", "notes", "media", "marketplace", "login",
+    "signup",
+]
+
+[rules.job_ads]
+admissibility = "none"
+rationale = "A job advertisement or a career page is written by the employer to win applicants."
+hosts = [
+    "indeed.com", "stepstone.de", "stepstone.com", "glassdoor.com", "glassdoor.de",
+    "glassdoor.co.uk", "glassdoor.co.in", "glassdoor.fr", "glassdoor.ch", "glassdoor.at",
+    "glassdoor.ca", "glassdoor.ie", "glassdoor.nl", "glassdoor.it", "glassdoor.es",
+    "monster.com", "monster.de", "jobs.ch", "karriere.at", "jobware.de", "stellenanzeigen.de",
+    "absolventa.de", "azubiyo.de", "ausbildung.de", "get-in-it.de", "join.com",
+    "greenhouse.io", "lever.co", "myworkdayjobs.com", "personio.de", "personio.com",
+    "smartrecruiters.com", "softgarden.io", "ashbyhq.com", "recruitee.com", "workable.com",
+    "jobvite.com", "bamboohr.com", "teamtailor.com", "talents.studysmarter.de",
+    "welcometothejungle.com", "ziprecruiter.com", "reed.co.uk", "totaljobs.com",
+    "jobteaser.com", "stellenwerk.de", "kimeta.de", "jooble.org",
+]
+# A part of an address that only a job advertisement has, on any site. "jobs" and
+# "karriere" are not here: a newspaper files its reports on staff cuts under them.
+paths = [
+    "stellenangebote", "stellenangebot", "stellenanzeige", "stellenanzeigen", "vacancies",
+    "vacancy", "job-offer", "job-offers", "offres-d-emploi", "jobboerse", "jobsuche",
+]
+# The first part of a site's name that says it is the career site of a company.
+subdomains = ["jobs", "job", "careers", "career", "karriere", "stellen", "recruiting"]
+# On a social network, the section that holds job advertisements.
+sections = ["jobs", "job"]
+# Two of these in the text of a page make it a job advertisement.
+signals = [
+    "apply now", "apply for this job", "job description", "your responsibilities",
+    "what we offer", "your profile", "we are looking for", "equal opportunity employer",
+    "jetzt bewerben", "(m/w/d)", "(w/m/d)", "(m/f/d)", "ihre aufgaben", "ihr profil",
+    "wir bieten", "deine aufgaben", "dein profil", "stellenbeschreibung",
+    "bewerbungsunterlagen", "wir suchen", "postuler", "votre mission", "votre profil",
+]
+signals_needed = 2
+# A text of `long_page_words` words or more needs this many: a trade paper prints a box
+# with "Jetzt bewerben" and "Wir suchen" beside every article, and an advertisement of
+# that length names the tasks, the profile or the offer as well.
+signals_needed_long = 3
+long_page_words = 400
+# The marker of an advertised position in its spellings: one signal, however many of
+# them a page has. A newspaper prints a box of vacancies beside its reports.
+same_signal = ["(m/w/d)", "(w/m/d)", "(m/f/d)"]
+
+[rules.press_release]
+admissibility = "none"
+rationale = "A press release is the company speaking, on a news wire or a press portal as much as on its own site."
+# Services that print releases as they come. A release there is the Target's own only
+# if it is tied to the Target (see `issuer`, `boilerplate` and `contact`): other
+# organisations publish there too, and their statements are independent.
+hosts = [
+    "prnewswire.com", "businesswire.com", "globenewswire.com", "presseportal.de",
+    "presseportal.ch", "pressebox.de", "pressebox.com", "openpr.de", "openpr.com",
+    "eqs-news.com", "dgap.de", "ots.at", "einpresswire.com", "accesswire.com",
+    "newswire.ca", "newswire.com", "prweb.com", "cision.com", "pressetext.com", "lifepr.de",
+    "firmenpresse.de", "newsaktuell.de", "pr.com", "prlog.org", "issuewire.com",
+    "mynewsdesk.com", "pressmailing.net", "news.europawire.eu", "prnewswire.co.uk",
+    "na-presseportal.de", "presse-service.de",
+    # Services that pass on what companies announce to a stock exchange.
+    "investegate.co.uk", "londonstockexchange.com", "lse.co.uk", "research-tree.com",
+    "stocktitan.net",
+]
+# A part of an address that names the section of a site where it prints releases.
+paths = [
+    "press-release", "press-releases", "pressreleases", "pressemitteilung",
+    "pressemitteilungen", "pressemeldung", "pressemeldungen", "news-release", "news-releases",
+    "regulatory-news", "rns", "ad-hoc", "adhoc", "communique-de-presse",
+    "communiques-de-presse",
+]
+# What a release calls itself, in the first lines of a page.
+labels = [
+    "press release", "news release", "media release", "pressemitteilung", "medienmitteilung",
+    "presseinformation", "pressemeldung", "communique de presse", "/prnewswire/", "(ots)",
+    "(business wire)", "globe newswire", "eqs-news", "dgap-news", "corporate news",
+    "ad-hoc-mitteilung", "ad hoc announcement",
+]
+# The line that names who sent it, in words that only a release uses.
+issuer = [
+    "original-content von: {name}", "herausgeber: {name}", "emittent: {name}",
+    "emittent / herausgeber: {name}", "issuer: {name}", "language: english company: {name}",
+    "sprache: deutsch unternehmen: {name}",
+]
+# The same in words that a newspaper also puts under a chart ("Quelle: ..."). They name
+# the sender only where the text is a release at all.
+sender = ["source: {name}", "source {name}", "quelle: {name}"]
+# The paragraph every release of a company ends with.
+boilerplate = ["about {name}", "uber {name}", "ueber {name}", "a propos de {name}"]
+# The block that tells journalists whom to call.
+contact = [
+    "press contact", "media contact", "media enquiries", "media inquiries", "pressekontakt",
+    "medienkontakt", "kontakt fur medien", "kontakt fur journalisten", "contact presse",
+    "ansprechpartner fur die presse", "investor relations contact", "for further information",
+    "fur ruckfragen",
+]
+
+[rules.after_cutoff]
+admissibility = "none"
+rationale = "The answer keys were written from the web as it stood on the cutoff day; a later page is not part of it."
+
+[rules.official_register]
+admissibility = "contradiction_only"
+rationale = "What a company files with a register or a regulator is its own statement, made under the law on a page it does not control."
+# Brief 6.4 names registers and filed accounts first among the sources. A filing shows
+# what the company told the authority; it cannot confirm what the company says.
+hosts = [
+    "sec.gov", "company-information.service.gov.uk", "companieshouse.gov.uk",
+    "bundesanzeiger.de", "unternehmensregister.de", "handelsregister.de", "zefix.ch",
+    "infogreffe.fr", "kvk.nl", "sedarplus.ca",
+]
+
+[rules.estimate_aggregator]
+admissibility = "none"
+rationale = "A data broker models revenue and headcount from traces on the web; such a figure is a guess, not a report."
+# Tier 4 of brief 6.4: never used to contradict or to support. Services that publish a
+# company profile with estimated figures. A site that prints reported figures (a stock
+# portal, a register copy) does not belong here.
+hosts = [
+    "zoominfo.com", "rocketreach.co", "growjo.com", "owler.com", "craft.co", "leadiq.com",
+    "zippia.com", "datanyze.com", "reveliolabs.com", "signalhire.com",
+    "lusha.com", "getlatka.com", "incfact.com", "dnb.com", "similarweb.com", "6sense.com",
+    "contactout.com", "clodura.ai", "tracxn.com", "cbinsights.com", "pitchbook.com",
+    "comparably.com", "ambitionbox.com", "seamless.ai", "kona-equity.com", "theorg.com",
+    "linkedhelper.com", "unternehmen24.info", "employbl.com", "wellfound.com",
+]
+
+[rules.repeats_target]
+admissibility = "contradiction_only"
+rationale = "A text that reports what the company says about itself is the company's statement in other words."
+# Said of the Target without naming it.
+signals = [
+    "according to the company", "the company said", "the company says", "the company stated",
+    "the company announced", "the company reported", "the company claims", "by its own account",
+    "said in a statement", "in a press release", "the ceo said", "said the ceo",
+    "its chief executive said", "a spokesperson said", "a spokesman said", "a spokeswoman said",
+    "nach eigenen angaben", "eigenen angaben zufolge", "laut unternehmen",
+    "laut unternehmensangaben", "nach unternehmensangaben", "nach angaben des unternehmens",
+    "wie das unternehmen mitteilte", "wie das unternehmen mitteilt", "teilte das unternehmen mit",
+    "teilt das unternehmen mit", "so das unternehmen", "erklarte das unternehmen",
+    "sagte ein sprecher", "sagte eine sprecherin", "sagte der vorstandsvorsitzende",
+    "selon l'entreprise", "selon la societe", "a indique l'entreprise",
+]
+# Said of the Target by name.
+named = [
+    "according to {name}", "{name} said", "{name} says", "{name} announced", "{name} reported",
+    "{name} claims", "said {name}", "laut {name}", "nach angaben von {name}",
+    "wie {name} mitteilte", "wie {name} mitteilt", "teilte {name} mit", "teilt {name} mit",
+    "so {name}", "selon {name}",
+]
+# A page that is paid for or a conversation with the company says so in a line of its
+# own near its top. "Anzeige" and "Sponsored" alone are not here: they also mark the
+# advertising slots of an ordinary article.
+page_labels = [
+    "sponsored content", "sponsored post", "advertorial", "paid post", "partner content",
+    "advertisement feature", "anzeigensonderveroffentlichung", "gesponserter beitrag",
+    "bezahlter inhalt", "interview",
+]
+
+# --- Credibility tiers (brief 6.4) ---------------------------------------------------------
+#
+# The tier of a source says how much its word weighs when sources disagree: the higher
+# tier wins. It does not say what a page may be cited for; the rules above do. A site
+# that no list names is tier 3: trade press, local press, specialist blogs. The hosts of
+# the rule `official_register` are tier 1 and those of `estimate_aggregator` tier 4
+# without being listed again.
+
+[tiers.1]
+rationale = "Primary and official: registers and filed accounts, regulators, exchanges, statistics offices, patent offices."
+hosts = [
+    # statistics offices and intergovernmental statistics
+    "destatis.de", "statistik.at", "ons.gov.uk", "insee.fr", "cbs.nl", "oecd.org",
+    "worldbank.org", "imf.org", "statistikportal.de", "bundesbank.de", "ecb.europa.eu",
+    "snb.ch", "oenb.at", "bankofengland.co.uk",
+    # regulators and competition authorities
+    "bafin.de", "bundesnetzagentur.de", "bundeskartellamt.de", "kba.de", "finma.ch",
+    "fca.org.uk", "ofcom.org.uk", "ofgem.gov.uk", "fma.gv.at", "amf-france.org", "esma.europa.eu",
+    "eba.europa.eu", "rtr.at", "comcom.admin.ch",
+    # exchanges
+    "boerse-frankfurt.de", "deutsche-boerse.com", "six-group.com", "londonstockexchange.com",
+    "wienerborse.at", "euronext.com", "nasdaq.com", "nyse.com",
+    # patent offices
+    "epo.org", "dpma.de", "wipo.int", "uspto.gov", "ipo.gov.uk", "ige.ch", "inpi.fr",
+]
+# The end of a site's name that only an authority has.
+suffixes = [
+    "gov", "gov.uk", "gv.at", "admin.ch", "gouv.fr", "bund.de", "europa.eu", "overheid.nl",
+]
+
+[tiers.2]
+rationale = "Independent, with data or reporting of their own: encyclopaedias, established press, analysts, rating agencies."
+hosts = [
+    # encyclopaedias
+    "wikipedia.org", "britannica.com",
+    # news agencies and international press
+    "reuters.com", "apnews.com", "afp.com", "bloomberg.com", "ft.com", "wsj.com", "nytimes.com",
+    "economist.com", "bbc.com", "bbc.co.uk", "theguardian.com", "cnbc.com", "washingtonpost.com",
+    "thetimes.com", "telegraph.co.uk", "politico.eu",
+    # German-language press and broadcasters
+    "handelsblatt.com", "faz.net", "sueddeutsche.de", "spiegel.de", "zeit.de", "welt.de",
+    "manager-magazin.de", "wiwo.de", "tagesschau.de", "zdf.de", "deutschlandfunk.de", "br.de",
+    "boersen-zeitung.de", "capital.de", "nzz.ch", "tagesanzeiger.ch", "srf.ch", "fuw.ch",
+    "handelszeitung.ch", "derstandard.at", "diepresse.com", "orf.at", "kurier.at",
+    # French press
+    "lemonde.fr", "lesechos.fr", "lefigaro.fr", "latribune.fr",
+    # analysts, market researchers with their own data, rating agencies
+    "statista.com", "gartner.com", "idc.com", "forrester.com", "spglobal.com", "moodys.com",
+    "fitchratings.com", "morningstar.com", "counterpointresearch.com", "canalys.com",
+]
+suffixes = []
+
+[tiers.4]
+rationale = "Estimate aggregators and data brokers publish modelled revenue or headcount: guesses that are never cited."
+# The hosts are those of the rule `estimate_aggregator`.
+hosts = []
+suffixes = []

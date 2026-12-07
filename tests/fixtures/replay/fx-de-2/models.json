@@ -1,0 +1,140 @@
+{
+ "claims": {
+  "data": {
+   "target": {
+    "name": "Apollo-Optik",
+    "aliases": [
+     "Apollo Optik",
+     "Apollo-Optik Holding GmbH & Co. KG"
+    ]
+   },
+   "claims": [
+    {
+     "sentence_id": "S1",
+     "checkable": false,
+     "claim": "Target is an optician chain that wants to make good vision affordable and easy.",
+     "queries": []
+    },
+    {
+     "sentence_id": "S2",
+     "checkable": true,
+     "claim": "Target employs more than 7,000 people.",
+     "queries": [
+      "Apollo-Optik Mitarbeiter Anzahl Filialen Unternehmenszentrale",
+      "Apollo-Optik number of employees"
+     ]
+    },
+    {
+     "sentence_id": "S3",
+     "checkable": false,
+     "claim": "Target's stores aim to make a visit for new glasses quick, friendly and unfussy.",
+     "queries": []
+    },
+    {
+     "sentence_id": "S4",
+     "checkable": true,
+     "claim": "Target is the largest optician in Germany by revenue.",
+     "queries": [
+      "größter Optiker Deutschland Umsatz Rang Fielmann",
+      "umsatzstärkste Augenoptiker Deutschland Rangliste"
+     ]
+    },
+    {
+     "sentence_id": "S5",
+     "checkable": true,
+     "claim": "Target's net revenue in Germany was around 820 million euros in 2024.",
+     "queries": [
+      "ZVA Branchenbericht umsatzstärkste Unternehmen 2024 Augenoptik",
+      "Apollo-Optik Umsatz netto Deutschland 2024"
+     ]
+    },
+    {
+     "sentence_id": "S6",
+     "checkable": false,
+     "claim": "Target sees further growth ahead in smart eyewear and online sales.",
+     "queries": []
+    }
+   ]
+  },
+  "input_tokens": 900,
+  "output_tokens": 600
+ },
+ "passage:S2:2": {
+  "data": {
+   "found": true,
+   "first_segment": 121,
+   "last_segment": 122,
+   "anchor": "5.000 Mitarbeiter",
+   "fact": "Around 5,000 people work in the branches and at the head office.",
+   "speaker": "source"
+  },
+  "input_tokens": 2500,
+  "output_tokens": 60
+ },
+ "judge:S2:1": {
+  "data": {
+   "same_entity": true,
+   "same_metric": true,
+   "same_period": true,
+   "same_scope": true,
+   "source_says": "Around 5,000 people work in the branches and at the head office.",
+   "stance": "contradicts",
+   "mechanism": "numeric",
+   "reason": "Around 5,000 is about 71% of the claimed 7,000."
+  },
+  "input_tokens": 700,
+  "output_tokens": 350
+ },
+ "passage:S4:2": {
+  "data": {
+   "found": true,
+   "first_segment": 116,
+   "last_segment": 117,
+   "anchor": "Rang 2",
+   "fact": "By revenue the company ranks second in Germany, behind a named competitor.",
+   "speaker": "source"
+  },
+  "input_tokens": 2500,
+  "output_tokens": 60
+ },
+ "judge:S4:1": {
+  "data": {
+   "same_entity": true,
+   "same_metric": true,
+   "same_period": false,
+   "same_scope": true,
+   "source_says": "By revenue the company ranks second in Germany, behind a named competitor.",
+   "stance": "contradicts",
+   "mechanism": "superlative",
+   "reason": "The passage names a competitor that is ahead by revenue in the same market."
+  },
+  "input_tokens": 700,
+  "output_tokens": 350
+ },
+ "passage:S5:2": {
+  "data": {
+   "found": true,
+   "first_segment": 81,
+   "last_segment": 82,
+   "anchor": "818,8",
+   "fact": "The association's table gives 818.8 million euros net revenue for 2024.",
+   "speaker": "source"
+  },
+  "input_tokens": 2500,
+  "output_tokens": 60
+ },
+ "judge:S5:1": {
+  "data": {
+   "same_entity": true,
+   "same_metric": true,
+   "same_period": true,
+   "same_scope": true,
+   "source_says": "The association's table gives 818.8 million euros net revenue for 2024.",
+   "stance": "supports",
+   "mechanism": "none",
+   "reason": "818.8 million euros is within one percent of the claimed figure."
+  },
+  "input_tokens": 700,
+  "output_tokens": 350
+ }
+}

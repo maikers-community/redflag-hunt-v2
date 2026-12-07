@@ -1,0 +1,135 @@
+#!/bin/sh
+# run - the one command of the challenge:  ./run <story_path>
+#
+# Contract (invariant I2): exit code 0 and a schema-valid output file, whatever happens.
+#
+# The work is done by `python -m redflag` (src/redflag/cli.py). It writes a valid
+# placeholder output at once and from then on only replaces the file atomically. This
+# wrapper is the last line of defence: when the Python process ends without having
+# written an output, it writes the emergency output itself. It always exits 0.
+#
+# POSIX sh on purpose: /bin/sh is bash 3.2 on macOS and dash on most Linux systems.
+
+# A reader that went away (`./run story | head -1`) must not end this script: without
+# this line the next `echo` into the closed pipe would kill it with SIGPIPE.
+trap '' PIPE
+
+# Messages go through an external printf. A shell builtin that fails to write to a
+# broken stream keeps the text in the shell's own buffer, and the next builtin would
+# flush it into whatever it writes to, for example into the emergency output file.
+say() { env printf '%s\n' "$*" 2>/dev/null; }
+warn() { say "$*" >&2; }
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" 2>/dev/null && pwd -P) || ROOT=.
+STORY=${1-}
+
+# --- Where this run writes. src/redflag/story.py names ASCII stems the same way. ---------
+stem=$(basename -- "${STORY:-story}" 2>/dev/null) || stem=story
+case $stem in *.*) stem=${stem%.*} ;; esac
+stem=$(printf '%s' "$stem" | LC_ALL=C tr -c 'A-Za-z0-9._-' '_' | cut -c1-80)
+case $stem in *[!._-]*) ;; *) stem=story ;; esac
+
+OUT_BASE=${REDFLAG_OUT_DIR:-out}
+case $OUT_BASE in /*) ;; *) OUT_BASE=$ROOT/$OUT_BASE ;; esac
+RUN_ID=$(date -u +%Y%m%dT%H%M%SZ 2>/dev/null)-$$
+RUN_DIR=${REDFLAG_RUN_DIR:-$OUT_BASE/$stem/$RUN_ID}
+
+# --- Which interpreter. `make setup` creates .venv with the locked dependencies. ---------
+if [ -n "${REDFLAG_PYTHON-}" ]; then
+  PY=$REDFLAG_PYTHON
+elif [ -x "$ROOT/.venv/bin/python" ]; then
+  PY=$ROOT/.venv/bin/python
+else
+  PY=$(command -v python3 2>/dev/null || command -v python 2>/dev/null) || PY=
+  warn "run: warning: $ROOT/.venv is missing (run 'make setup'); trying '${PY:-no python}'"
+fi
+
+# --- How long the Python process may live: its hard deadline and a grace on top. ---------
+number() { case $1 in *[!0-9.]* | *.*.* | '' | .) return 1 ;; *[0-9]*) return 0 ;; esac; return 1; }
+HARD=${REDFLAG_HARD_DEADLINE_S-}
+# Only an exported deadline is seen here; without one, 1020 is assumed.
+number "$HARD" || HARD=1020
+GRACE=${REDFLAG_SUPERVISOR_GRACE_S-}
+number "$GRACE" || GRACE=30
+# The C locale: elsewhere awk may print, and sleep may expect, a decimal comma.
+# 1140: the longest hard deadline the settings accept (src/redflag/config.py).
+# Zero is no deadline (the settings refuse it and use 1020), and the grace has a
+# ceiling, so that the two together stay below the 1200 seconds of the rules.
+LIMIT=$(LC_ALL=C awk "BEGIN { h = $HARD; if (h <= 0) h = 1020; if (h > 1140) h = 1140; g = $GRACE; if (g > 50) g = 50; print h + g }" 2>/dev/null) || LIMIT=
+number "$LIMIT" || LIMIT=1050
+
+# --- Run. The child runs in the background so that a signal reaches the trap at once; ----
+# --- the trap passes it on, and the child finishes cleanly and exits 0. ------------------
+status=127
+child=
+stop=0
+# Set before the child starts, so that there is no moment in which a signal ends this
+# script instead of reaching the trap.
+trap 'stop=1; [ -z "$child" ] || kill -TERM "$child" 2>/dev/null' TERM INT HUP QUIT
+if [ -n "$PY" ]; then
+  # The import path is set here and nowhere else. PYTHONSAFEPATH keeps the caller's
+  # directory off it (`python -m` would put it first, and a json.py lying there would
+  # replace the standard library's); an inherited PYTHONPATH is dropped for the same
+  # reason.
+  REDFLAG_ROOT=$ROOT REDFLAG_RUN_DIR=$RUN_DIR PYTHONSAFEPATH=1 \
+    PYTHONPATH=$ROOT/src:$ROOT \
+    "$PY" -m redflag "$@" &
+  child=$!
+  [ "$stop" -eq 0 ] || kill -TERM "$child" 2>/dev/null
+  # The supervisor. The Python process ends itself at its hard deadline, with a thread;
+  # a thread cannot run while C code holds the interpreter, and no signal handler can.
+  # This timer is outside of it: some seconds after the hard deadline it ends the
+  # process for good. Its streams are closed, so that a reader of this script's output
+  # never waits for it.
+  (
+    # A hang-up or an interrupt meant for the run reaches this subshell too. It must
+    # stay: the worker may be the one that does not react.
+    trap '' HUP INT QUIT
+    trap 'kill "$timer" 2>/dev/null; exit 0' TERM
+    LC_ALL=C sleep "$LIMIT" &
+    timer=$!
+    wait "$timer" || exit 0
+    kill -KILL "$child" 2>/dev/null
+  ) </dev/null >/dev/null 2>&1 &
+  supervisor=$!
+  wait "$child"
+  status=$?
+  # A trapped signal interrupts `wait`. Keep waiting until the child has really ended.
+  while kill -0 "$child" 2>/dev/null; do
+    wait "$child"
+    status=$?
+  done
+  kill -TERM "$supervisor" 2>/dev/null
+  [ "$status" -ne 137 ] ||
+    warn "run: the supervisor ended the Python process, which was still running $LIMIT s after its start"
+fi
+# The child is gone. Nothing may stop the last lines from reaching `exit 0`.
+trap '' TERM INT HUP QUIT
+
+# --- Last line of defence. ----------------------------------------------------------------
+# Exit codes of the Python process (src/redflag/cli.py): 0 = the output is in $RUN_DIR;
+# 4 = $RUN_DIR could not be used, a valid output is elsewhere and its path was printed;
+# anything else = it failed. Whatever it says, a missing output is replaced.
+if [ "$status" -eq 4 ]; then
+  :
+elif [ ! -s "$RUN_DIR/output.json" ]; then
+  warn "run: the Python process ended with status $status and wrote no output; writing the emergency output"
+  # Must stay identical to redflag.output.placeholder_output for a story without
+  # sentences. tests/test_run_command.py compares the two.
+  emergency='{"schema_version": "shim-0", "story_id": "'$stem'", "entries": [], "verdict": {"decision": "no", "findings": []}}'
+  write_emergency() {
+    mkdir -p "$1" 2>/dev/null &&
+      env printf '%s\n' "$emergency" >"$1/output.json.tmp" 2>/dev/null &&
+      mv -f "$1/output.json.tmp" "$1/output.json" 2>/dev/null
+  }
+  if ! write_emergency "$RUN_DIR"; then
+    RUN_DIR=${TMPDIR:-/tmp}/redflag-emergency-$RUN_ID
+    write_emergency "$RUN_DIR"
+  fi
+  say "output: $RUN_DIR/output.json"
+elif [ "$status" -ne 0 ]; then
+  # It died after writing: the file is its last valid output.
+  warn "run: the Python process ended with status $status"
+  say "output: $RUN_DIR/output.json"
+fi
+exit 0

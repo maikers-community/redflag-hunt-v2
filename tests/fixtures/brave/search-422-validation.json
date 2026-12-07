@@ -1,0 +1,26 @@
+{
+ "type": "ErrorResponse",
+ "error": {
+  "id": "c7e49e6d-e23d-4034-b177-62bc326312f1",
+  "status": 422,
+  "detail": "Unable to validate request parameter(s)",
+  "meta": {
+   "errors": [
+    {
+     "type": "less_than_equal",
+     "loc": [
+      "query",
+      "count"
+     ],
+     "msg": "Input should be less than or equal to 50",
+     "input": "999",
+     "ctx": {
+      "le": 50
+     }
+    }
+   ]
+  },
+  "code": "VALIDATION"
+ },
+ "time": 1795722899
+}

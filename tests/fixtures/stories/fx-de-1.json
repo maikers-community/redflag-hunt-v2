@@ -1,0 +1,30 @@
+{
+  "notice": "Exercise material with deliberately altered facts. Not a statement of the company. Private repository only.",
+  "story_id": "fx-de-1",
+  "sentences": [
+    {
+      "id": "S1",
+      "text": "Fielmann is a family-led optician group that has made eyewear an everyday purchase."
+    },
+    {
+      "id": "S2",
+      "text": "The group employs more than 34,000 people worldwide."
+    },
+    {
+      "id": "S3",
+      "text": "Among German opticians the company recorded the highest revenue in 2024, ahead of every other chain."
+    },
+    {
+      "id": "S4",
+      "text": "The company accounts for 57 percent of all optician revenue in Germany."
+    },
+    {
+      "id": "S5",
+      "text": "The company's trained opticians put careful advice ahead of quick sales."
+    },
+    {
+      "id": "S6",
+      "text": "Management sees hearing care and digital services as the next chapters of the business."
+    }
+  ]
+}

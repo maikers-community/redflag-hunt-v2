@@ -1,0 +1,5 @@
+Synthetic test fixture with invented content. It is not about a real company.
+
+S1: Target was founded in 2015 and is based in Munich.
+S2: The company serves more than 50,000 customers.
+S3: Its market grows by 25% a year.
